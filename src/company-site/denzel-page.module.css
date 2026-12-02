@@ -20,11 +20,21 @@
 .coordinates strong { display: block; margin-top: 16px; font-size: 20px; font-weight: 500; letter-spacing: -.05em; line-height: 1.25; }
 .coordinates li p { margin: 12px 0 0; color: var(--cy-muted); font-size: 13px; line-height: 1.7; }
 .coordBig { position: absolute; right: -4px; bottom: -24px; color: rgba(255, 255, 255, .035); font-size: 112px; font-weight: 700; letter-spacing: -.08em; line-height: 1; pointer-events: none; }
-.storyLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
-.storyLinks > span { flex-basis: 100%; color: var(--cy-faint); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-.storyLink { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 18px; border: 1px solid var(--cy-line-strong); border-radius: 999px; color: var(--cy-text); background: #0b0b10; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: -.02em; text-decoration: none; transition: border-color .2s var(--cy-ease), color .2s var(--cy-ease); }
+.storyLinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 12px; margin-top: 34px; }
+.storyLinks > span { flex-basis: 100%; color: var(--cy-text); font-size: 15px; font-weight: 700; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+.storyLink { display: inline-flex; min-height: 54px; align-items: center; gap: 8px; padding: 0 18px; border: 1px solid var(--cy-line-strong); border-radius: 999px; color: var(--cy-text); background: #0b0b10; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: -.02em; text-decoration: none; transition: border-color .2s var(--cy-ease), color .2s var(--cy-ease); }
 .storyLink:hover, .storyLink:focus-visible { border-color: var(--cy-ember); color: var(--cy-gold); }
 .storyLink svg { width: 14px; height: 14px; }
+.storyLink img { width: 26px; height: 26px; flex: 0 0 auto; }
+.storyLinkText { display: grid; gap: 2px; text-align: left; line-height: 1.15; }
+.coordinates .storyLinkText strong { display: block; margin: 0; font-size: inherit; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.storyLinkText small { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .78; }
+.storyLinkWater { padding-left: 12px; border-color: rgba(125, 190, 255, .55); color: #fff; background: linear-gradient(135deg, #2f7df0 0%, #1452c4 55%, #0b3486 100%); box-shadow: 0 8px 24px rgba(20, 82, 196, .35), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.storyLinkWater img { padding: 2px; border-radius: 50%; background: #fff; }
+.storyLinkWater:hover, .storyLinkWater:focus-visible { border-color: #bfe0ff; color: #fff; box-shadow: 0 10px 30px rgba(47, 125, 240, .5), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.storyLinkBible { padding-left: 12px; border-color: #b6741d; color: #fdf8f3; background: linear-gradient(135deg, #4a2f1e 0%, #33210f 100%); box-shadow: 0 8px 24px rgba(182, 116, 29, .22), inset 0 1px 0 rgba(242, 217, 139, .2); }
+.storyLinkBible img { border-radius: 6px; }
+.storyLinkBible:hover, .storyLinkBible:focus-visible { border-color: #f2d98b; color: #f2d98b; box-shadow: 0 10px 30px rgba(182, 116, 29, .38), inset 0 1px 0 rgba(242, 217, 139, .3); }
 
 .memoir { width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 8rem; scroll-margin-top: 6rem; }
 .memoirIntro {
@@ -187,4 +197,12 @@
   .memoryFrame img, .memoryCard:hover .memoryFrame img { transition: none; transform: none; }
   .connectButton, .connectSweep { transition: none; }
   .connectButton:hover, .connectButton:focus-visible { transform: none; }
+}
+@media (max-width: 420px) {
+  .storyLinks { gap: 12px 8px; }
+  .storyLinks > span { font-size: 14px; }
+  .storyLink { gap: 6px; padding: 0 12px; font-size: 12px; }
+  .storyLinkWater, .storyLinkBible { padding-left: 7px; }
+  .storyLink img { width: 24px; height: 24px; }
+  .storyLink svg { width: 12px; height: 12px; }
 }

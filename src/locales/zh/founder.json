@@ -44,7 +44,8 @@
     "more": {
       "label": "阅读这些故事",
       "water": "The Water Check",
-      "bible": "MyBibleLens"
+      "bible": "MyBibleLens",
+      "story": "故事"
     }
   },
   "memoir": {

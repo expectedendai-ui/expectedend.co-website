@@ -44,7 +44,8 @@
     "more": {
       "label": "Lees de verhalen",
       "water": "The Water Check",
-      "bible": "MyBibleLens"
+      "bible": "MyBibleLens",
+      "story": "Het verhaal"
     }
   },
   "memoir": {

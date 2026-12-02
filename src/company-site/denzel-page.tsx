@@ -218,11 +218,19 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
         </ol>
         <div className={pageStyles.storyLinks} data-reveal>
           <span>{t("coordinates.more.label")}</span>
-          <button type="button" className={pageStyles.storyLink} onClick={(event) => setBioOpener(event.currentTarget)}>
-            {t("coordinates.more.water")}
+          <button type="button" className={`${pageStyles.storyLink} ${pageStyles.storyLinkWater}`} onClick={(event) => setBioOpener(event.currentTarget)}>
+            <img src="/brand/story-buttons/watercheck-96.png" alt="" width="24" height="24" decoding="async" />
+            <span className={pageStyles.storyLinkText}>
+              <strong>{t("coordinates.more.water")}</strong>
+              <small>{t("coordinates.more.story")}</small>
+            </span>
           </button>
-          <a className={pageStyles.storyLink} href="https://mybiblelens.us/legal.html#about" target="_blank" rel="noreferrer">
-            {t("coordinates.more.bible")}
+          <a className={`${pageStyles.storyLink} ${pageStyles.storyLinkBible}`} href="https://mybiblelens.us/legal.html#about" target="_blank" rel="noreferrer">
+            <img src="/brand/story-buttons/mybiblelens-96.png" alt="" width="24" height="24" decoding="async" />
+            <span className={pageStyles.storyLinkText}>
+              <strong>{t("coordinates.more.bible")}</strong>
+              <small>{t("coordinates.more.story")}</small>
+            </span>
             <ArrowUpRightIcon />
           </a>
         </div>
