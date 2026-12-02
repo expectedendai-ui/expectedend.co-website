@@ -40,6 +40,12 @@
       "label": "03 / Pebrero 25, 2026",
       "title": "Binigyan ng pananampalataya ng layunin ang trabaho.",
       "body": "Bumalik ako para gumawa ng mga tool na nag-iiwan sa mga tao nang mas matatag kaysa noong una."
+    },
+    "more": {
+      "label": "Basahin ang mga kuwento",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Ang kuwento"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Kalaunan, lumipat ako sa tatay ko noong 17 ako, at namamatay na ang account dahil <em>“Kapag hinabol mo ang dalawang kuneho, wala kang mahuhuli kahit isa.”</em> <proverb>(kasabihang Ruso)</proverb> Sa edad na iyon, pera lang ang mahalaga sa akin. Hindi ko ibinibigay ang lahat ko sa @thewatercheck.",
     "third": "Pagkatapos ay biglang pumanaw ang <father>tatay</father> ko noong <strong>Hulyo 10, 2021.</strong> Pumasok ako sa survival mode, nagtataka kung saan patungo ang buhay ko. Para harapin ang sakit ng pagkamatay niya, isinara ko ang pinto sa pagiging web wizard na minsang itinuro sa akin ng tatay ko, hanggang <strong>Enero 2026.</strong>",
     "stat": {
-      "from": "200,000 follower",
+      "from": "70,000 follower",
       "to": "7,000",
       "caption": "Diyan na lang ito ngayon."
     },
@@ -161,6 +167,9 @@
       "title": "Isang simpleng paalala na minahal ng mga tao.",
       "first": "Ganito lang kasimple ang The Water Check: nagpo-post ako ng larawan araw-araw para paalalahanan ang mga tao na uminom ng tubig, at talagang nakatulong ito sa kanilang uminom ng tubig. <em>Binaha</em> ng mga tao ang comments. Iyon lang ang ginagawa nito, at minahal ito ng mga tao.",
       "second": "Pagkatapos, binura ng isang bot ang lahat sa page, at mula roon, nagpatuloy ang buhay."
+    },
+    "video": {
+      "caption": "Tingnan kung gaano karaming tao ang nagmahal dito."
     }
   },
   "footer": {

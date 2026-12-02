@@ -40,6 +40,12 @@
       "label": "03 / 25. veljače 2026.",
       "title": "Vjera je radu dala svrhu.",
       "body": "Vratio sam se da gradim alate koji ljude ostavljaju jačima nego što su bili."
+    },
+    "more": {
+      "label": "Pročitajte priče",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Priča"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Kasnije, sa 17 godina, preselio sam se k tati, a profil je umirao jer <em>„Tko lovi dva zeca, ne ulovi nijednoga.”</em> <proverb>(ruska poslovica)</proverb> U toj su me dobi zanimali samo novci. Nisam davao sve od sebe za @thewatercheck.",
     "third": "Tada je moj <father>otac</father> neočekivano preminuo <strong>10. srpnja 2021.</strong> Prešao sam u način preživljavanja, pitajući se kamo mi ide život. Da bih se nosio s boli zbog njegove smrti, zatvorio sam vrata web-čarobnjaku kakvim me otac nekoć naučio biti, sve do <strong>siječnja 2026.</strong>",
     "stat": {
-      "from": "200.000 pratitelja",
+      "from": "70.000 pratitelja",
       "to": "7.000",
       "caption": "Ondje je sada."
     },
@@ -161,6 +167,9 @@
       "title": "Jednostavan podsjetnik koji su ljudi voljeli.",
       "first": "The Water Check bio je samo ovo: svaki dan objavljivao sam sliku da podsjetim ljude da piju vodu, i to im je stvarno pomoglo da piju vodu. Komentari su bili <em>preplavljeni</em> ljudima. To je bilo sve što je radio, a ljudi su ga voljeli.",
       "second": "Onda je bot izbrisao sve sa stranice, a život je od tada krenuo svojim tijekom."
+    },
+    "video": {
+      "caption": "Pogledajte koliko ga je ljudi voljelo."
     }
   },
   "footer": {

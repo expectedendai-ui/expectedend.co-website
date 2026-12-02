@@ -40,6 +40,12 @@
       "label": "03 / 25. února 2026",
       "title": "Víra dala práci smysl.",
       "body": "Vrátil jsem se, abych stavěl nástroje, díky kterým jsou lidé silnější, než byli."
+    },
+    "more": {
+      "label": "Přečtěte si příběhy",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Příběh"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Později, v sedmnácti, jsem se přestěhoval k tátovi a účet umíral, protože <em>„Kdo honí dva zajíce, nechytí ani jednoho.“</em> <proverb>(ruské přísloví)</proverb> V tom věku mi šlo jen o peníze. Nedával jsem @thewatercheck všechno.",
     "third": "Pak můj <father>táta</father> nečekaně zemřel <strong>10. července 2021.</strong> Přepnul jsem do režimu přežití a přemýšlel, kam můj život směřuje. Abych se vyrovnal s bolestí z jeho smrti, zavřel jsem dveře před webovým kouzelníkem, kterým mě táta kdysi naučil být, a to až do <strong>ledna 2026.</strong>",
     "stat": {
-      "from": "200 000 sledujících",
+      "from": "70 000 sledujících",
       "to": "7 000",
       "caption": "Tolik je to teď."
     },
@@ -161,6 +167,9 @@
       "title": "Jednoduchá připomínka, kterou lidi milovali.",
       "first": "The Water Check byl prostě tohle: každý den jsem zveřejnil obrázek, který lidem připomínal, ať pijí vodu, a opravdu jim to pomáhalo vodu pít. Komentáře byly lidmi <em>zaplavené</em>. Nic víc to nedělalo a lidi to milovali.",
       "second": "Pak bot ze stránky všechno smazal a od té doby si život šel svou cestou."
+    },
+    "video": {
+      "caption": "Podívejte se, kolik lidí to milovalo."
     }
   },
   "footer": {

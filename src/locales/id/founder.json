@@ -40,6 +40,12 @@
       "label": "03 / 25 Februari 2026",
       "title": "Iman memberi karya ini tujuan.",
       "body": "Saya kembali untuk membangun alat yang membuat orang lebih kuat daripada sebelumnya."
+    },
+    "more": {
+      "label": "Baca kisahnya",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Kisahnya"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Kemudian saya pindah untuk tinggal bersama ayah di usia 17 tahun, dan akun itu mulai sekarat karena <em>“Jika kamu mengejar dua kelinci, kamu tidak akan menangkap satu pun.”</em> <proverb>(pepatah Rusia)</proverb> Di usia itu, saya hanya peduli pada uang. Saya tidak mencurahkan seluruh tenaga saya untuk @thewatercheck.",
     "third": "Lalu <father>ayah</father> saya meninggal secara tak terduga pada <strong>10 Juli 2021.</strong> Saya masuk ke mode bertahan hidup, bertanya-tanya ke mana hidup saya akan pergi. Untuk menghadapi rasa sakit atas kepergiannya, saya menutup pintu untuk menjadi penyihir web seperti yang dulu diajarkan ayah saya, sampai <strong>Januari 2026.</strong>",
     "stat": {
-      "from": "200.000 pengikut",
+      "from": "70.000 pengikut",
       "to": "7.000",
       "caption": "Segitulah jumlahnya sekarang."
     },
@@ -161,6 +167,9 @@
       "title": "Pengingat sederhana yang disukai banyak orang.",
       "first": "The Water Check dulu sesederhana ini: saya mengunggah satu gambar setiap hari untuk mengingatkan orang agar minum air, dan itu benar-benar membantu mereka minum air. Kolom komentarnya <em>dibanjiri</em> orang. Hanya itu yang dilakukannya, dan orang-orang menyukainya.",
       "second": "Lalu sebuah bot menghapus semua isi halaman itu, dan hidup terus berjalan dari sana."
+    },
+    "video": {
+      "caption": "Lihat berapa banyak orang yang menyukainya."
     }
   },
   "footer": {

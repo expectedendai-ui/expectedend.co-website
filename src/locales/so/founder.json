@@ -40,6 +40,12 @@
       "label": "03 / 25 Febraayo 2026",
       "title": "Iimaanku wuxuu shaqada siiyay ujeeddo.",
       "body": "Waxaan u soo laabtay inaan dhiso qalab dadka uga taga kuwo ka xoog badan sidii uu ku helay."
+    },
+    "more": {
+      "label": "Akhri sheekooyinka",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Sheekada"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Hadhow waxaan u guuray aabbahay markaan ahaa 17 jir, akoonkuna wuu dhimanayay sababtoo ah <em>“Haddii aad laba bakayle eryato, midkoodna ma qabsan doontid.”</em> <proverb>(maahmaah Ruush ah)</proverb> Da'daas, lacagta oo keliya ayaan danaynayay. @thewatercheck ma siin jirin dadaalkayga oo dhan.",
     "third": "Kadib <father>aabbahay</father> si lama filaan ah ayuu u geeriyooday <strong>10 Luulyo 2021.</strong> Waxaan galay xaalad badbaado, anigoo is weydiinaya halka ay noloshaydu u socoto. Si aan ula tacaalo xanuunka geeridiisa, albaabka ayaan ku xidhay inaan noqdo saaxirkii web-ka ee aabbahay mar i baray inaan noqdo, ilaa <strong>Janaayo 2026.</strong>",
     "stat": {
-      "from": "200,000 raacayaal",
+      "from": "70,000 raacayaal",
       "to": "7,000",
       "caption": "Halkaas ayuu hadda joogaa."
     },
@@ -161,6 +167,9 @@
       "title": "Xusuusin fudud oo dadku jeclaadeen.",
       "first": "The Water Check si fudud waxay ahayd tan: maalin kasta waxaan soo dhigi jiray sawir si aan dadka ugu xasuusiyo inay biyo cabbaan, dhab ahaanna way ka caawisay inay biyo cabbaan. Faallooyinka waxaa <em>ku qulqulay</em> dad. Taasi oo keliya ayay samaynaysay, dadkuna way jeclaayeen.",
       "second": "Kadib bot ayaa wax walba ka tirtiray bogga, noloshuna halkaas ayay ka sii socotay."
+    },
+    "video": {
+      "caption": "Eeg inta qof ee jeclaatay."
     }
   },
   "footer": {

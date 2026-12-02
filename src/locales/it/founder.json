@@ -40,6 +40,12 @@
       "label": "03 / 25 febbraio 2026",
       "title": "La fede ha dato uno scopo al lavoro.",
       "body": "Sono tornato per creare strumenti che lascino le persone più forti di come le hanno trovate."
+    },
+    "more": {
+      "label": "Leggi le storie",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "La storia"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Più tardi, a 17 anni, sono andato a vivere con mio padre, e l’account stava morendo perché <em>“Chi insegue due lepri non ne prende nessuna.”</em> <proverb>(proverbio russo)</proverb> A quell’età mi importavano solo i soldi. Non stavo dando tutto me stesso a @thewatercheck.",
     "third": "Poi mio <father>padre</father> è morto all’improvviso il <strong>10 luglio 2021.</strong> Sono entrato in modalità sopravvivenza, chiedendomi dove stesse andando la mia vita. Per affrontare il dolore della sua morte, ho chiuso la porta al mago del web che mio padre mi aveva insegnato a essere, fino a <strong>gennaio 2026.</strong>",
     "stat": {
-      "from": "200.000 follower",
+      "from": "70.000 follower",
       "to": "7.000",
       "caption": "Ecco dov’è adesso."
     },
@@ -161,6 +167,9 @@
       "title": "Un semplice promemoria che la gente amava.",
       "first": "The Water Check era semplicemente questo: pubblicavo una foto ogni singolo giorno per ricordare alle persone di bere acqua, e le aiutava davvero a bere. I commenti erano <em>invasi</em> di persone. Faceva solo questo, e alla gente piaceva tantissimo.",
       "second": "Poi un bot ha cancellato tutto dalla pagina, e da lì la vita ha fatto il suo corso."
+    },
+    "video": {
+      "caption": "Guarda quante persone l’hanno amato."
     }
   },
   "footer": {

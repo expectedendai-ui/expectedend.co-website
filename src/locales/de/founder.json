@@ -40,6 +40,12 @@
       "label": "03 / 25. Februar 2026",
       "title": "Der Glaube gab der Arbeit einen Sinn.",
       "body": "Ich bin zurückgekommen, um Werkzeuge zu bauen, die Menschen stärker machen, als sie vorher waren."
+    },
+    "more": {
+      "label": "Die Geschichten lesen",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Die Geschichte"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Mit 17 zog ich später zu meinem Vater, und der Account ging ein, denn <em>„Wer zwei Hasen gleichzeitig jagt, fängt keinen.“</em> <proverb>(Russisches Sprichwort)</proverb> In dem Alter ging es mir nur ums Geld. Ich habe @thewatercheck nicht alles gegeben.",
     "third": "Dann starb mein <father>Vater</father> unerwartet am <strong>10. Juli 2021.</strong> Ich schaltete in den Überlebensmodus und fragte mich, wohin mein Leben ging. Um mit dem Schmerz über seinen Tod fertigzuwerden, schloss ich die Tür zu dem Web-Zauberer, zu dem mein Vater mich einst gemacht hatte, und das bis zum <strong>Januar 2026.</strong>",
     "stat": {
-      "from": "200.000 Follower",
+      "from": "70.000 Follower",
       "to": "7.000",
       "caption": "So viele sind es heute."
     },
@@ -161,6 +167,9 @@
       "title": "Eine einfache Erinnerung, die die Leute liebten.",
       "first": "The Water Check war ganz einfach: Ich habe jeden einzelnen Tag ein Bild gepostet, um Leute ans Wassertrinken zu erinnern, und es hat ihnen tatsächlich geholfen, Wasser zu trinken. Die Kommentare wurden von Leuten <em>überflutet</em>. Mehr hat es nicht gemacht, und die Leute liebten es.",
       "second": "Dann hat ein Bot alles von der Seite gelöscht, und von da an nahm das Leben seinen Lauf."
+    },
+    "video": {
+      "caption": "Schau, wie viele Menschen es geliebt haben."
     }
   },
   "footer": {

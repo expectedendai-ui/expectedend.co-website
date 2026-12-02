@@ -40,6 +40,12 @@
       "label": "03 / 25 februari 2026",
       "title": "Tron gav arbetet ett syfte.",
       "body": "Jag kom tillbaka för att bygga verktyg som lämnar människor starkare än de var."
+    },
+    "more": {
+      "label": "Läs berättelserna",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "Berättelsen"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Senare, när jag var 17, flyttade jag till min pappa, och kontot höll på att dö eftersom <em>”Den som jagar två harar fångar ingen.”</em> <proverb>(ryskt ordspråk)</proverb> I den åldern brydde jag mig bara om pengarna. Jag gav inte @thewatercheck allt.",
     "third": "Sedan gick min <father>pappa</father> oväntat bort den <strong>10 juli 2021.</strong> Jag gick in i överlevnadsläge och undrade vart mitt liv var på väg. För att hantera smärtan efter hans död stängde jag dörren till webbtrollkarlen som min pappa en gång lärde mig att vara, ända fram till <strong>januari 2026.</strong>",
     "stat": {
-      "from": "200 000 följare",
+      "from": "70 000 följare",
       "to": "7 000",
       "caption": "Där står det nu."
     },
@@ -161,6 +167,9 @@
       "title": "En enkel påminnelse som folk älskade.",
       "first": "The Water Check var helt enkelt det här: jag lade upp en bild varenda dag för att påminna folk om att dricka vatten, och det hjälpte dem faktiskt att dricka vatten. Kommentarerna <em>översvämmades</em> av folk. Det var allt den gjorde, och folk älskade det.",
       "second": "Sedan raderade en bot allt från sidan, och livet tog sin väg därifrån."
+    },
+    "video": {
+      "caption": "Se hur många som älskade det."
     }
   },
   "footer": {

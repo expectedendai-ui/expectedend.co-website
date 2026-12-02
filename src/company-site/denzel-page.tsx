@@ -6,6 +6,7 @@ import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
 import cyber from "./cyber.module.css";
 import pageStyles from "./denzel-page.module.css";
 import { useHomeMotion } from "./home-motion";
+import { BioDialog } from "./bio-dialog";
 import { VerseDialog } from "./verse-dialog";
 
 type DenzelPageProps = {
@@ -123,6 +124,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
   const { t } = useTranslation("founder");
   const mainRef = React.useRef<HTMLElement>(null);
   const [showVerse, setShowVerse] = React.useState(false);
+  const [bioOpener, setBioOpener] = React.useState<HTMLButtonElement | null>(null);
   useHomeMotion(mainRef);
   const turningPoints: readonly ArcStat[] = [
     { value: t("hero.stats.gradeValue"), suffix: t("hero.stats.gradeSuffix"), label: t("hero.stats.grade") },
@@ -214,6 +216,24 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
             </span>
           </li>
         </ol>
+        <div className={pageStyles.storyLinks} data-reveal>
+          <span>{t("coordinates.more.label")}</span>
+          <button type="button" className={`${pageStyles.storyLink} ${pageStyles.storyLinkWater}`} onClick={(event) => setBioOpener(event.currentTarget)}>
+            <img src="/brand/story-buttons/watercheck-96.png" alt="" width="24" height="24" decoding="async" />
+            <span className={pageStyles.storyLinkText}>
+              <strong>{t("coordinates.more.water")}</strong>
+              <small>{t("coordinates.more.story")}</small>
+            </span>
+          </button>
+          <a className={`${pageStyles.storyLink} ${pageStyles.storyLinkBible}`} href="https://mybiblelens.us/legal.html#about" target="_blank" rel="noreferrer">
+            <img src="/brand/story-buttons/mybiblelens-96.png" alt="" width="24" height="24" decoding="async" />
+            <span className={pageStyles.storyLinkText}>
+              <strong>{t("coordinates.more.bible")}</strong>
+              <small>{t("coordinates.more.story")}</small>
+            </span>
+            <ArrowUpRightIcon />
+          </a>
+        </div>
       </section>
 
       <article className={pageStyles.memoir} id="memoir" aria-labelledby="memoir-title">
@@ -463,6 +483,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
       </section>
 
       {showVerse && <VerseDialog onClose={() => setShowVerse(false)} />}
+      {bioOpener && <BioDialog returnFocusTo={bioOpener} onClose={() => setBioOpener(null)} />}
     </main>
   );
 }

@@ -40,6 +40,12 @@
       "label": "03 / 25 de febrero de 2026",
       "title": "La fe le dio un propósito al trabajo.",
       "body": "Volví para crear herramientas que dejen a las personas más fuertes de lo que estaban."
+    },
+    "more": {
+      "label": "Lee las historias",
+      "water": "The Water Check",
+      "bible": "MyBibleLens",
+      "story": "La historia"
     }
   },
   "memoir": {
@@ -152,7 +158,7 @@
     "second": "Después, a los 17, me mudé con mi papá, y la cuenta se estaba muriendo porque <em>“Si persigues dos conejos, no atraparás ninguno.”</em> <proverb>(proverbio ruso)</proverb> A esa edad solo me importaba el dinero. No le estaba dando todo a @thewatercheck.",
     "third": "Entonces mi <father>padre</father> falleció inesperadamente el <strong>10 de julio de 2021.</strong> Entré en modo supervivencia, preguntándome hacia dónde iba mi vida. Para lidiar con el dolor de su muerte, le cerré la puerta a ser el mago de la web que mi padre me había enseñado a ser, hasta <strong>enero de 2026.</strong>",
     "stat": {
-      "from": "200.000 seguidores",
+      "from": "70.000 seguidores",
       "to": "7.000",
       "caption": "Ahí es donde está ahora."
     },
@@ -161,6 +167,9 @@
       "title": "Un recordatorio simple que la gente amaba.",
       "first": "The Water Check era simplemente esto: publicaba una foto todos los días para recordarle a la gente que tomara agua, y de verdad les ayudaba a tomar agua. Los comentarios se <em>inundaban</em> de gente. Eso era todo lo que hacía, y a la gente le encantaba.",
       "second": "Luego un bot borró todo de la página, y a partir de ahí la vida siguió su curso."
+    },
+    "video": {
+      "caption": "Mira cuántas personas lo amaron."
     }
   },
   "footer": {
