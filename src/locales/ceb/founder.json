@@ -40,6 +40,11 @@
       "label": "03 / Pebrero 25, 2026",
       "title": "Ang pagtuo naghatag og katuyoan sa trabaho.",
       "body": "Mibalik ko aron maghimo og mga tool nga mobilin sa mga tawo nga mas lig-on kaysa sa una."
+    },
+    "more": {
+      "label": "Basaha ang mga istorya",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Sa ulahi mibalhin ko sa akong amahan sa edad nga 17, ug nagkamatay na ang account tungod kay <em>“Kung gukdon nimo ang duha ka koneho, walay usa nga imong madakpan.”</em> <proverb>(panultihon sa Russia)</proverb> Niadtong edara, kuwarta ra ang akong gihunahuna. Wala nako ihatag ang tanan nakong kusog sa @thewatercheck.",
     "third": "Dayon wala damha nga namatay ang akong <father>amahan</father> niadtong <strong>Hulyo 10, 2021.</strong> Misulod ko sa survival mode, naghunahuna kung asa padulong ang akong kinabuhi. Aron maatubang ang kasakit sa iyang kamatayon, gisirhan nako ang pultahan sa pagkahimong web wizard nga kaniadto gitudlo kanako sa akong amahan, hangtod sa <strong>Enero 2026.</strong>",
     "stat": {
-      "from": "200,000 ka follower",
+      "from": "70,000 ka follower",
       "to": "7,000",
       "caption": "Mao na kana karon."
     },
@@ -161,6 +166,9 @@
       "title": "Usa ka yano nga pahinumdom nga gihigugma sa mga tawo.",
       "first": "Ang The Water Check yano ra kaayo: nag-post ko og litrato matag adlaw aron pahinumdoman ang mga tawo nga moinom og tubig, ug tinuod gyud nga nakatabang kini kanila nga moinom og tubig. <em>Gibahaan</em> sa mga tawo ang comments. Mao ra kana ang gibuhat niini, ug gihigugma kini sa mga tawo.",
       "second": "Dayon gipapas sa usa ka bot ang tanan sa page, ug gikan didto, nagpadayon ang kinabuhi."
+    },
+    "video": {
+      "caption": "Tan-awa kung pila ka tawo ang nahigugma niini."
     }
   },
   "footer": {

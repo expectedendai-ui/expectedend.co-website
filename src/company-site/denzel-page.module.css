@@ -20,6 +20,11 @@
 .coordinates strong { display: block; margin-top: 16px; font-size: 20px; font-weight: 500; letter-spacing: -.05em; line-height: 1.25; }
 .coordinates li p { margin: 12px 0 0; color: var(--cy-muted); font-size: 13px; line-height: 1.7; }
 .coordBig { position: absolute; right: -4px; bottom: -24px; color: rgba(255, 255, 255, .035); font-size: 112px; font-weight: 700; letter-spacing: -.08em; line-height: 1; pointer-events: none; }
+.storyLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
+.storyLinks > span { flex-basis: 100%; color: var(--cy-faint); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.storyLink { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 18px; border: 1px solid var(--cy-line-strong); border-radius: 999px; color: var(--cy-text); background: #0b0b10; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: -.02em; text-decoration: none; transition: border-color .2s var(--cy-ease), color .2s var(--cy-ease); }
+.storyLink:hover, .storyLink:focus-visible { border-color: var(--cy-ember); color: var(--cy-gold); }
+.storyLink svg { width: 14px; height: 14px; }
 
 .memoir { width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 8rem; scroll-margin-top: 6rem; }
 .memoirIntro {

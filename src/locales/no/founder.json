@@ -40,6 +40,11 @@
       "label": "03 / 25. februar 2026",
       "title": "Troen ga arbeidet mening.",
       "body": "Jeg kom tilbake for å bygge verktøy som gjør folk sterkere enn de var."
+    },
+    "more": {
+      "label": "Les historiene",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Senere, da jeg var 17, flyttet jeg inn hos faren min, og kontoen var i ferd med å dø, fordi <em>«Den som jager to harer, fanger ingen.»</em> <proverb>(russisk ordtak)</proverb> I den alderen brydde jeg meg bare om pengene. Jeg ga ikke @thewatercheck alt.",
     "third": "Så døde <father>faren</father> min uventet <strong>10. juli 2021.</strong> Jeg gikk i overlevelsesmodus og lurte på hvor livet mitt var på vei. For å takle smerten etter at han døde, lukket jeg døren til nettrollmannen faren min en gang lærte meg å være, helt fram til <strong>januar 2026.</strong>",
     "stat": {
-      "from": "200 000 følgere",
+      "from": "70 000 følgere",
       "to": "7 000",
       "caption": "Der står det nå."
     },
@@ -161,6 +166,9 @@
       "title": "En enkel påminnelse folk elsket.",
       "first": "The Water Check var rett og slett dette: Jeg la ut et bilde hver eneste dag for å minne folk på å drikke vann, og det hjalp dem faktisk å drikke vann. Kommentarfeltet ble <em>oversvømt</em> av folk. Det var alt den gjorde, og folk elsket det.",
       "second": "Så slettet en bot alt fra siden, og livet gikk sin gang derfra."
+    },
+    "video": {
+      "caption": "Se hvor mange som elsket det."
     }
   },
   "footer": {

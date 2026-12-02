@@ -40,6 +40,11 @@
       "label": "03 / 25 février 2026",
       "title": "La foi a donné un sens au travail.",
       "body": "Je suis revenu pour créer des outils qui laissent les gens plus forts qu’avant."
+    },
+    "more": {
+      "label": "Lire les histoires",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Plus tard, à 17 ans, je suis allé vivre chez mon père, et le compte était en train de mourir, parce que <em>« Qui court deux lièvres à la fois n’en prend aucun. »</em> <proverb>(proverbe russe)</proverb> À cet âge, seul l’argent comptait pour moi. Je ne donnais pas tout à @thewatercheck.",
     "third": "Puis mon <father>père</father> est décédé de façon inattendue le <strong>10 juillet 2021.</strong> Je suis passé en mode survie, à me demander où allait ma vie. Pour supporter la douleur de sa mort, j’ai fermé la porte au magicien du web que mon père m’avait appris à être, jusqu’en <strong>janvier 2026.</strong>",
     "stat": {
-      "from": "200 000 abonnés",
+      "from": "70 000 abonnés",
       "to": "7 000",
       "caption": "Voilà où il en est aujourd’hui."
     },
@@ -161,6 +166,9 @@
       "title": "Un simple rappel que les gens adoraient.",
       "first": "The Water Check, c’était simplement ça : je publiais une photo chaque jour pour rappeler aux gens de boire de l’eau, et ça les aidait vraiment à boire de l’eau. Les commentaires étaient <em>inondés</em> de monde. C’est tout ce que ça faisait, et les gens adoraient.",
       "second": "Puis un bot a tout effacé de la page, et la vie a suivi son cours."
+    },
+    "video": {
+      "caption": "Regardez combien de personnes l’ont aimé."
     }
   },
   "footer": {

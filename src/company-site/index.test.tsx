@@ -88,7 +88,7 @@ describe("Expected End public site", () => {
 
     await user.click(bioButton);
     const dialog = screen.getByRole("dialog", { name: "What happened to @thewatercheck?" });
-    expect(within(dialog).getByText("200,000 followers")).toBeInTheDocument();
+    expect(within(dialog).getByText("70,000 followers")).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole("button", { name: "Close bio" }));
     expect(screen.queryByRole("dialog", { name: "What happened to @thewatercheck?" })).not.toBeInTheDocument();

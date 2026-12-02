@@ -40,6 +40,11 @@
       "label": "03 / Ngày 25 tháng 2 năm 2026",
       "title": "Đức tin cho công việc một mục đích.",
       "body": "Tôi trở lại để xây dựng những công cụ giúp mỗi người dùng mạnh mẽ hơn so với lúc ban đầu."
+    },
+    "more": {
+      "label": "Đọc các câu chuyện",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Sau đó, năm 17 tuổi, tôi chuyển đến sống cùng cha, và tài khoản dần lụi tàn vì <em>“Đuổi hai con thỏ thì chẳng bắt được con nào.”</em> <proverb>(Tục ngữ Nga)</proverb> Ở tuổi đó, tôi chỉ quan tâm đến tiền. Tôi đã không dồn hết sức cho @thewatercheck.",
     "third": "Rồi <father>cha</father> tôi đột ngột qua đời vào <strong>ngày 10 tháng 7 năm 2021.</strong> Tôi chuyển sang chế độ sinh tồn, tự hỏi cuộc đời mình sẽ đi về đâu. Để đối diện với nỗi đau mất cha, tôi khép lại cánh cửa trở thành phù thủy web mà ông từng dạy tôi, cho đến tận <strong>tháng 1 năm 2026.</strong>",
     "stat": {
-      "from": "200.000 người theo dõi",
+      "from": "70.000 người theo dõi",
       "to": "7.000",
       "caption": "Đó là con số hiện tại."
     },
@@ -161,6 +166,9 @@
       "title": "Một lời nhắc đơn giản mà mọi người yêu thích.",
       "first": "The Water Check đơn giản là thế này: mỗi ngày tôi đăng một bức ảnh để nhắc mọi người uống nước, và nó thật sự giúp họ uống nước. Phần bình luận <em>ngập tràn</em> người. Nó chỉ làm có vậy, và mọi người yêu thích nó.",
       "second": "Rồi một con bot xóa sạch mọi thứ trên trang, và cuộc sống cứ thế tiếp diễn từ đó."
+    },
+    "video": {
+      "caption": "Hãy xem bao nhiêu người đã yêu thích nó."
     }
   },
   "footer": {

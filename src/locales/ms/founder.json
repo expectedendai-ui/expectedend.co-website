@@ -40,6 +40,11 @@
       "label": "03 / 25 Februari 2026",
       "title": "Iman memberi kerja ini matlamat.",
       "body": "Saya kembali untuk membina alat yang menjadikan orang lebih kuat daripada sebelumnya."
+    },
+    "more": {
+      "label": "Baca kisahnya",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Kemudian saya berpindah tinggal bersama ayah pada umur 17 tahun, dan akaun itu semakin malap kerana <em>“Jika anda mengejar dua ekor arnab, anda tidak akan dapat menangkap seekor pun.”</em> <proverb>(peribahasa Rusia)</proverb> Pada usia itu, saya hanya mementingkan wang. Saya tidak memberikan sepenuh tenaga kepada @thewatercheck.",
     "third": "Kemudian <father>ayah</father> saya meninggal dunia secara mengejut pada <strong>10 Julai 2021.</strong> Saya masuk ke mod bertahan hidup, tertanya-tanya ke mana arah hidup saya. Untuk menghadapi kesakitan atas kematiannya, saya menutup pintu untuk menjadi ahli sihir web seperti yang pernah diajar oleh ayah saya, sehingga <strong>Januari 2026.</strong>",
     "stat": {
-      "from": "200,000 pengikut",
+      "from": "70,000 pengikut",
       "to": "7,000",
       "caption": "Itulah kedudukannya sekarang."
     },
@@ -161,6 +166,9 @@
       "title": "Peringatan ringkas yang disukai ramai.",
       "first": "The Water Check dahulu begini sahaja: saya memuat naik satu gambar setiap hari untuk mengingatkan orang supaya minum air, dan ia benar-benar membantu mereka minum air. Ruangan komennya <em>dibanjiri</em> orang. Itu sahaja yang dilakukannya, dan orang ramai menyukainya.",
       "second": "Kemudian sebuah bot memadam segala-galanya daripada halaman itu, dan kehidupan pun berjalan dari situ."
+    },
+    "video": {
+      "caption": "Lihat berapa ramai orang yang menyukainya."
     }
   },
   "footer": {

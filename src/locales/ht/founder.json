@@ -40,6 +40,11 @@
       "label": "03 / 25 fevriye 2026",
       "title": "Lafwa te bay travay la yon objektif.",
       "body": "Mwen tounen pou m bati zouti ki kite moun pi fò pase jan yo te ye."
+    },
+    "more": {
+      "label": "Li istwa yo",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Pita, lè m te gen 17 an, mwen al viv ak papa m, epi kont lan t ap mouri paske <em>“Si ou kouri dèyè de lapen, ou p ap kenbe okenn.”</em> <proverb>(pwovèb Ris)</proverb> Nan laj sa a, se lajan sèlman ki te enterese m. Mwen pa t bay @thewatercheck tout fòs mwen.",
     "third": "Apre sa, <father>papa</father> m mouri sanzatann le <strong>10 jiyè 2021.</strong> Mwen antre nan mòd siviv, m t ap mande tèt mwen ki kote lavi m prale. Pou m jere doulè lanmò l, mwen fèmen pòt sou majisyen entènèt papa m te konn aprann mwen vin ye a, jiska <strong>janvye 2026.</strong>",
     "stat": {
-      "from": "200,000 abòne",
+      "from": "70,000 abòne",
       "to": "7,000",
       "caption": "Se la li ye kounye a."
     },
@@ -161,6 +166,9 @@
       "title": "Yon rapèl senp moun te renmen.",
       "first": "The Water Check te senpman sa: mwen te poste yon foto chak jou pou m raple moun bwè dlo, epi sa te vrèman ede yo bwè dlo. Kòmantè yo te <em>debòde</em> ak moun. Se sa sèlman li te fè, epi moun te renmen l.",
       "second": "Apre sa, yon bot efase tout bagay sou paj la, epi lavi kontinye depi la."
+    },
+    "video": {
+      "caption": "Gade konbyen moun te renmen l."
     }
   },
   "footer": {

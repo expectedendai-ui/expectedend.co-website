@@ -6,6 +6,7 @@ import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
 import cyber from "./cyber.module.css";
 import pageStyles from "./denzel-page.module.css";
 import { useHomeMotion } from "./home-motion";
+import { BioDialog } from "./bio-dialog";
 import { VerseDialog } from "./verse-dialog";
 
 type DenzelPageProps = {
@@ -123,6 +124,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
   const { t } = useTranslation("founder");
   const mainRef = React.useRef<HTMLElement>(null);
   const [showVerse, setShowVerse] = React.useState(false);
+  const [bioOpener, setBioOpener] = React.useState<HTMLButtonElement | null>(null);
   useHomeMotion(mainRef);
   const turningPoints: readonly ArcStat[] = [
     { value: t("hero.stats.gradeValue"), suffix: t("hero.stats.gradeSuffix"), label: t("hero.stats.grade") },
@@ -214,6 +216,16 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
             </span>
           </li>
         </ol>
+        <div className={pageStyles.storyLinks} data-reveal>
+          <span>{t("coordinates.more.label")}</span>
+          <button type="button" className={pageStyles.storyLink} onClick={(event) => setBioOpener(event.currentTarget)}>
+            {t("coordinates.more.water")}
+          </button>
+          <a className={pageStyles.storyLink} href="https://mybiblelens.us/legal.html#about" target="_blank" rel="noreferrer">
+            {t("coordinates.more.bible")}
+            <ArrowUpRightIcon />
+          </a>
+        </div>
       </section>
 
       <article className={pageStyles.memoir} id="memoir" aria-labelledby="memoir-title">
@@ -463,6 +475,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
       </section>
 
       {showVerse && <VerseDialog onClose={() => setShowVerse(false)} />}
+      {bioOpener && <BioDialog returnFocusTo={bioOpener} onClose={() => setBioOpener(null)} />}
     </main>
   );
 }

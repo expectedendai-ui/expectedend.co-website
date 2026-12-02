@@ -40,6 +40,11 @@
       "label": "03 / 25 februarie 2026",
       "title": "Credința a dat un scop muncii.",
       "body": "M-am întors ca să construiesc instrumente care îi lasă pe oameni mai puternici decât i-au găsit."
+    },
+    "more": {
+      "label": "Citește poveștile",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Mai târziu, la 17 ani, m-am mutat la tata, iar contul murea, pentru că <em>„Cine aleargă după doi iepuri nu prinde niciunul.”</em> <proverb>(proverb rusesc)</proverb> La vârsta aceea, îmi păsa doar de bani. Nu dădeam tot ce aveam mai bun pentru @thewatercheck.",
     "third": "Apoi <father>tatăl</father> meu a murit pe neașteptate pe <strong>10 iulie 2021.</strong> Am intrat în modul de supraviețuire, întrebându-mă încotro se îndreaptă viața mea. Ca să fac față durerii morții lui, am închis ușa vrăjitorului webului care tata m-a învățat odată să fiu, până în <strong>ianuarie 2026.</strong>",
     "stat": {
-      "from": "200.000 de urmăritori",
+      "from": "70.000 de urmăritori",
       "to": "7.000",
       "caption": "Acolo a ajuns acum."
     },
@@ -161,6 +166,9 @@
       "title": "Un memento simplu pe care oamenii îl iubeau.",
       "first": "The Water Check era pur și simplu asta: postam o poză în fiecare zi ca să le amintesc oamenilor să bea apă, și chiar îi ajuta să bea apă. Comentariile erau <em>inundate</em> de oameni. Asta era tot ce făcea, iar oamenii îl iubeau.",
       "second": "Apoi un bot a șters totul de pe pagină, iar de acolo viața și-a urmat cursul."
+    },
+    "video": {
+      "caption": "Uite câți oameni l-au iubit."
     }
   },
   "footer": {

@@ -40,6 +40,11 @@
       "label": "03 / 25 februari 2026",
       "title": "Geloof gaf het werk een doel.",
       "body": "Ik kwam terug om tools te bouwen die mensen sterker achterlaten dan ze waren."
+    },
+    "more": {
+      "label": "Lees de verhalen",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Op mijn 17e trok ik bij mijn vader in, en het account ging dood, want <em>„Wie twee hazen tegelijk najaagt, vangt er geen.”</em> <proverb>(Russisch spreekwoord)</proverb> Op die leeftijd gaf ik alleen om het geld. Ik gaf @thewatercheck niet alles.",
     "third": "Toen overleed mijn <father>vader</father> onverwacht op <strong>10 juli 2021.</strong> Ik ging in overlevingsmodus en vroeg me af waar mijn leven naartoe ging. Om met de pijn van zijn dood om te gaan, sloot ik de deur naar de webtovenaar die mijn vader me ooit had leren zijn, tot <strong>januari 2026.</strong>",
     "stat": {
-      "from": "200.000 volgers",
+      "from": "70.000 volgers",
       "to": "7.000",
       "caption": "Daar staat het nu."
     },
@@ -161,6 +166,9 @@
       "title": "Een simpele herinnering waar mensen van hielden.",
       "first": "The Water Check was simpelweg dit: ik plaatste elke dag een foto om mensen eraan te herinneren water te drinken, en het hielp ze echt om water te drinken. De reacties werden <em>overspoeld</em> met mensen. Meer deed het niet, en mensen vonden het geweldig.",
       "second": "Toen wiste een bot alles van de pagina, en vanaf daar ging het leven zijn gang."
+    },
+    "video": {
+      "caption": "Kijk hoeveel mensen ervan hielden."
     }
   },
   "footer": {

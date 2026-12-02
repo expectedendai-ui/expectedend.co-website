@@ -40,6 +40,11 @@
       "label": "03 / 25 Şubat 2026",
       "title": "İman işe bir amaç kazandırdı.",
       "body": "İnsanları bulduklarından daha güçlü bırakan araçlar yapmak için geri döndüm."
+    },
+    "more": {
+      "label": "Hikâyeleri okuyun",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Daha sonra 17 yaşında babamın yanına taşındım ve hesap can çekişiyordu, çünkü <em>“İki tavşanı birden kovalayan, hiçbirini yakalayamaz.”</em> <proverb>(Rus atasözü)</proverb> O yaşta sadece parayı önemsiyordum. @thewatercheck'e kendimi tamamen vermiyordum.",
     "third": "Sonra <father>babam</father> <strong>10 Temmuz 2021'de</strong> beklenmedik bir şekilde hayatını kaybetti. Hayatımın nereye gittiğini merak ederek hayatta kalma moduna geçtim. Ölümünün acısıyla baş edebilmek için, babamın bir zamanlar olmamı öğrettiği web büyücüsü olmanın kapısını kapattım; ta ki <strong>Ocak 2026'ya</strong> kadar.",
     "stat": {
-      "from": "200.000 takipçi",
+      "from": "70.000 takipçi",
       "to": "7.000",
       "caption": "Şu an geldiği nokta bu."
     },
@@ -161,6 +166,9 @@
       "title": "İnsanların sevdiği basit bir hatırlatma.",
       "first": "The Water Check aslında sadece şuydu: İnsanlara su içmeyi hatırlatmak için her gün bir fotoğraf paylaşıyordum ve bu gerçekten su içmelerine yardımcı oldu. Yorumlar insanlarla <em>dolup taşıyordu</em>. Yaptığı tek şey buydu ve insanlar onu çok sevdi.",
       "second": "Sonra bir bot sayfadaki her şeyi sildi ve hayat oradan sonra kendi akışında devam etti."
+    },
+    "video": {
+      "caption": "Bakın ne kadar çok insan sevdi."
     }
   },
   "footer": {

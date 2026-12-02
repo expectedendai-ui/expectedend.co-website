@@ -75,6 +75,17 @@ export function BioDialog({ onClose, returnFocusTo }: BioDialogProps) {
             <p>
               <Trans t={t} i18nKey="bio.what.first" components={{ em: <em /> }} />
             </p>
+            <figure className={styles.waterBioVideoWrap}>
+              <video
+                className={styles.waterBioVideo}
+                src="/media/water-check/story/watercheck-story-2026-12.mp4"
+                poster="/media/water-check/story/watercheck-story-2026-12-poster.jpg"
+                controls
+                playsInline
+                preload="none"
+              />
+              <figcaption className={styles.waterBioVideoCaption}>{t("bio.video.caption")}</figcaption>
+            </figure>
             <p>{t("bio.what.second")}</p>
           </section>
         </div>

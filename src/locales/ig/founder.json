@@ -40,6 +40,11 @@
       "label": "03 / 25 Febụwarị 2026",
       "title": "Okwukwe nyere ọrụ ahụ ebumnuche.",
       "body": "Alaghachiri m iwu ngwaọrụ na-eme ka ndị mmadụ sie ike karịa otú ha dị mgbe ha chọtara ha."
+    },
+    "more": {
+      "label": "Gụọ akụkọ ndị a",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Mgbe e mesịrị, akwagara m ibi na papa m mgbe m dị afọ 17, akaụntụ ahụ na-anwụkwa n'ihi na <em>“Ọ bụrụ na ị chụwa oke bekee abụọ, ị gaghị ejide otu n'ime ha.”</em> <proverb>(ilu ndị Russia)</proverb> N'afọ ahụ, ọ bụ naanị ego ka m na-eche. Anaghị m etinye ike m niile na @thewatercheck.",
     "third": "Mgbe ahụ <father>nna m</father> nwụrụ na mberede na <strong>10 Julaị 2021.</strong> Abanyere m n'ọnọdụ ịlanarị, na-eche ebe ndụ m na-aga. Iji nagide ihe mgbu nke ọnwụ ya, emechiri m ụzọ ịbụ ọkachamara webụ ahụ nna m kụziiri m ịbụ, ruo <strong>Jenụwarị 2026.</strong>",
     "stat": {
-      "from": "Ndị na-eso 200,000",
+      "from": "Ndị na-eso 70,000",
       "to": "7,000",
       "caption": "Ebe ahụ ka ọ dị ugbu a."
     },
@@ -161,6 +166,9 @@
       "title": "Ihe ncheta dị mfe ndị mmadụ hụrụ n'anya.",
       "first": "The Water Check bụ naanị nke a: ebipụtara m foto kwa ụbọchị iji chetara ndị mmadụ ịṅụ mmiri, o nyekwara ha aka n'ezie ịṅụ mmiri. Ndị mmadụ <em>jupụtara</em> na nkọwa. Ọ bụ naanị ihe ọ na-eme, ndị mmadụ hụkwara ya n'anya.",
       "second": "Mgbe ahụ otu bot hichapụrụ ihe niile n'ibe ahụ, ndụ wee gaa n'ihu site n'ebe ahụ."
+    },
+    "video": {
+      "caption": "Lee ole ndị hụrụ ya n’anya."
     }
   },
   "footer": {

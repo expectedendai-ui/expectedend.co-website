@@ -40,6 +40,11 @@
       "label": "03 / 25 Oṣù Èrèlè 2026",
       "title": "Ìgbàgbọ́ fún iṣẹ́ náà ní ète.",
       "body": "Mo padà wá láti kọ́ àwọn irinṣẹ́ tó ń fi àwọn ènìyàn sílẹ̀ ní agbára ju bí wọ́n ṣe rí wọn lọ."
+    },
+    "more": {
+      "label": "Ka àwọn ìtàn náà",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Lẹ́yìn náà, mo kó lọ gbé pẹ̀lú bàbá mi nígbà tí mo pé ọmọ ọdún 17, àkọọ́lẹ̀ náà sì ń kú lọ nítorí pé <em>“Tí o bá ń lé ehoro méjì, o kò ní mú ọ̀kankan.”</em> <proverb>(òwe Rọ́ṣíà)</proverb> Ní ọjọ́ orí yẹn, owó nìkan ni mo bìkítà fún. N kò fi gbogbo agbára mi fún @thewatercheck.",
     "third": "Lẹ́yìn náà, <father>bàbá mi</father> kú lójijì ní <strong>10 Oṣù Agẹmọ 2021.</strong> Mo wọ ipò ìwàláàyè, mo ń ṣe kàyéfì ibi tí ìgbésí ayé mi ń lọ. Láti kojú ìrora ikú rẹ̀, mo ti ilẹ̀kùn mọ́ jíjẹ́ ògbóǹkangí wẹ́ẹ̀bù tí bàbá mi kọ́ mi láti jẹ́ nígbà kan, títí di <strong>Oṣù Ṣẹ́rẹ́ 2026.</strong>",
     "stat": {
-      "from": "Ọmọlẹ́yìn 200,000",
+      "from": "Ọmọlẹ́yìn 70,000",
       "to": "7,000",
       "caption": "Ibẹ̀ ló wà báyìí."
     },
@@ -161,6 +166,9 @@
       "title": "Ìránnilétí tó rọrùn tí àwọn ènìyàn fẹ́ràn.",
       "first": "The Water Check rọrùn báyìí: mo ń fi àwòrán kan sórí ẹ̀rọ lójoojúmọ́ láti rán àwọn ènìyàn létí láti mu omi, ó sì ràn wọ́n lọ́wọ́ láti mu omi ní tòótọ́. Àwọn ìsọ̀rọ̀ <em>kún fọ́fọ́</em> fún àwọn ènìyàn. Ohun tí ó ń ṣe nìyẹn, àwọn ènìyàn sì fẹ́ràn rẹ̀.",
       "second": "Lẹ́yìn náà, bọ́ọ̀tì kan pa gbogbo nǹkan rẹ́ kúrò lójú ìwé náà, ìgbésí ayé sì ń bá a lọ láti ibẹ̀."
+    },
+    "video": {
+      "caption": "Wo bí ọ̀pọ̀ ènìyàn ṣe fẹ́ràn rẹ̀ tó."
     }
   },
   "footer": {

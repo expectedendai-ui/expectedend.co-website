@@ -40,6 +40,11 @@
       "label": "03 / 2026. február 25.",
       "title": "A hit célt adott a munkának.",
       "body": "Azért tértem vissza, hogy olyan eszközöket építsek, amelyek erősebben hagyják az embereket, mint ahogy rájuk találtak."
+    },
+    "more": {
+      "label": "Olvasd el a történeteket",
+      "water": "The Water Check",
+      "bible": "MyBibleLens"
     }
   },
   "memoir": {
@@ -152,7 +157,7 @@
     "second": "Később, 17 évesen az apámhoz költöztem, és a fiók haldoklott, mert <em>„Aki két nyulat kerget, egyet sem fog.”</em> <proverb>(orosz közmondás)</proverb> Abban a korban csak a pénz érdekelt. Nem adtam bele mindent a @thewatercheck fiókba.",
     "third": "Aztán az <father>apám</father> váratlanul elhunyt <strong>2021. július 10-én.</strong> Túlélő üzemmódba kapcsoltam, és azon tűnődtem, merre tart az életem. Hogy elviseljem a halála okozta fájdalmat, bezártam az ajtót az elől, hogy az a webvarázsló legyek, akivé apám egykor tanított, egészen <strong>2026 januárjáig.</strong>",
     "stat": {
-      "from": "200 000 követő",
+      "from": "70 000 követő",
       "to": "7000",
       "caption": "Most itt tart."
     },
@@ -161,6 +166,9 @@
       "title": "Egy egyszerű emlékeztető, amit az emberek imádtak.",
       "first": "A The Water Check egyszerűen ennyi volt: minden egyes nap posztoltam egy képet, hogy emlékeztessem az embereket a vízivásra, és ez tényleg segített nekik inni. A kommenteket szó szerint <em>elárasztották</em> az emberek. Csak ennyit csinált, és az emberek imádták.",
       "second": "Aztán egy bot mindent letörölt az oldalról, onnantól pedig közbeszólt az élet."
+    },
+    "video": {
+      "caption": "Nézd, hány ember szerette."
     }
   },
   "footer": {
