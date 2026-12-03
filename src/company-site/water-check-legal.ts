@@ -184,7 +184,7 @@ export const WATER_CHECK_LEGAL = {
       {
         heading: "If you are outside the United States",
         paragraphs: [
-          "The app is offered in 43 languages, and your information is processed in the United States and wherever our providers operate. Where data protection laws like the GDPR apply, we rely on: performing our contract with you (to run the app), your explicit consent (for health information you choose to give us, which you give by ticking the box on the consent screen and can withdraw by changing your answers or deleting your account), our legitimate interests (to keep the app secure and improve it), and legal obligations. You may also complain to your local data protection authority.",
+          "The app is offered in 44 languages, and your information is processed in the United States and wherever our providers operate. Where data protection laws like the GDPR apply, we rely on: performing our contract with you (to run the app), your explicit consent (for health information you choose to give us, which you give by ticking the box on the consent screen and can withdraw by changing your answers or deleting your account), our legitimate interests (to keep the app secure and improve it), and legal obligations. You may also complain to your local data protection authority.",
         ],
       },
       {
