@@ -1,0 +1,160 @@
+import * as React from "react";
+import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
+
+const TAP_TRICKS: BubblesTrick[] = ["puff", "spin", "flip", "wave", "cheer"];
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+/**
+ * Bubbles swims along while the reader scrolls /thewatercheckpage (December 3, 2026). He leaves the hero when it
+ * scrolls away, crosses the page from side to side, gets left behind by a fast scroll and paddles back, puffs up or
+ * spins when the page flies, blows a trail of bubbles, and goes home when the big Bubbles further down is on screen.
+ * Decorative: hidden from assistive tech, and not shown at all when the reader asked for reduced motion.
+ */
+export function WaterSwimmer() {
+  const [enabled, setEnabled] = React.useState(false);
+  const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "idle", key: 0 });
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const fishRef = React.useRef<HTMLButtonElement>(null);
+  const trailRef = React.useRef<HTMLDivElement>(null);
+  const tapRef = React.useRef(0);
+
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function" || typeof window.IntersectionObserver !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setEnabled(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!enabled) return;
+    const root = rootRef.current;
+    const fish = fishRef.current;
+    const trail = trailRef.current;
+    if (!root || !fish || !trail) return;
+
+    const homes = Array.from(document.querySelectorAll<HTMLElement>(".waterLanding .wcs-hero-fish, .waterLanding .wcs-bigfish"));
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      }
+    });
+    for (const home of homes) observer.observe(home);
+
+    let frame = 0;
+    let last = performance.now();
+    let lastScroll = window.scrollY;
+    let speed = 0; // smoothed scroll speed, px per ms (down is positive)
+    let x = 0;
+    let y = 0;
+    let facing = -1; // the drawing looks left: -1 = left, 1 = right
+    let shown = false;
+    let lastTrick = 0;
+    let lastBubble = 0;
+    let lastMove = last;
+    let idleWaved = false;
+
+    const size = () => fish.offsetWidth || 72;
+
+    const blow = (now: number, bx: number, by: number) => {
+      if (now - lastBubble < 90 || trail.childElementCount > 22) return;
+      lastBubble = now;
+      const bubble = document.createElement("i");
+      const d = 5 + Math.random() * 9;
+      bubble.style.cssText = `left:${bx}px;top:${by}px;width:${d}px;height:${d}px;--dx:${(Math.random() - 0.5) * 30}px`;
+      bubble.addEventListener("animationend", () => bubble.remove(), { once: true });
+      trail.appendChild(bubble);
+    };
+
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const dt = clamp(now - last, 1, 50);
+      last = now;
+      const scroll = window.scrollY;
+      const raw = (scroll - lastScroll) / dt;
+      lastScroll = scroll;
+      speed += (raw - speed) * 0.18;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const s = size();
+      const wantShown = scroll > 80 && onScreen.size === 0;
+      if (wantShown !== shown) {
+        shown = wantShown;
+        root.dataset.on = shown ? "true" : "false";
+        if (shown) {
+          // Swim out from wherever the nearest home Bubbles just left the screen.
+          const goingDown = speed >= 0;
+          x = vw * 0.5 - s / 2;
+          y = goingDown ? -s : vh + s;
+        }
+      }
+      if (!shown) return;
+
+      // Side to side as the page moves: one crossing about every 700px.
+      const margin = vw < 640 ? 6 : 22;
+      const wave = 0.5 - 0.5 * Math.cos((scroll / 700) * Math.PI);
+      const targetX = margin + (vw - s - margin * 2) * wave;
+      // A fast scroll leaves him behind (the water rushes past), then he paddles back.
+      const drag = clamp(speed * 130, -vh * 0.32, vh * 0.32);
+      const targetY = clamp(vh * 0.6 + Math.sin(scroll / 240) * vh * 0.1 - drag, 70, vh - s - 16);
+
+      const px = x;
+      const py = y;
+      x += (targetX - x) * 0.07;
+      y += (targetY - y) * 0.09;
+      const vx = x - px;
+      const vy = y - py;
+      if (Math.abs(vx) > 0.35) facing = vx > 0 ? 1 : -1;
+      const tilt = clamp(vy * 3.2, -26, 26) * (facing === 1 ? 1 : -1);
+      root.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      fish.style.transform = `rotate(${tilt.toFixed(1)}deg) scaleX(${facing === 1 ? -1 : 1})`;
+
+      const moving = Math.hypot(vx, vy);
+      if (moving > 1.4) {
+        lastMove = now;
+        idleWaved = false;
+        blow(now, x + s / 2 - facing * s * 0.42, y + s * 0.5);
+      }
+
+      const fast = Math.abs(speed);
+      if (now - lastTrick > 1700 && fast > 2.6) {
+        lastTrick = now;
+        setTrick((current) => ({ trick: fast > 5.5 ? "spin" : "puff", key: current.key + 1 }));
+      } else if (!idleWaved && now - lastMove > 2600 && now - lastTrick > 1700) {
+        idleWaved = true;
+        lastTrick = now;
+        setTrick((current) => ({ trick: "wave", key: current.key + 1 }));
+      }
+    };
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      trail.replaceChildren();
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
+
+  return (
+    <div className="wcs-swim-layer" aria-hidden="true">
+      <div ref={trailRef} className="wcs-swim-trail" />
+      <div ref={rootRef} className="wcs-swim" data-on="false">
+        <button
+          ref={fishRef}
+          type="button"
+          tabIndex={-1}
+          className="wcs-swim-fish"
+          onClick={() => {
+            tapRef.current += 1;
+            setTrick((current) => ({ trick: TAP_TRICKS[tapRef.current % TAP_TRICKS.length], key: current.key + 1 }));
+          }}
+        >
+          <Bubbles trick={trick.trick} trickKey={trick.key} size={84} />
+        </button>
+      </div>
+    </div>
+  );
+}

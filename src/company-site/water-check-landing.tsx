@@ -3,6 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { WATER_CHECK_APP_STORE_URL } from "./content";
 import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
 import "./water-check-landing.css";
+import { WaterSwimmer } from "./water-check-swimmer";
 
 type Props = { onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void };
 
@@ -77,6 +78,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
 
   return (
     <div className="waterLanding">
+      <WaterSwimmer />
       <main>
         <header className="wcs-hero">
           <div className="wrap">
