@@ -5,10 +5,10 @@ import { BioDialog } from "./bio-dialog";
 import { ContactDialog } from "./contact-dialog";
 import { PROJECTS, SERVICES } from "./content";
 import { useContentText } from "./content-i18n";
-import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
 import cyber from "./cyber.module.css";
-import { AndroidMark, AppStoreMark, ServiceArt, tiltHandlers, useHomeMotion } from "./home-motion";
+import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
 import styles from "./home.module.css";
+import { AndroidMark, AppStoreMark, ServiceArt, tiltHandlers, useHomeMotion } from "./home-motion";
 import { ProofOfWork } from "./proof-of-work";
 
 type HomePageProps = {
@@ -66,76 +66,90 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h2>
           </div>
           <div className={styles.projectGrid}>
-            {PROJECTS.filter((project) => !project.artVariant.endsWith("-store")).map(projectText).map((project, index) => (
-              <article
-                className={styles.card}
-                key={project.name}
-                data-reveal
-                data-tone={project.artVariant}
-                style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
-              >
-                <a
-                  className={styles.stage}
-                  {...tilt}
-                  href={project.destination.href}
-                  {...(project.destination.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : { onClick: onNavigate })}
-                  aria-label={t("projects.visit", { name: project.name })}
+            {PROJECTS.filter((project) => !project.artVariant.endsWith("-store"))
+              .map(projectText)
+              .map((project, index) => (
+                <article
+                  className={styles.card}
+                  key={project.name}
+                  data-reveal
+                  data-tone={project.artVariant}
+                  style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
                 >
-                  <span className={styles.stageTag} aria-hidden="true">
-                    EE / {String(index + 1).padStart(3, "0")}
-                  </span>
-                  <img className={styles.icon} src={project.image} alt="" width="148" height="148" loading="lazy" decoding="async" />
-                  <span className={styles.stageGlow} aria-hidden="true" />
-                </a>
-                <div className={styles.body}>
-                  <div className={styles.meta}>
-                    {project.badge ? (
-                      <span className={styles.chip}>
-                        {project.artVariant === "mybiblelens" ? <AppStoreMark /> : null}
-                        {project.badge}
-                      </span>
-                    ) : null}
-                    <span className={`${styles.chip} ${styles.chipSoft}`}>
-                      <AndroidMark />
-                      {t("projects.android")}
+                  <a
+                    className={styles.stage}
+                    {...tilt}
+                    href={project.destination.href}
+                    {...(project.destination.href.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : { onClick: onNavigate })}
+                    aria-label={t("projects.visit", { name: project.name })}
+                  >
+                    <span className={styles.stageTag} aria-hidden="true">
+                      EE / {String(index + 1).padStart(3, "0")}
                     </span>
-                  </div>
-                  <h3 className={styles.name}>{project.name}</h3>
-                  <p className={styles.category}>{project.category}</p>
-                  <p className={styles.tagline}>{project.tagline}</p>
-                  <div className={cyber.actions}>
-                    <a
-                      className={`${cyber.btn} ${cyber.btnLight}`}
-                      href={project.destination.href}
-                      {...(project.destination.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : { onClick: onNavigate })}
-                    >
-                      {project.destination.actionLabel}
-                      <ArrowUpRightIcon />
-                    </a>
-                    {project.name === "The Water Check" ? (
-                      <button
-                        className={cyber.btn}
-                        type="button"
-                        aria-label={t("projects.actionFor", { action: t("projects.bio"), name: project.name })}
-                        onClick={(event) => setBioOpener(event.currentTarget)}
-                      >
-                        {t("projects.bio")}
-                      </button>
-                    ) : project.secondaryAction ? (
+                    <img
+                      className={styles.icon}
+                      src={project.image}
+                      alt=""
+                      width="148"
+                      height="148"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className={styles.stageGlow} aria-hidden="true" />
+                  </a>
+                  <div className={styles.body}>
+                    <div className={styles.meta}>
+                      {project.badge ? (
+                        <span className={styles.chip}>
+                          {project.artVariant === "mybiblelens" || project.artVariant === "watercheck" ? <AppStoreMark /> : null}
+                          {project.badge}
+                        </span>
+                      ) : null}
+                      <span className={`${styles.chip} ${styles.chipSoft}`}>
+                        <AndroidMark />
+                        {t("projects.android")}
+                      </span>
+                    </div>
+                    <h3 className={styles.name}>{project.name}</h3>
+                    <p className={styles.category}>{project.category}</p>
+                    <p className={styles.tagline}>{project.tagline}</p>
+                    <div className={cyber.actions}>
                       <a
-                        className={cyber.btn}
-                        href={project.secondaryAction.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={t("projects.actionFor", { action: project.secondaryAction.label, name: project.name })}
+                        className={`${cyber.btn} ${cyber.btnLight}`}
+                        href={project.destination.href}
+                        {...(project.destination.href.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : { onClick: onNavigate })}
                       >
-                        {project.secondaryAction.label}
+                        {project.destination.actionLabel}
+                        <ArrowUpRightIcon />
                       </a>
-                    ) : null}
+                      {project.name === "The Water Check" ? (
+                        <button
+                          className={cyber.btn}
+                          type="button"
+                          aria-label={t("projects.actionFor", { action: t("projects.bio"), name: project.name })}
+                          onClick={(event) => setBioOpener(event.currentTarget)}
+                        >
+                          {t("projects.bio")}
+                        </button>
+                      ) : project.secondaryAction ? (
+                        <a
+                          className={cyber.btn}
+                          href={project.secondaryAction.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={t("projects.actionFor", { action: project.secondaryAction.label, name: project.name })}
+                        >
+                          {project.secondaryAction.label}
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
           </div>
         </div>
       </section>
@@ -143,7 +157,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className={`${cyber.section} ${styles.behindSection}`} aria-labelledby="behind-title">
         <div className={cyber.wrap}>
           <div className={styles.behind} data-reveal>
-            <img className={styles.behindPhoto} src="/media/denzel-founder-scroll-poster.jpg" alt="" width="2560" height="1136" loading="lazy" decoding="async" />
+            <img
+              className={styles.behindPhoto}
+              src="/media/denzel-founder-scroll-poster.jpg"
+              alt=""
+              width="2560"
+              height="1136"
+              loading="lazy"
+              decoding="async"
+            />
             <div className={styles.behindCopy}>
               <p className={cyber.eyebrow}>{t("behind.eyebrow")}</p>
               <h2 id="behind-title" className={cyber.title}>
@@ -191,7 +213,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <h3>{title}</h3>
                     <p>{body}</p>
                   </span>
-                  <svg className={styles.serviceArrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <svg
+                    className={styles.serviceArrow}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
                     <path d="M7 17 17 7" />
                     <path d="M8 7h9v9" />
                   </svg>
@@ -220,7 +252,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   onClick={(event) => setActiveService({ reason: preview.reason, opener: event.currentTarget })}
                 >
                   {t("services.start")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
                     <path d="M5 12h14" />
                     <path d="m13 6 6 6-6 6" />
                   </svg>
@@ -231,7 +272,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {activeService && <ContactDialog initialReason={activeService.reason} returnFocusTo={activeService.opener} onClose={() => setActiveService(null)} />}
+      {activeService && (
+        <ContactDialog
+          initialReason={activeService.reason}
+          returnFocusTo={activeService.opener}
+          onClose={() => setActiveService(null)}
+        />
+      )}
 
       {bioOpener && <BioDialog returnFocusTo={bioOpener} onClose={() => setBioOpener(null)} />}
     </main>

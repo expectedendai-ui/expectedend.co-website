@@ -34,7 +34,7 @@ export const PROJECTS = [
     },
     image: "/brand/thewatercheck.png",
     tagline: "Understand what you drink. Your own water number, in a tap.",
-    badge: "Releasing in 2027",
+    badge: "On the App Store",
     artVariant: "watercheck",
     titleClassName: "",
   },
@@ -102,7 +102,7 @@ export const PROOF_OF_WORK: ReadonlyArray<{ id: string; items: readonly ProofIte
     id: "products",
     items: [
       { name: "MyBibleLens", category: "Faith app · iOS", status: "On the App Store", tone: "live", icon: "mybiblelens" },
-      { name: "The Water Check", category: "Hydration app · iOS", status: "Releasing in 2027", tone: "building", icon: "watercheck" },
+      { name: "The Water Check", category: "Hydration app · iOS", status: "On the App Store", tone: "live", icon: "watercheck" },
       { name: "MyBibleLens for Android", category: "Google Play", status: "Closed testing", tone: "building", icon: "android" },
       { name: "Scripture Canvas", category: "Infinite canvas", status: "Live", tone: "live", icon: "canvas" },
       { name: "Journey plans", category: "Reading plans + seals", status: "Live", tone: "live", icon: "route" },
@@ -143,22 +143,14 @@ export const SERVICES = [
     "Your custom business home. CRM, finance, projects, team tools, and whatever capability you need next—all in one place.",
     "HeadQuarters",
   ],
-  [
-    "06",
-    "Automations",
-    "Replace repetitive work with connected workflows that keep your business moving.",
-    "Automations",
-  ],
+  ["06", "Automations", "Replace repetitive work with connected workflows that keep your business moving.", "Automations"],
   [
     "07",
     "Client Portals",
     "Give customers or members one polished place to communicate, book, share files, and track progress.",
     "Client Portals",
   ],
-  [
-    "08",
-    "Digital Rescue",
-    "Repair, modernize, or rebuild software that no longer works for your business.",
-    "Digital Rescue",
-  ],
+  ["08", "Digital Rescue", "Repair, modernize, or rebuild software that no longer works for your business.", "Digital Rescue"],
 ] as const;
+
+export const WATER_CHECK_APP_STORE_URL = "https://apps.apple.com/us/app/the-water-check/id6799461651";
