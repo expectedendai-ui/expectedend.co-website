@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { WATER_CHECK_APP_STORE_URL } from "./content";
 import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
 import "./water-check-landing.css";
 import { WaterSwimmer } from "./water-check-swimmer";
@@ -92,7 +91,8 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               </h1>
               <p className="wcs-hero-sub">{t("landing.hero.sub")}</p>
               <div className="wcs-badges">
-                <a className="wcs-store wcs-store-live" href={WATER_CHECK_APP_STORE_URL} target="_blank" rel="noreferrer">
+                <button type="button" className="wcs-store" disabled>
+                  <span className="wcs-soon">{t("landing.hero.comingSoon")}</span>
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.2 1.3-2.5 1.3-2.5s-2.5-1-2.8-3.6ZM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z" />
                   </svg>
@@ -100,7 +100,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
                     <small>{t("landing.hero.appStoreLead")}</small>
                     <strong>{t("landing.hero.appStore")}</strong>
                   </span>
-                </a>
+                </button>
                 <button type="button" className="wcs-store" disabled>
                   <span className="wcs-soon">{t("landing.hero.comingSoon")}</span>
                   <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
