@@ -4,7 +4,7 @@
     "hero": {
       "title": "Afiyetle için.<break/><em>Saymayı</em> bize bırakın.",
       "sub": "Size özel günlük su miktarı. İçeceğinizi tek dokunuşla kaydedin. Galon kuralı yok, suçluluk yok.",
-      "comingSoon": "2027'de çıkıyor",
+      "comingSoon": "Çok yakında",
       "appStoreLead": "Şuradan indirin",
       "appStore": "App Store",
       "googlePlayLead": "Buradan edinin",
@@ -139,13 +139,24 @@
       "accessibility": "Erişilebilirlik",
       "contact": "İletişim",
       "note": "The Water Check genel bir sağlıklı yaşam uygulamasıdır. Hiçbir rahatsızlığı teşhis etmez, tedavi etmez veya önlemez ve bir sağlık uzmanının tavsiyesinin yerini tutmaz. Acil bir durumda 911'i veya yerel acil durum numaranızı arayın. Uygulama ekranları uydurma verilerle bir test sürümünü gösterir; özellikler yayından önce değişebilir."
+    },
+    "swim": {
+      "wait": "Beni bekle!",
+      "dizzy": "Başım dönüyor...",
+      "idle": "Susadın mı?",
+      "tickle": "Hey, gıdıklanıyorum!",
+      "workout": "Güzel koşu! Su iç.",
+      "log": "Tek dokunuş. Tamam.",
+      "scan": "Tarat şunu. Meraklıyım.",
+      "widgets": "Vay, widget’lar!",
+      "crew": "Ekibini getir!",
+      "days": "Her gün önemli."
     }
   },
   "app": {
     "eyebrow": "Uygulama",
     "title": "Suyunuz, gün gün.",
     "body": "Kişisel bir tahminle başlayın, ardından gün boyunca içecekleri ve su açısından zengin yiyecekleri kaydedin. İlerlemenizi uygulamada, Ana Ekranınızda ve ay boyunca görün.",
-    "comingSoon": "2027'de iPhone ve Android için çıkıyor",
     "calculator": "Ücretsiz hesaplayıcıyı deneyin",
     "caveat": "Hesaplayıcı burada hesap olmadan çalışır. Uygulama ekran görüntüleri bir önizleme sürümünü gösterir; özellikler ve kullanılabilirlik yayından önce değişebilir.",
     "screens": {

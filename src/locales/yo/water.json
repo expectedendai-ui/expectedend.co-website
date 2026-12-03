@@ -4,7 +4,7 @@
     "hero": {
       "title": "Mu omi.<break/>Àwa yóò <em>máa kà á</em>.",
       "sub": "Iye omi ojoojúmọ́ tìrẹ. Kọ ohun mímu sílẹ̀ pẹ̀lú títẹ̀ kan. Kò sí òfin gálọ́ọ̀nù, kò sí ẹ̀bi.",
-      "comingSoon": "Yóò jáde ní 2027",
+      "comingSoon": "Ó ń bọ̀ láìpẹ́",
       "appStoreLead": "Gbà á lórí",
       "appStore": "App Store",
       "googlePlayLead": "Gbà á lórí",
@@ -139,13 +139,24 @@
       "accessibility": "Ìwọlé fún gbogbo ènìyàn",
       "contact": "Kàn sí wa",
       "note": "The Water Check jẹ́ áàpù àlàáfíà gbogbogbò. Kì í ṣe ìdámọ̀, ìtọ́jú tàbí ìdènà àìsàn kankan, kì í sì í ṣe àrọ́pò fún ìmọ̀ràn òṣìṣẹ́ ìlera. Ní ìgbà pàjáwìrì, pe 911 tàbí nọ́ńbà pàjáwìrì ní agbègbè rẹ. Àwòrán áàpù ń fi ẹ̀dà ìdánwò pẹ̀lú ìsọfúnni tí a hùmọ̀ hàn; àwọn ẹ̀yà lè yípadà kí ó tó jáde."
+    },
+    "swim": {
+      "wait": "Dúró dè mí!",
+      "dizzy": "Ojú ń pòòyì mí...",
+      "idle": "Ṣé òǹgbẹ ń gbẹ ọ́?",
+      "tickle": "Hẹ́ẹ̀, ó ń rín mi lára!",
+      "workout": "Eré dáadáa! Mu omi.",
+      "log": "Ìfọwọ́kàn kan. Ó parí.",
+      "scan": "Ṣe àyẹ̀wò rẹ̀. Mo fẹ́ mọ̀.",
+      "widgets": "Ooh, àwọn widget!",
+      "crew": "Mú ẹgbẹ́ rẹ wá!",
+      "days": "Gbogbo ọjọ́ ló ṣe pàtàkì."
     }
   },
   "app": {
     "eyebrow": "Áàpù náà",
     "title": "Omi rẹ, ọjọ́ dé ọjọ́.",
     "body": "Bẹ̀rẹ̀ pẹ̀lú ìṣirò àfojúbù tìrẹ, lẹ́yìn náà kọ ohun mímu àti oúnjẹ olómi sílẹ̀ bí ọjọ́ rẹ ṣe ń lọ. Wo ìlọsíwájú rẹ nínú áàpù, lórí ojú-ìbojú ilé rẹ, àti jálẹ̀ oṣù.",
-    "comingSoon": "Yóò jáde ní 2027 fún iPhone àti Android",
     "calculator": "Gbìyànjú ẹ̀rọ ìṣirò ọ̀fẹ́",
     "caveat": "Ẹ̀rọ ìṣirò ń ṣiṣẹ́ níbí láìsí àkọọ́lẹ̀. Àwòrán áàpù ń fi ẹ̀dà àkọ́wò hàn; àwọn ẹ̀yà àti wíwà rẹ̀ lè yípadà kí ó tó jáde.",
     "screens": {

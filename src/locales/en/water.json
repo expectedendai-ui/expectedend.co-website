@@ -4,7 +4,7 @@
     "hero": {
       "title": "Drink up.<break/>We'll <em>keep count</em>.",
       "sub": "Your own daily water number. Log a drink in one tap. No gallon rules, no guilt.",
-      "comingSoon": "Releasing in 2027",
+      "comingSoon": "Coming soon",
       "appStoreLead": "Download on the",
       "appStore": "App Store",
       "googlePlayLead": "Get it on",
@@ -139,13 +139,24 @@
       "accessibility": "Accessibility",
       "contact": "Contact",
       "note": "The Water Check is a general wellness app. It does not diagnose, treat or prevent any condition, and it is not a substitute for advice from a healthcare professional. In an emergency, call 911 or your local emergency number. App screens show a test build with made-up data; features may change before release."
+    },
+    "swim": {
+      "wait": "Wait for me!",
+      "dizzy": "I'm so dizzy...",
+      "idle": "Thirsty yet?",
+      "tickle": "Hey, that tickles!",
+      "workout": "Nice run! Drink up.",
+      "log": "One tap. Done.",
+      "scan": "Scan it. I'm nosy.",
+      "widgets": "Ooh, widgets!",
+      "crew": "Bring your crew!",
+      "days": "Every day counts."
     }
   },
   "app": {
     "eyebrow": "The app",
     "title": "Your water, day by day.",
     "body": "Start with a personal estimate, then log drinks and water-rich food as your day unfolds. See your progress in the app, on your Home Screen, and across the month.",
-    "comingSoon": "Releasing in 2027 for iPhone and Android",
     "calculator": "Try the free calculator",
     "caveat": "The calculator works here without an account. App screenshots show a preview build; features and availability may change before release.",
     "screens": {

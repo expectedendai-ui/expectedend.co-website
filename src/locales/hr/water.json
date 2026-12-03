@@ -4,7 +4,7 @@
     "hero": {
       "title": "Pijte.<break/>Mi ćemo <em>brojati</em>.",
       "sub": "Vaš vlastiti dnevni broj za vodu. Zabilježite piće jednim dodirom. Bez pravila o galonu, bez krivnje.",
-      "comingSoon": "Izlazi 2027.",
+      "comingSoon": "Uskoro",
       "appStoreLead": "Preuzmite na",
       "appStore": "App Store",
       "googlePlayLead": "Nabavite na",
@@ -139,13 +139,24 @@
       "accessibility": "Pristupačnost",
       "contact": "Kontakt",
       "note": "The Water Check je aplikacija za opću dobrobit. Ne dijagnosticira, ne liječi i ne sprječava nikakvo stanje te nije zamjena za savjet zdravstvenog djelatnika. U hitnom slučaju nazovite 911 ili lokalni broj za hitne slučajeve. Zasloni aplikacije prikazuju testnu verziju s izmišljenim podacima; značajke se mogu promijeniti prije izlaska."
+    },
+    "swim": {
+      "wait": "Čekaj me!",
+      "dizzy": "Vrti mi se...",
+      "idle": "Jesi li već žedan?",
+      "tickle": "Hej, to škaklja!",
+      "workout": "Dobro trčanje! Popij nešto.",
+      "log": "Jedan dodir. Gotovo.",
+      "scan": "Skeniraj to. Znatiželjan sam.",
+      "widgets": "Ooo, widgeti!",
+      "crew": "Dovedi svoju ekipu!",
+      "days": "Svaki dan se računa."
     }
   },
   "app": {
     "eyebrow": "Aplikacija",
     "title": "Vaša voda, dan po dan.",
     "body": "Počnite s osobnom procjenom, a zatim bilježite pića i hranu bogatu vodom kako vam dan teče. Pratite svoj napredak u aplikaciji, na početnom zaslonu i kroz cijeli mjesec.",
-    "comingSoon": "Izlazi 2027. za iPhone i Android",
     "calculator": "Isprobajte besplatni kalkulator",
     "caveat": "Kalkulator ovdje radi bez računa. Snimke zaslona aplikacije prikazuju pretpremijernu verziju; značajke i dostupnost mogu se promijeniti prije izlaska.",
     "screens": {

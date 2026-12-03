@@ -4,7 +4,7 @@
     "hero": {
       "title": "Ṅụọ mmiri.<break/>Anyị ga-<em>agụ ọnụ ya</em>.",
       "sub": "Ọnụọgụ mmiri gị kwa ụbọchị, nke gị naanị. Dekọọ ihe ọṅụṅụ n'otu mpị. Enweghị iwu galọn, enweghị ịta onwe gị ụta.",
-      "comingSoon": "Ọ ga-apụta na 2027",
+      "comingSoon": "Ọ na-abịa n'oge na-adịghị anya",
       "appStoreLead": "Budata na",
       "appStore": "App Store",
       "googlePlayLead": "Nweta ya na",
@@ -139,13 +139,24 @@
       "accessibility": "Ịdị mfe iji",
       "contact": "Kpọtụrụ anyị",
       "note": "The Water Check bụ ngwa ọdịmma ahụike izugbe. Ọ naghị achọpụta, agwọ ma ọ bụ egbochi ọrịa ọ bụla, ọ bụghịkwa ihe nnọchi maka ndụmọdụ onye ọkachamara ahụike. N'oge ihe mberede, kpọọ 911 ma ọ bụ nọmba ihe mberede mpaghara gị. Ihuenyo ngwa ahụ na-egosi ụdị nnwale nwere data e chepụtara echepụta; njirimara nwere ike ịgbanwe tupu mwepụta."
+    },
+    "swim": {
+      "wait": "Chere m!",
+      "dizzy": "Isi na-agba m okirikiri...",
+      "idle": "Akpịrị ọ na-akpọ gị nkụ?",
+      "tickle": "Hei, ọ na-akọ m akọ!",
+      "workout": "Ọsọ ọma! Ṅụọ mmiri.",
+      "log": "Otu mmetụ. O gwụla.",
+      "scan": "Nyochaa ya. Achọrọ m ịma.",
+      "widgets": "Ewoo, widget!",
+      "crew": "Kpọta ndị otu gị!",
+      "days": "Ụbọchị ọ bụla dị mkpa."
     }
   },
   "app": {
     "eyebrow": "Ngwa ahụ",
     "title": "Mmiri gị, kwa ụbọchị.",
     "body": "Malite na ntụle nke gị, wee dekọọ ihe ọṅụṅụ na nri nwere ọtụtụ mmiri ka ụbọchị gị na-aga. Hụ ọganihu gị na ngwa ahụ, n'ihuenyo mbụ gị, na n'ọnwa niile.",
-    "comingSoon": "Ọ ga-apụta na 2027 maka iPhone na Android",
     "calculator": "Nwalee ihe mgbako n'efu",
     "caveat": "Ihe mgbako ahụ na-arụ ọrụ ebe a na-enweghị akaụntụ. Foto ihuenyo ngwa ahụ na-egosi ụdị nlele tupu mwepụta; njirimara na nnweta nwere ike ịgbanwe tupu mwepụta.",
     "screens": {

@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / प्रोजेक्ट",
-    "title": "MyBibleLens App Store पर। <break/><em>The Water Check: 2027 में रिलीज़.</em>",
     "visit": "{{name}} देखें",
     "android": "Android जल्द आ रहा है",
     "bio": "बायो",
@@ -33,7 +32,8 @@
     "lead": "ऐप, वेबसाइट, AI टूल, फ़िल्में और कैंपेन, सब इन-हाउस डिज़ाइन, कोड और लॉन्च किए गए। यह रहे उनमें से कुछ।",
     "stats": {
       "apps": "App Store पर <strong>MyBibleLens</strong>",
-      "languages": "MyBibleLens में <strong>43 भाषाएँ</strong>",
+      "water": "App Store पर <strong>The Water Check</strong>",
+      "languages": "MyBibleLens में <strong>44 भाषाएँ</strong>",
       "years": "<strong>10 साल</strong> से ऑनलाइन निर्माण, सतह से लेकर डीप वेब तक",
       "inHouse": "<strong>आइडिया से लॉन्च तक</strong>, सब इन-हाउस"
     },

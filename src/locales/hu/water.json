@@ -4,7 +4,7 @@
     "hero": {
       "title": "Igyon csak.<break/>Mi <em>számoljuk</em>.",
       "sub": "Az Ön saját napi vízmennyisége. Egy koppintással rögzíthet egy italt. Nincs gallonszabály, nincs bűntudat.",
-      "comingSoon": "Megjelenés: 2027",
+      "comingSoon": "Hamarosan",
       "appStoreLead": "Töltse le:",
       "appStore": "App Store",
       "googlePlayLead": "Szerezze meg:",
@@ -139,13 +139,24 @@
       "accessibility": "Akadálymentesség",
       "contact": "Kapcsolat",
       "note": "A The Water Check általános jólléti alkalmazás. Nem diagnosztizál, nem kezel és nem előz meg semmilyen betegséget, és nem helyettesíti egy egészségügyi szakember tanácsát. Vészhelyzetben hívja a 911-et vagy a helyi segélyhívó számot. Az alkalmazás képernyőképei kitalált adatokkal futó tesztverziót mutatnak; a funkciók a megjelenésig változhatnak."
+    },
+    "swim": {
+      "wait": "Várj meg!",
+      "dizzy": "Úgy szédülök...",
+      "idle": "Szomjas vagy már?",
+      "tickle": "Hé, ez csiklandoz!",
+      "workout": "Szép futás! Igyál.",
+      "log": "Egy koppintás. Kész.",
+      "scan": "Szkenneld be. Kíváncsi vagyok.",
+      "widgets": "Ó, widgetek!",
+      "crew": "Hozd a csapatod!",
+      "days": "Minden nap számít."
     }
   },
   "app": {
     "eyebrow": "Az alkalmazás",
     "title": "Az Ön vize, napról napra.",
     "body": "Kezdjen egy személyes becsléssel, aztán rögzítse az italokat és a vízben gazdag ételeket, ahogy telik a napja. Kövesse a haladását az alkalmazásban, a Főképernyőn és az egész hónapon át.",
-    "comingSoon": "Megjelenés 2027-ben iPhone-ra és Androidra",
     "calculator": "Próbálja ki az ingyenes kalkulátort",
     "caveat": "A kalkulátor itt fiók nélkül is működik. Az alkalmazás képernyőképei előzetes verziót mutatnak; a funkciók és az elérhetőség a megjelenésig változhatnak.",
     "screens": {

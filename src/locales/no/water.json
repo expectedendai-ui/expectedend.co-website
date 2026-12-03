@@ -4,7 +4,7 @@
     "hero": {
       "title": "Drikk opp.<break/>Vi <em>holder tellingen</em>.",
       "sub": "Ditt eget daglige vanntall. Logg en drikk med ett trykk. Ingen gallonregler, ingen dårlig samvittighet.",
-      "comingSoon": "Lanseres i 2027",
+      "comingSoon": "Kommer snart",
       "appStoreLead": "Last ned fra",
       "appStore": "App Store",
       "googlePlayLead": "Tilgjengelig på",
@@ -139,13 +139,24 @@
       "accessibility": "Tilgjengelighet",
       "contact": "Kontakt",
       "note": "The Water Check er en app for generell velvære. Den diagnostiserer, behandler eller forebygger ingen tilstand og erstatter ikke råd fra helsepersonell. I en nødsituasjon, ring 911 eller ditt lokale nødnummer. Appskjermene viser en testversjon med oppdiktede data; funksjoner kan endres før lansering."
+    },
+    "swim": {
+      "wait": "Vent på meg!",
+      "dizzy": "Jeg er så svimmel...",
+      "idle": "Tørst ennå?",
+      "tickle": "Hei, det kiler!",
+      "workout": "Bra løp! Drikk litt.",
+      "log": "Ett trykk. Ferdig.",
+      "scan": "Skann den. Jeg er nysgjerrig.",
+      "widgets": "Åh, widgeter!",
+      "crew": "Ta med gjengen!",
+      "days": "Hver dag teller."
     }
   },
   "app": {
     "eyebrow": "Appen",
     "title": "Vannet ditt, dag for dag.",
     "body": "Start med et personlig anslag, og logg så drikke og vannrik mat etter hvert som dagen går. Se fremgangen din i appen, på Hjem-skjermen og gjennom hele måneden.",
-    "comingSoon": "Lanseres i 2027 for iPhone og Android",
     "calculator": "Prøv den gratis kalkulatoren",
     "caveat": "Kalkulatoren fungerer her uten konto. Skjermbildene fra appen viser en forhåndsversjon; funksjoner og tilgjengelighet kan endres før lansering.",
     "screens": {

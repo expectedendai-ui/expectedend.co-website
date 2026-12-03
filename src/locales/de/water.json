@@ -4,7 +4,7 @@
     "hero": {
       "title": "Trink was.<break/>Wir <em>zählen mit</em>.",
       "sub": "Deine eigene tägliche Wasserzahl. Trag ein Getränk mit einem Tipp ein. Keine Gallonen-Regeln, kein schlechtes Gewissen.",
-      "comingSoon": "Erscheint 2027",
+      "comingSoon": "Bald erhältlich",
       "appStoreLead": "Laden im",
       "appStore": "App Store",
       "googlePlayLead": "Jetzt bei",
@@ -139,13 +139,24 @@
       "accessibility": "Barrierefreiheit",
       "contact": "Kontakt",
       "note": "The Water Check ist eine allgemeine Wellness-App. Sie diagnostiziert, behandelt oder verhindert keine Erkrankung und ersetzt nicht den Rat von medizinischem Fachpersonal. Ruf im Notfall die 911 oder deine örtliche Notrufnummer an. Die App-Bildschirme zeigen eine Testversion mit erfundenen Daten; Funktionen können sich vor der Veröffentlichung ändern."
+    },
+    "swim": {
+      "wait": "Warte auf mich!",
+      "dizzy": "Mir ist so schwindelig...",
+      "idle": "Schon durstig?",
+      "tickle": "Hey, das kitzelt!",
+      "workout": "Guter Lauf! Trink was.",
+      "log": "Ein Tipp. Fertig.",
+      "scan": "Scann es. Ich bin neugierig.",
+      "widgets": "Ooh, Widgets!",
+      "crew": "Bring deine Crew mit!",
+      "days": "Jeder Tag zählt."
     }
   },
   "app": {
     "eyebrow": "Die App",
     "title": "Dein Wasser, Tag für Tag.",
     "body": "Starte mit einer persönlichen Schätzung und trag dann im Lauf des Tages Getränke und wasserreiche Lebensmittel ein. Sieh deinen Fortschritt in der App, auf deinem Home-Bildschirm und über den ganzen Monat.",
-    "comingSoon": "Erscheint 2027 für iPhone und Android",
     "calculator": "Kostenlosen Rechner ausprobieren",
     "caveat": "Der Rechner funktioniert hier ohne Konto. App-Screenshots zeigen eine Vorschauversion; Funktionen und Verfügbarkeit können sich vor der Veröffentlichung ändern.",
     "screens": {

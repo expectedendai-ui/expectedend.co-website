@@ -4,7 +4,7 @@
     "hero": {
       "title": "Inom lang.<break/>Kami na ang <em>moihap</em>.",
       "sub": "Imong kaugalingong numero sa tubig matag adlaw. Mag-log og ilimnon sa usa ka tap. Walay lagda nga usa ka galon, walay pagbasol.",
-      "comingSoon": "Mogawas sa 2027",
+      "comingSoon": "Hapit na",
       "appStoreLead": "I-download sa",
       "appStore": "App Store",
       "googlePlayLead": "Kuhaa sa",
@@ -139,13 +139,24 @@
       "accessibility": "Aksesibilidad",
       "contact": "Kontak",
       "note": "Ang The Water Check usa ka kinatibuk-ang wellness app. Dili kini mo-diagnose, motambal, o mopugong sa bisan unsang kahimtang, ug dili kini puli sa tambag gikan sa usa ka propesyonal sa panglawas. Sa emergency, tawag sa 911 o sa imong lokal nga emergency number. Ang mga screen sa app nagpakita og test build nga may hinimo-himo nga datos; ang mga feature mahimong mausab sa dili pa ang release."
+    },
+    "swim": {
+      "wait": "Hulata ko!",
+      "dizzy": "Nalipong ko...",
+      "idle": "Giuhaw na ka?",
+      "tickle": "Uy, makagilok!",
+      "workout": "Nindot nga dagan! Inom na.",
+      "log": "Usa ka tap. Human.",
+      "scan": "I-scan na. Usisero ko.",
+      "widgets": "Ooh, mga widget!",
+      "crew": "Dad-a imong barkada!",
+      "days": "Matag adlaw importante."
     }
   },
   "app": {
     "eyebrow": "Ang app",
     "title": "Imong tubig, adlaw-adlaw.",
     "body": "Sugdi sa personal nga banabana, dayon mag-log og ilimnon ug pagkaon nga daghag tubig samtang nagpadayon ang imong adlaw. Tan-awa ang imong pag-uswag sa app, sa imong Home Screen, ug sa tibuok bulan.",
-    "comingSoon": "Mogawas sa 2027 para sa iPhone ug Android",
     "calculator": "Sulayi ang libre nga calculator",
     "caveat": "Mogana dinhi ang calculator bisan walay account. Ang mga screenshot sa app nagpakita og preview build; ang mga feature ug availability mahimong mausab sa dili pa ang release.",
     "screens": {

@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / プロジェクト",
-    "title": "MyBibleLens を App Store で配信中。 <break/><em>The Water Check: 2027年リリース。</em>",
     "visit": "{{name}}を見る",
     "android": "Android 版は近日登場",
     "bio": "紹介",
@@ -33,7 +32,8 @@
     "lead": "アプリ、Web サイト、AI ツール、映像、キャンペーン。すべて自社で設計、開発、リリースしています。その一部をご紹介します。",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> を App Store で配信中",
-      "languages": "MyBibleLens は<strong>43言語</strong>に対応",
+      "water": "<strong>The Water Check</strong> を App Store で配信中",
+      "languages": "MyBibleLens は<strong>44言語</strong>に対応",
       "years": "表層から深層ウェブまで、オンラインでものづくり<strong>10年</strong>",
       "inHouse": "<strong>アイデアからリリースまで</strong>、すべて自社で"
     },

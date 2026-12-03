@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Projekti",
-    "title": "MyBibleLens u App Storeu. <break/><em>The Water Check: Izlazi 2027..</em>",
     "visit": "Posjetite {{name}}",
     "android": "Android uskoro",
     "bio": "Biografija",
@@ -33,7 +32,8 @@
     "lead": "Aplikacije, web-stranice, AI alati, filmovi i kampanje, osmišljeni, programirani i pokrenuti vlastitim snagama. Evo dijela toga.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> u App Storeu",
-      "languages": "<strong>43 jezika</strong> u aplikaciji MyBibleLens",
+      "water": "<strong>The Water Check</strong> u App Storeu",
+      "languages": "<strong>44 jezika</strong> u aplikaciji MyBibleLens",
       "years": "<strong>10 godina</strong> stvaranja na internetu, od površine do dubokog weba",
       "inHouse": "<strong>Od ideje do lansiranja</strong>, sve vlastitim snagama"
     },

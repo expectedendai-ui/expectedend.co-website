@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / প্রজেক্ট",
-    "title": "MyBibleLens এখন App Store-এ। <break/><em>The Water Check: ২০২৭ সালে আসছে.</em>",
     "visit": "{{name}} দেখুন",
     "android": "Android আসছে শিগগিরই",
     "bio": "বায়ো",
@@ -33,7 +32,8 @@
     "lead": "অ্যাপ, ওয়েবসাইট, AI টুল, ফিল্ম আর ক্যাম্পেইন, সবকিছু নিজেরাই ডিজাইন, কোড আর লঞ্চ করা। এখানে তার কিছু অংশ।",
     "stats": {
       "apps": "App Store-এ <strong>MyBibleLens</strong>",
-      "languages": "MyBibleLens-এ <strong>43টি ভাষা</strong>",
+      "water": "App Store-এ <strong>The Water Check</strong>",
+      "languages": "MyBibleLens-এ <strong>44টি ভাষা</strong>",
       "years": "<strong>10 বছর</strong> ধরে অনলাইনে তৈরি, সারফেস ওয়েব থেকে ডিপ ওয়েব পর্যন্ত",
       "inHouse": "<strong>আইডিয়া থেকে লঞ্চ</strong>, সবই নিজেরা"
     },

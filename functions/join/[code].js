@@ -5,7 +5,7 @@
 // (thewatercheck://join/CODE), and a way to copy the code. The page never looks the Crew up, so the link
 // tells nobody who is in it.
 //
-// It speaks the site's 43 languages: a first visit asks which one (closing keeps English), and the pick is
+// It speaks the site's 44 languages: a first visit asks which one (closing keeps English), and the pick is
 // the same one the rest of expectedend.co remembers (ee_lang in this browser's storage).
 import { CHOOSER, JOIN_TEXT, LANGUAGES } from "./strings.js";
 

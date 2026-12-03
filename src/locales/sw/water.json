@@ -4,7 +4,7 @@
     "hero": {
       "title": "Kunywa maji.<break/>Sisi <em>tutahesabu</em>.",
       "sub": "Kiasi chako mwenyewe cha maji kwa siku. Rekodi kinywaji kwa mguso mmoja. Hakuna sheria za galoni, hakuna hatia.",
-      "comingSoon": "Itatoka mwaka 2027",
+      "comingSoon": "Inakuja hivi karibuni",
       "appStoreLead": "Pakua kwenye",
       "appStore": "App Store",
       "googlePlayLead": "Ipate kwenye",
@@ -139,13 +139,24 @@
       "accessibility": "Ufikivu",
       "contact": "Mawasiliano",
       "note": "The Water Check ni programu ya ustawi wa jumla. Haitambui, haitibu wala haizuii ugonjwa wowote, na si mbadala wa ushauri wa mtaalamu wa afya. Katika dharura, piga 911 au namba ya dharura ya eneo lako. Skrini za programu zinaonyesha toleo la majaribio lenye data ya kubuni; vipengele vinaweza kubadilika kabla ya kuzinduliwa."
+    },
+    "swim": {
+      "wait": "Nisubiri!",
+      "dizzy": "Nina kizunguzungu...",
+      "idle": "Una kiu tayari?",
+      "tickle": "Hei, inatekenya!",
+      "workout": "Mbio nzuri! Kunywa maji.",
+      "log": "Gusa mara moja. Tayari.",
+      "scan": "Ichanganue. Nina udadisi.",
+      "widgets": "Lo, wijeti!",
+      "crew": "Lete kikosi chako!",
+      "days": "Kila siku ina maana."
     }
   },
   "app": {
     "eyebrow": "Programu",
     "title": "Maji yako, siku kwa siku.",
     "body": "Anza na makadirio yako binafsi, kisha rekodi vinywaji na vyakula vyenye maji mengi kadiri siku yako inavyoendelea. Ona maendeleo yako kwenye programu, kwenye Skrini ya Mwanzo, na katika mwezi mzima.",
-    "comingSoon": "Itatoka mwaka 2027 kwa iPhone na Android",
     "calculator": "Jaribu kikokotoo cha bure",
     "caveat": "Kikokotoo kinafanya kazi hapa bila akaunti. Picha za skrini za programu zinaonyesha toleo la awali; vipengele na upatikanaji vinaweza kubadilika kabla ya kuzinduliwa.",
     "screens": {

@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Проекти",
-    "title": "MyBibleLens е в App Store. <break/><em>The Water Check: Излиза през 2027 г..</em>",
     "visit": "Към {{name}}",
     "android": "Скоро за Android",
     "bio": "Биография",
@@ -33,7 +32,8 @@
     "lead": "Приложения, уебсайтове, ИИ инструменти, филми и кампании, проектирани, програмирани и пуснати със собствени сили. Ето част от тях.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> в App Store",
-      "languages": "<strong>43 езика</strong> в MyBibleLens",
+      "water": "<strong>The Water Check</strong> в App Store",
+      "languages": "<strong>44 езика</strong> в MyBibleLens",
       "years": "<strong>10 години</strong> творене онлайн, от повърхността до дълбоката мрежа",
       "inHouse": "<strong>От идеята до пускането</strong>, всичко със собствени сили"
     },

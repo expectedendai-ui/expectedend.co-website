@@ -12,7 +12,7 @@
       "category": "Спільнота гідратації",
       "action": "Перейти до застосунку",
       "tagline": "Розумійте, що ви п’єте. Ваша власна норма води одним дотиком.",
-      "badge": "Вихід у 2027 році"
+      "badge": "В App Store"
     },
     "mybiblelens-store": {
       "category": "Магазин · Скоро",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Застосунок гідратації · iOS",
-      "status": "Вихід у 2027 році"
+      "status": "В App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens для Android",
@@ -71,10 +71,10 @@
       "category": "Застосунок-штаб для бізнесу",
       "status": "У розробці"
     },
-    "43-language-rollout": {
-      "name": "Запуск 43 мовами",
+    "44-language-rollout": {
+      "name": "Запуск 44 мовами",
       "category": "Локалізація",
-      "status": "43 мови"
+      "status": "44 мови"
     },
     "mybiblelens-store": {
       "name": "Магазин MyBibleLens",

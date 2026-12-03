@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Projekty",
-    "title": "MyBibleLens w App Store. <break/><em>The Water Check: Premiera w 2027.</em>",
     "visit": "Odwiedź {{name}}",
     "android": "Android już wkrótce",
     "bio": "Bio",
@@ -33,7 +32,8 @@
     "lead": "Aplikacje, strony internetowe, narzędzia AI, filmy i kampanie, zaprojektowane, zakodowane i wdrożone we własnym zakresie. Oto część z nich.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> w App Store",
-      "languages": "<strong>43 języki</strong> w MyBibleLens",
+      "water": "<strong>The Water Check</strong> w App Store",
+      "languages": "<strong>44 języki</strong> w MyBibleLens",
       "years": "<strong>10 lat</strong> tworzenia w sieci, od powierzchni po deep web",
       "inHouse": "<strong>Od pomysłu do premiery</strong>, wszystko we własnym zakresie"
     },

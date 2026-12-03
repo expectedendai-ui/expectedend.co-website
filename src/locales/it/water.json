@@ -4,7 +4,7 @@
     "hero": {
       "title": "Bevi.<break/>Noi <em>teniamo il conto</em>.",
       "sub": "Il tuo numero dell’acqua quotidiano. Registra una bevanda con un tocco. Niente regole del gallone, niente sensi di colpa.",
-      "comingSoon": "In uscita nel 2027",
+      "comingSoon": "In arrivo",
       "appStoreLead": "Scarica su",
       "appStore": "App Store",
       "googlePlayLead": "Disponibile su",
@@ -139,13 +139,24 @@
       "accessibility": "Accessibilità",
       "contact": "Contatti",
       "note": "The Water Check è un’app di benessere generale. Non diagnostica, non cura e non previene alcuna condizione, e non sostituisce il parere di un professionista sanitario. In caso di emergenza, chiama il 911 o il numero di emergenza locale. Le schermate dell’app mostrano una versione di prova con dati inventati; le funzioni potrebbero cambiare prima del lancio."
+    },
+    "swim": {
+      "wait": "Aspettami!",
+      "dizzy": "Mi gira la testa...",
+      "idle": "Hai già sete?",
+      "tickle": "Ehi, fa il solletico!",
+      "workout": "Bella corsa! Bevi.",
+      "log": "Un tocco. Fatto.",
+      "scan": "Scansionalo. Sono curioso.",
+      "widgets": "Ooh, widget!",
+      "crew": "Porta la tua squadra!",
+      "days": "Ogni giorno conta."
     }
   },
   "app": {
     "eyebrow": "L’app",
     "title": "La tua acqua, giorno per giorno.",
     "body": "Parti da una stima personale, poi registra bevande e alimenti ricchi d’acqua man mano che la giornata va avanti. Guarda i tuoi progressi nell’app, sulla schermata Home e nell’arco del mese.",
-    "comingSoon": "In uscita nel 2027 per iPhone e Android",
     "calculator": "Prova il calcolatore gratuito",
     "caveat": "Il calcolatore funziona qui senza account. Gli screenshot dell’app mostrano una versione di anteprima; funzioni e disponibilità potrebbero cambiare prima del lancio.",
     "screens": {

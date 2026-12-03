@@ -12,7 +12,7 @@
       "category": "คอมมูนิตี้การดื่มน้ำ",
       "action": "ไปที่แอป",
       "tagline": "เข้าใจสิ่งที่คุณดื่ม รู้เป้าหมายน้ำของคุณเองในแตะเดียว",
-      "badge": "เปิดตัวในปี 2027"
+      "badge": "มีบน App Store"
     },
     "mybiblelens-store": {
       "category": "ร้านค้า · เร็วๆ นี้",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "แอปดื่มน้ำ · iOS",
-      "status": "เปิดตัวในปี 2027"
+      "status": "มีบน App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens สำหรับ Android",
@@ -71,10 +71,10 @@
       "category": "แอปศูนย์กลางธุรกิจ",
       "status": "กำลังพัฒนา"
     },
-    "43-language-rollout": {
-      "name": "เปิดใช้ 43 ภาษา",
+    "44-language-rollout": {
+      "name": "เปิดใช้ 44 ภาษา",
       "category": "การแปลภาษา",
-      "status": "43 ภาษา"
+      "status": "44 ภาษา"
     },
     "mybiblelens-store": {
       "name": "ร้านค้า MyBibleLens",

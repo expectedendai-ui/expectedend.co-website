@@ -4,7 +4,7 @@
     "hero": {
       "title": "Beți apă.<break/>Noi <em>ținem socoteala</em>.",
       "sub": "Propriul număr zilnic de apă. Înregistrați o băutură dintr-o atingere. Fără regula galonului, fără vinovăție.",
-      "comingSoon": "Lansare în 2027",
+      "comingSoon": "În curând",
       "appStoreLead": "Descărcați din",
       "appStore": "App Store",
       "googlePlayLead": "Disponibil pe",
@@ -139,13 +139,24 @@
       "accessibility": "Accesibilitate",
       "contact": "Contact",
       "note": "The Water Check este o aplicație generală pentru starea de bine. Nu diagnostichează, nu tratează și nu previne nicio afecțiune și nu înlocuiește sfatul unui cadru medical. În caz de urgență, sunați la 911 sau la numărul local de urgență. Ecranele aplicației arată o versiune de test cu date inventate; funcțiile se pot schimba înainte de lansare."
+    },
+    "swim": {
+      "wait": "Așteaptă-mă!",
+      "dizzy": "Am amețit...",
+      "idle": "Ți-e sete deja?",
+      "tickle": "Hei, mă gâdilă!",
+      "workout": "Frumoasă alergare! Bea apă.",
+      "log": "O atingere. Gata.",
+      "scan": "Scanează. Sunt curios.",
+      "widgets": "Ooo, widgeturi!",
+      "crew": "Adu-ți echipa!",
+      "days": "Fiecare zi contează."
     }
   },
   "app": {
     "eyebrow": "Aplicația",
     "title": "Apa dvs., zi de zi.",
     "body": "Începeți cu o estimare personală, apoi înregistrați băuturi și alimente bogate în apă pe parcursul zilei. Urmăriți-vă progresul în aplicație, pe ecranul principal și de-a lungul lunii.",
-    "comingSoon": "Lansare în 2027 pentru iPhone și Android",
     "calculator": "Încercați calculatorul gratuit",
     "caveat": "Calculatorul funcționează aici fără cont. Capturile de ecran arată o versiune de previzualizare; funcțiile și disponibilitatea se pot schimba înainte de lansare.",
     "screens": {

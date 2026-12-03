@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Dự án",
-    "title": "MyBibleLens trên App Store. <break/><em>The Water Check: Ra mắt năm 2027.</em>",
     "visit": "Truy cập {{name}}",
     "android": "Android sắp ra mắt",
     "bio": "Tiểu sử",
@@ -33,7 +32,8 @@
     "lead": "Ứng dụng, website, công cụ AI, phim và chiến dịch, tất cả đều được thiết kế, lập trình và ra mắt bởi chính chúng tôi. Đây là một phần trong số đó.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> trên App Store",
-      "languages": "<strong>43 ngôn ngữ</strong> trong MyBibleLens",
+      "water": "<strong>The Water Check</strong> trên App Store",
+      "languages": "<strong>44 ngôn ngữ</strong> trong MyBibleLens",
       "years": "<strong>10 năm</strong> sáng tạo trực tuyến, từ bề mặt đến deep web",
       "inHouse": "<strong>Từ ý tưởng đến ra mắt</strong>, tất cả đều tự làm"
     },

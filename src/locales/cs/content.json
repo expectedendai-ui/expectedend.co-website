@@ -12,7 +12,7 @@
       "category": "Komunita pitného režimu",
       "action": "Zobrazit aplikaci",
       "tagline": "Pochop, co piješ. Tvoje vlastní vodní číslo, na jedno klepnutí.",
-      "badge": "Vychází v roce 2027"
+      "badge": "V App Store"
     },
     "mybiblelens-store": {
       "category": "Obchod · Už brzy",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikace na pitný režim · iOS",
-      "status": "Vychází v roce 2027"
+      "status": "V App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens pro Android",
@@ -71,10 +71,10 @@
       "category": "Aplikace firemního centra",
       "status": "Ve vývoji"
     },
-    "43-language-rollout": {
-      "name": "Spuštění ve 43 jazycích",
+    "44-language-rollout": {
+      "name": "Spuštění ve 44 jazycích",
       "category": "Lokalizace",
-      "status": "43 jazyků"
+      "status": "44 jazyků"
     },
     "mybiblelens-store": {
       "name": "Obchod MyBibleLens",

@@ -12,7 +12,7 @@
       "category": "Hidratációs közösség",
       "action": "Az alkalmazás megtekintése",
       "tagline": "Értse meg, mit iszik. Az Ön saját vízmennyisége, egy koppintással.",
-      "badge": "Megjelenés: 2027"
+      "badge": "Az App Store-ban"
     },
     "mybiblelens-store": {
       "category": "Bolt · Hamarosan",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hidratációs alkalmazás · iOS",
-      "status": "Megjelenés: 2027"
+      "status": "Az App Store-ban"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens Androidra",
@@ -71,10 +71,10 @@
       "category": "Üzleti központ alkalmazás",
       "status": "Fejlesztés alatt"
     },
-    "43-language-rollout": {
-      "name": "43 nyelvű bevezetés",
+    "44-language-rollout": {
+      "name": "44 nyelvű bevezetés",
       "category": "Lokalizáció",
-      "status": "43 nyelv"
+      "status": "44 nyelv"
     },
     "mybiblelens-store": {
       "name": "MyBibleLens bolt",

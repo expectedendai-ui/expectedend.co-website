@@ -4,7 +4,7 @@
     "hero": {
       "title": "Toma agua.<break/>Nosotros <em>llevamos la cuenta</em>.",
       "sub": "Tu propio número de agua al día. Registra una bebida con un toque. Sin reglas del galón, sin culpa.",
-      "comingSoon": "Llega en 2027",
+      "comingSoon": "Muy pronto",
       "appStoreLead": "Descárgalo en el",
       "appStore": "App Store",
       "googlePlayLead": "Disponible en",
@@ -139,13 +139,24 @@
       "accessibility": "Accesibilidad",
       "contact": "Contacto",
       "note": "The Water Check es una app de bienestar general. No diagnostica, trata ni previene ninguna afección, y no sustituye el consejo de un profesional de la salud. En una emergencia, llama al 911 o al número de emergencias local. Las pantallas de la app muestran una versión de prueba con datos inventados; las funciones pueden cambiar antes del lanzamiento."
+    },
+    "swim": {
+      "wait": "¡Espérame!",
+      "dizzy": "Estoy mareado...",
+      "idle": "¿Ya tienes sed?",
+      "tickle": "¡Oye, eso hace cosquillas!",
+      "workout": "¡Buena carrera! A beber.",
+      "log": "Un toque. Listo.",
+      "scan": "Escanéalo. Soy curioso.",
+      "widgets": "¡Uy, widgets!",
+      "crew": "¡Trae a tu equipo!",
+      "days": "Cada día cuenta."
     }
   },
   "app": {
     "eyebrow": "La app",
     "title": "Tu agua, día a día.",
     "body": "Empieza con una estimación personal y luego registra bebidas y alimentos ricos en agua a medida que avanza tu día. Mira tu progreso en la app, en tu pantalla de inicio y a lo largo del mes.",
-    "comingSoon": "Llega en 2027 para iPhone y Android",
     "calculator": "Prueba la calculadora gratis",
     "caveat": "La calculadora funciona aquí sin cuenta. Las capturas de la app muestran una versión preliminar; las funciones y la disponibilidad pueden cambiar antes del lanzamiento.",
     "screens": {

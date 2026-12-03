@@ -12,7 +12,7 @@
       "category": "补水社区",
       "action": "访问应用",
       "tagline": "了解你喝的是什么。轻点一下，就能得到你专属的饮水目标。",
-      "badge": "2027 年发布"
+      "badge": "已上架 App Store"
     },
     "mybiblelens-store": {
       "category": "商店 · 即将推出",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "补水应用 · iOS",
-      "status": "2027 年发布"
+      "status": "已上架 App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens Android 版",
@@ -71,10 +71,10 @@
       "category": "企业总部应用",
       "status": "开发中"
     },
-    "43-language-rollout": {
-      "name": "43 种语言版本",
+    "44-language-rollout": {
+      "name": "44 种语言版本",
       "category": "本地化",
-      "status": "43 种语言"
+      "status": "44 种语言"
     },
     "mybiblelens-store": {
       "name": "MyBibleLens 商店",
