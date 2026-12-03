@@ -110,7 +110,7 @@ export const PROOF_OF_WORK: ReadonlyArray<{ id: string; items: readonly ProofIte
       { name: "Home Screen widgets", category: "iOS widgets", status: "Built", tone: "live", icon: "widgets" },
       { name: "Hydration calculator", category: "Web tool", status: "Live", tone: "live", icon: "drop" },
       { name: "Expected End HQ", category: "Business HQ app", status: "In development", tone: "building", icon: "building" },
-      { name: "43-language rollout", category: "Localization", status: "43 languages", tone: "count", icon: "globe" },
+      { name: "44-language rollout", category: "Localization", status: "44 languages", tone: "count", icon: "globe" },
       { name: "MyBibleLens Store", category: "Merch", status: "Coming soon", tone: "soon", icon: "shirt" },
     ],
   },

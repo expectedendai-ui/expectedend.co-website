@@ -17,7 +17,7 @@ type HomePageProps = {
 
 const HERO_STATS = [
   { key: "projects", value: "20", suffix: "+" },
-  { key: "languages", value: "43" },
+  { key: "languages", value: "44" },
   { key: "years", value: "10" },
 ] as const;
 
@@ -60,9 +60,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className={cyber.section} id="projects" aria-labelledby="projects-title">
         <div className={cyber.wrap}>
           <div data-reveal>
-            <p className={cyber.eyebrow}>{t("projects.eyebrow")}</p>
-            <h2 className={cyber.title} id="projects-title">
-              <Trans t={t} i18nKey="projects.title" components={{ break: <br />, em: <em /> }} />
+            <h2 className={cyber.eyebrow} id="projects-title">
+              {t("projects.eyebrow")}
             </h2>
           </div>
           <div className={styles.projectGrid}>

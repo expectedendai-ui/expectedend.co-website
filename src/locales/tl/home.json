@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Mga Proyekto",
-    "title": "Nasa App Store na ang MyBibleLens. <break/><em>The Water Check: Nasa App Store.</em>",
     "visit": "Bisitahin ang {{name}}",
     "android": "Malapit na sa Android",
     "bio": "Bio",
@@ -33,7 +32,8 @@
     "lead": "Mga app, website, AI tool, pelikula, at kampanya, na dinisenyo, kinode, at inilunsad nang in-house. Narito ang ilan.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> sa App Store",
-      "languages": "<strong>43 wika</strong> sa MyBibleLens",
+      "water": "<strong>The Water Check</strong> sa App Store",
+      "languages": "<strong>44 wika</strong> sa MyBibleLens",
       "years": "<strong>10 taon</strong> ng pagbuo online, mula sa ibabaw hanggang deep web",
       "inHouse": "<strong>Mula ideya hanggang launch</strong>, lahat in-house"
     },

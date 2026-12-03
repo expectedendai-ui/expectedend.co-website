@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Proyectos",
-    "title": "MyBibleLens en el App Store. <break/><em>The Water Check: En el App Store.</em>",
     "visit": "Visitar {{name}}",
     "android": "Android, muy pronto",
     "bio": "Bio",
@@ -33,7 +32,8 @@
     "lead": "Apps, sitios web, herramientas de IA, películas y campañas, diseñados, programados y lanzados en casa. Aquí tienes una muestra.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> en el App Store",
-      "languages": "<strong>43 idiomas</strong> en MyBibleLens",
+      "water": "<strong>The Water Check</strong> en el App Store",
+      "languages": "<strong>44 idiomas</strong> en MyBibleLens",
       "years": "<strong>10 años</strong> creando en línea, de la superficie a la web profunda",
       "inHouse": "<strong>De la idea al lanzamiento</strong>, todo en casa"
     },

@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Projeler",
-    "title": "MyBibleLens App Store'da. <break/><em>The Water Check: App Store'da.</em>",
     "visit": "Ziyaret edin: {{name}}",
     "android": "Android çok yakında",
     "bio": "Biyografi",
@@ -33,7 +32,8 @@
     "lead": "Uygulamalar, web siteleri, yapay zekâ araçları, filmler ve kampanyalar; hepsi şirket içinde tasarlandı, kodlandı ve yayına alındı. İşte bazıları.",
     "stats": {
       "apps": "App Store'da <strong>MyBibleLens</strong>",
-      "languages": "MyBibleLens'te <strong>43 dil</strong>",
+      "water": "App Store'da <strong>The Water Check</strong>",
+      "languages": "MyBibleLens'te <strong>44 dil</strong>",
       "years": "<strong>10 yıllık</strong> çevrimiçi üretim, yüzeyden derin web'e",
       "inHouse": "<strong>Fikirden lansmana</strong>, her şey şirket içinde"
     },

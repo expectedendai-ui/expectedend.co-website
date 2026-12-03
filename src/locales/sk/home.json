@@ -14,7 +14,6 @@
   },
   "projects": {
     "eyebrow": "01 / Projekty",
-    "title": "MyBibleLens v App Store. <break/><em>The Water Check: V App Store.</em>",
     "visit": "Navštíviť {{name}}",
     "android": "Android čoskoro",
     "bio": "Bio",
@@ -33,7 +32,8 @@
     "lead": "Aplikácie, weby, AI nástroje, filmy a kampane, navrhnuté, naprogramované a spustené vo vlastnej réžii. Tu je ich časť.",
     "stats": {
       "apps": "<strong>MyBibleLens</strong> dostupná v App Store",
-      "languages": "<strong>43 jazykov</strong> v MyBibleLens",
+      "water": "<strong>The Water Check</strong> dostupná v App Store",
+      "languages": "<strong>44 jazykov</strong> v MyBibleLens",
       "years": "<strong>10 rokov</strong> tvorby online, od povrchu až po deep web",
       "inHouse": "<strong>Od nápadu po spustenie</strong>, všetko vo vlastnej réžii"
     },
