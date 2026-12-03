@@ -139,6 +139,18 @@
       "accessibility": "Dostępność",
       "contact": "Kontakt",
       "note": "The Water Check to ogólna aplikacja o dobrostanie. Nie diagnozuje, nie leczy ani nie zapobiega żadnym schorzeniom i nie zastępuje porady lekarza ani innego pracownika ochrony zdrowia. W nagłym wypadku zadzwoń pod 911 lub lokalny numer alarmowy. Ekrany aplikacji pokazują wersję testową z wymyślonymi danymi; funkcje mogą się zmienić przed premierą."
+    },
+    "swim": {
+      "wait": "Poczekaj na mnie!",
+      "dizzy": "Kręci mi się w głowie...",
+      "idle": "Chce ci się już pić?",
+      "tickle": "Hej, to łaskocze!",
+      "workout": "Dobry bieg! Napij się.",
+      "log": "Jedno stuknięcie. Gotowe.",
+      "scan": "Zeskanuj to. Jestem ciekawski.",
+      "widgets": "Ooo, widżety!",
+      "crew": "Przyprowadź swoją ekipę!",
+      "days": "Każdy dzień się liczy."
     }
   },
   "app": {

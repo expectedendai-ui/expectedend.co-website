@@ -139,6 +139,18 @@
       "accessibility": "Přístupnost",
       "contact": "Kontakt",
       "note": "The Water Check je obecná wellness aplikace. Nediagnostikuje, neléčí ani nepředchází žádnému onemocnění a nenahrazuje radu zdravotníka. V nouzi volej 911 nebo místní tísňovou linku. Obrazovky aplikace ukazují testovací verzi s vymyšlenými daty; funkce se mohou před vydáním změnit."
+    },
+    "swim": {
+      "wait": "Počkej na mě!",
+      "dizzy": "Točí se mi hlava...",
+      "idle": "Už máš žízeň?",
+      "tickle": "Hej, to lechtá!",
+      "workout": "Pěkný běh! Napij se.",
+      "log": "Jedno klepnutí. Hotovo.",
+      "scan": "Naskenuj to. Jsem zvědavý.",
+      "widgets": "Ó, widgety!",
+      "crew": "Přiveď svou partu!",
+      "days": "Každý den se počítá."
     }
   },
   "app": {

@@ -139,6 +139,18 @@
       "accessibility": "Accesibilitate",
       "contact": "Contact",
       "note": "The Water Check este o aplicație generală pentru starea de bine. Nu diagnostichează, nu tratează și nu previne nicio afecțiune și nu înlocuiește sfatul unui cadru medical. În caz de urgență, sunați la 911 sau la numărul local de urgență. Ecranele aplicației arată o versiune de test cu date inventate; funcțiile se pot schimba înainte de lansare."
+    },
+    "swim": {
+      "wait": "Așteaptă-mă!",
+      "dizzy": "Am amețit...",
+      "idle": "Ți-e sete deja?",
+      "tickle": "Hei, mă gâdilă!",
+      "workout": "Frumoasă alergare! Bea apă.",
+      "log": "O atingere. Gata.",
+      "scan": "Scanează. Sunt curios.",
+      "widgets": "Ooo, widgeturi!",
+      "crew": "Adu-ți echipa!",
+      "days": "Fiecare zi contează."
     }
   },
   "app": {

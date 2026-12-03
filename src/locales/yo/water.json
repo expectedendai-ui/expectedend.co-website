@@ -139,6 +139,18 @@
       "accessibility": "Ìwọlé fún gbogbo ènìyàn",
       "contact": "Kàn sí wa",
       "note": "The Water Check jẹ́ áàpù àlàáfíà gbogbogbò. Kì í ṣe ìdámọ̀, ìtọ́jú tàbí ìdènà àìsàn kankan, kì í sì í ṣe àrọ́pò fún ìmọ̀ràn òṣìṣẹ́ ìlera. Ní ìgbà pàjáwìrì, pe 911 tàbí nọ́ńbà pàjáwìrì ní agbègbè rẹ. Àwòrán áàpù ń fi ẹ̀dà ìdánwò pẹ̀lú ìsọfúnni tí a hùmọ̀ hàn; àwọn ẹ̀yà lè yípadà kí ó tó jáde."
+    },
+    "swim": {
+      "wait": "Dúró dè mí!",
+      "dizzy": "Ojú ń pòòyì mí...",
+      "idle": "Ṣé òǹgbẹ ń gbẹ ọ́?",
+      "tickle": "Hẹ́ẹ̀, ó ń rín mi lára!",
+      "workout": "Eré dáadáa! Mu omi.",
+      "log": "Ìfọwọ́kàn kan. Ó parí.",
+      "scan": "Ṣe àyẹ̀wò rẹ̀. Mo fẹ́ mọ̀.",
+      "widgets": "Ooh, àwọn widget!",
+      "crew": "Mú ẹgbẹ́ rẹ wá!",
+      "days": "Gbogbo ọjọ́ ló ṣe pàtàkì."
     }
   },
   "app": {

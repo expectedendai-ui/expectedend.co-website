@@ -139,6 +139,18 @@
       "accessibility": "Aksesibilidad",
       "contact": "Makipag-ugnayan",
       "note": "Ang The Water Check ay isang pangkalahatang wellness app. Hindi ito nagda-diagnose, gumagamot, o pumipigil sa anumang kondisyon, at hindi ito kapalit ng payo mula sa isang healthcare professional. Sa emergency, tumawag sa 911 o sa lokal mong emergency number. Ipinapakita ng mga screen ng app ang isang test build na may gawa-gawang datos; maaaring magbago ang mga feature bago ang release."
+    },
+    "swim": {
+      "wait": "Hintayin mo ako!",
+      "dizzy": "Nahihilo ako...",
+      "idle": "Nauuhaw ka na?",
+      "tickle": "Uy, nakakakiliti!",
+      "workout": "Ayos na takbo! Inom na.",
+      "log": "Isang tap. Tapos.",
+      "scan": "I-scan mo. Usisero ako.",
+      "widgets": "Wow, mga widget!",
+      "crew": "Isama ang barkada mo!",
+      "days": "Mahalaga ang bawat araw."
     }
   },
   "app": {

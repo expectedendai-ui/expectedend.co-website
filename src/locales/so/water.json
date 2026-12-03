@@ -139,6 +139,18 @@
       "accessibility": "Helitaanka",
       "contact": "Xidhiidh",
       "note": "The Water Check waa ab ladnaan guud. Ma ogaanayso, ma daaweyso, kamana hortagto xaalad kasta, mana aha beddelka talada xirfadle caafimaad. Xaalad degdeg ah, wac 911 ama lambarka gurmadka degdegga ah ee deegaankaaga. Shaashadaha abka waxay muujinayaan nooc tijaabo ah oo xog male ah leh; astaamuhu way isbeddeli karaan ka hor soo saarka."
+    },
+    "swim": {
+      "wait": "I sug!",
+      "dizzy": "Waan wareerayaa...",
+      "idle": "Ma harraaddan tahay?",
+      "tickle": "Hee, way i kilkilaysaa!",
+      "workout": "Orod fiican! Cab biyo.",
+      "log": "Hal taabasho. Dhammaatay.",
+      "scan": "Iskaan garee. Waan xiisaynayaa.",
+      "widgets": "Uu, widget-yo!",
+      "crew": "Keen kooxdaada!",
+      "days": "Maalin kastaa waa muhiim."
     }
   },
   "app": {

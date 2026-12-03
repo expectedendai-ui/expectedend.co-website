@@ -139,6 +139,18 @@
       "accessibility": "Aksesibilitas",
       "contact": "Kontak",
       "note": "The Water Check adalah aplikasi kebugaran umum. Aplikasi ini tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun, dan bukan pengganti nasihat dari tenaga kesehatan. Dalam keadaan darurat, hubungi 911 atau nomor darurat setempat. Layar aplikasi menampilkan versi uji dengan data rekaan; fitur dapat berubah sebelum dirilis."
+    },
+    "swim": {
+      "wait": "Tunggu aku!",
+      "dizzy": "Aku pusing...",
+      "idle": "Sudah haus?",
+      "tickle": "Hei, geli!",
+      "workout": "Lari yang bagus! Minum dulu.",
+      "log": "Satu ketuk. Beres.",
+      "scan": "Pindai saja. Aku kepo.",
+      "widgets": "Wah, widget!",
+      "crew": "Ajak krumu!",
+      "days": "Setiap hari berarti."
     }
   },
   "app": {

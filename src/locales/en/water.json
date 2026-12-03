@@ -139,6 +139,18 @@
       "accessibility": "Accessibility",
       "contact": "Contact",
       "note": "The Water Check is a general wellness app. It does not diagnose, treat or prevent any condition, and it is not a substitute for advice from a healthcare professional. In an emergency, call 911 or your local emergency number. App screens show a test build with made-up data; features may change before release."
+    },
+    "swim": {
+      "wait": "Wait for me!",
+      "dizzy": "I'm so dizzy...",
+      "idle": "Thirsty yet?",
+      "tickle": "Hey, that tickles!",
+      "workout": "Nice run! Drink up.",
+      "log": "One tap. Done.",
+      "scan": "Scan it. I'm nosy.",
+      "widgets": "Ooh, widgets!",
+      "crew": "Bring your crew!",
+      "days": "Every day counts."
     }
   },
   "app": {

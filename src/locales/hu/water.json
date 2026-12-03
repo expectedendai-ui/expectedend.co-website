@@ -139,6 +139,18 @@
       "accessibility": "Akadálymentesség",
       "contact": "Kapcsolat",
       "note": "A The Water Check általános jólléti alkalmazás. Nem diagnosztizál, nem kezel és nem előz meg semmilyen betegséget, és nem helyettesíti egy egészségügyi szakember tanácsát. Vészhelyzetben hívja a 911-et vagy a helyi segélyhívó számot. Az alkalmazás képernyőképei kitalált adatokkal futó tesztverziót mutatnak; a funkciók a megjelenésig változhatnak."
+    },
+    "swim": {
+      "wait": "Várj meg!",
+      "dizzy": "Úgy szédülök...",
+      "idle": "Szomjas vagy már?",
+      "tickle": "Hé, ez csiklandoz!",
+      "workout": "Szép futás! Igyál.",
+      "log": "Egy koppintás. Kész.",
+      "scan": "Szkenneld be. Kíváncsi vagyok.",
+      "widgets": "Ó, widgetek!",
+      "crew": "Hozd a csapatod!",
+      "days": "Minden nap számít."
     }
   },
   "app": {

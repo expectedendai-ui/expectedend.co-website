@@ -139,6 +139,18 @@
       "accessibility": "Barrierefreiheit",
       "contact": "Kontakt",
       "note": "The Water Check ist eine allgemeine Wellness-App. Sie diagnostiziert, behandelt oder verhindert keine Erkrankung und ersetzt nicht den Rat von medizinischem Fachpersonal. Ruf im Notfall die 911 oder deine örtliche Notrufnummer an. Die App-Bildschirme zeigen eine Testversion mit erfundenen Daten; Funktionen können sich vor der Veröffentlichung ändern."
+    },
+    "swim": {
+      "wait": "Warte auf mich!",
+      "dizzy": "Mir ist so schwindelig...",
+      "idle": "Schon durstig?",
+      "tickle": "Hey, das kitzelt!",
+      "workout": "Guter Lauf! Trink was.",
+      "log": "Ein Tipp. Fertig.",
+      "scan": "Scann es. Ich bin neugierig.",
+      "widgets": "Ooh, Widgets!",
+      "crew": "Bring deine Crew mit!",
+      "days": "Jeder Tag zählt."
     }
   },
   "app": {

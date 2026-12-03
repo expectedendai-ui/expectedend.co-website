@@ -139,6 +139,18 @@
       "accessibility": "Pristupačnost",
       "contact": "Kontakt",
       "note": "The Water Check je aplikacija za opću dobrobit. Ne dijagnosticira, ne liječi i ne sprječava nikakvo stanje te nije zamjena za savjet zdravstvenog djelatnika. U hitnom slučaju nazovite 911 ili lokalni broj za hitne slučajeve. Zasloni aplikacije prikazuju testnu verziju s izmišljenim podacima; značajke se mogu promijeniti prije izlaska."
+    },
+    "swim": {
+      "wait": "Čekaj me!",
+      "dizzy": "Vrti mi se...",
+      "idle": "Jesi li već žedan?",
+      "tickle": "Hej, to škaklja!",
+      "workout": "Dobro trčanje! Popij nešto.",
+      "log": "Jedan dodir. Gotovo.",
+      "scan": "Skeniraj to. Znatiželjan sam.",
+      "widgets": "Ooo, widgeti!",
+      "crew": "Dovedi svoju ekipu!",
+      "days": "Svaki dan se računa."
     }
   },
   "app": {

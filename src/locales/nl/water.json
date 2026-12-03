@@ -139,6 +139,18 @@
       "accessibility": "Toegankelijkheid",
       "contact": "Contact",
       "note": "The Water Check is een algemene welzijnsapp. De app stelt geen diagnose, behandelt of voorkomt geen enkele aandoening en is geen vervanging voor advies van een zorgverlener. Bel bij een noodgeval 911 of je lokale alarmnummer. App-schermen tonen een testversie met verzonnen gegevens; functies kunnen vóór de release nog veranderen."
+    },
+    "swim": {
+      "wait": "Wacht op mij!",
+      "dizzy": "Ik ben zo duizelig...",
+      "idle": "Al dorst?",
+      "tickle": "Hé, dat kietelt!",
+      "workout": "Mooi gelopen! Drink wat.",
+      "log": "Eén tik. Klaar.",
+      "scan": "Scan het. Ik ben nieuwsgierig.",
+      "widgets": "Ooh, widgets!",
+      "crew": "Neem je crew mee!",
+      "days": "Elke dag telt."
     }
   },
   "app": {

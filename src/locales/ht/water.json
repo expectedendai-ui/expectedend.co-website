@@ -139,6 +139,18 @@
       "accessibility": "Aksesiblite",
       "contact": "Kontak",
       "note": "The Water Check se yon aplikasyon byennèt jeneral. Li pa fè dyagnostik, li pa trete, ni li pa anpeche okenn maladi, epi li pa ranplase konsèy yon pwofesyonèl lasante. Si gen yon ijans, rele 911 oswa nimewo ijans lokal ou. Ekran aplikasyon an montre yon vèsyon tès ak done envante; fonksyon yo ka chanje anvan lansman an."
+    },
+    "swim": {
+      "wait": "Tann mwen!",
+      "dizzy": "Tèt mwen ap vire...",
+      "idle": "Ou swaf deja?",
+      "tickle": "Hey, sa chatouyèt!",
+      "workout": "Bèl kous! Bwè dlo.",
+      "log": "Yon sèl tape. Fini.",
+      "scan": "Eskane l. Mwen kirye.",
+      "widgets": "Ooh, widget!",
+      "crew": "Mennen ekip ou!",
+      "days": "Chak jou konte."
     }
   },
   "app": {

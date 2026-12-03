@@ -139,6 +139,18 @@
       "accessibility": "Tillgänglighet",
       "contact": "Kontakt",
       "note": "The Water Check är en app för allmänt välmående. Den diagnostiserar, behandlar eller förebygger inte något tillstånd och ersätter inte råd från vårdpersonal. Ring 911 eller ditt lokala nödnummer i en nödsituation. Appskärmarna visar en testversion med påhittade data; funktioner kan ändras före lansering."
+    },
+    "swim": {
+      "wait": "Vänta på mig!",
+      "dizzy": "Jag är så yr...",
+      "idle": "Törstig än?",
+      "tickle": "Hallå, det kittlas!",
+      "workout": "Bra löpt! Drick lite.",
+      "log": "Ett tryck. Klart.",
+      "scan": "Skanna den. Jag är nyfiken.",
+      "widgets": "Åh, widgetar!",
+      "crew": "Ta med ditt gäng!",
+      "days": "Varje dag räknas."
     }
   },
   "app": {

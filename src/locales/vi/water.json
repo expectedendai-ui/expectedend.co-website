@@ -139,6 +139,18 @@
       "accessibility": "Hỗ trợ tiếp cận",
       "contact": "Liên hệ",
       "note": "The Water Check là một ứng dụng chăm sóc sức khỏe tổng quát. Ứng dụng không chẩn đoán, điều trị hay phòng ngừa bất kỳ bệnh lý nào, và không thay thế lời khuyên của chuyên gia y tế. Trong trường hợp khẩn cấp, hãy gọi 911 hoặc số cấp cứu tại địa phương. Ảnh màn hình ứng dụng là bản thử nghiệm với dữ liệu mẫu; tính năng có thể thay đổi trước khi phát hành."
+    },
+    "swim": {
+      "wait": "Đợi mình với!",
+      "dizzy": "Chóng mặt quá...",
+      "idle": "Khát chưa?",
+      "tickle": "Này, nhột quá!",
+      "workout": "Chạy tốt lắm! Uống nước đi.",
+      "log": "Một chạm. Xong.",
+      "scan": "Quét đi. Mình tò mò lắm.",
+      "widgets": "Ồ, widget!",
+      "crew": "Rủ cả nhóm đi!",
+      "days": "Ngày nào cũng quan trọng."
     }
   },
   "app": {

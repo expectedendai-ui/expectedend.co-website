@@ -1,7 +1,11 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
 
 const TAP_TRICKS: BubblesTrick[] = ["puff", "spin", "flip", "wave", "cheer"];
+/** Bands he has a line for: he says it once, the first time the band fills the screen. */
+const BAND_LINES = ["workout", "log", "scan", "widgets", "crew", "days"] as const;
+type Line = (typeof BAND_LINES)[number] | "wait" | "dizzy" | "idle" | "tickle";
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
 /**
@@ -11,7 +15,10 @@ const clamp = (value: number, low: number, high: number) => Math.min(high, Math.
  * Decorative: hidden from assistive tech, and not shown at all when the reader asked for reduced motion.
  */
 export function WaterSwimmer() {
+  const { t } = useTranslation("water");
   const [enabled, setEnabled] = React.useState(false);
+  const [line, setLine] = React.useState<{ id: Line; key: number } | null>(null);
+  const sayRef = React.useRef<(id: Line, force?: boolean) => void>(() => {});
   const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "idle", key: 0 });
   const rootRef = React.useRef<HTMLDivElement>(null);
   const fishRef = React.useRef<HTMLButtonElement>(null);
@@ -40,6 +47,22 @@ export function WaterSwimmer() {
       }
     });
     for (const home of homes) observer.observe(home);
+
+    const bands = BAND_LINES.map((id) => ({ id, element: document.getElementById(id) }));
+    const said = new Set<Line>();
+    let lastSay = 0;
+    let lastBandCheck = 0;
+    let hideTimer = 0;
+    const say = (id: Line, force = false) => {
+      const now = performance.now();
+      if (!force && (said.has(id) || now - lastSay < 3800)) return;
+      said.add(id);
+      lastSay = now;
+      setLine((current) => ({ id, key: (current?.key ?? 0) + 1 }));
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => setLine(null), 2600);
+    };
+    sayRef.current = say;
 
     let frame = 0;
     let last = performance.now();
@@ -90,6 +113,7 @@ export function WaterSwimmer() {
         }
       }
       if (!shown) return;
+      root.dataset.side = x + s / 2 > vw / 2 ? "right" : "left";
 
       // Side to side as the page moves: one crossing about every 700px.
       const margin = vw < 640 ? 6 : 22;
@@ -121,16 +145,28 @@ export function WaterSwimmer() {
       if (now - lastTrick > 1700 && fast > 2.6) {
         lastTrick = now;
         setTrick((current) => ({ trick: fast > 5.5 ? "spin" : "puff", key: current.key + 1 }));
+        said.delete(fast > 5.5 ? "dizzy" : "wait");
+        say(fast > 5.5 ? "dizzy" : "wait");
       } else if (!idleWaved && now - lastMove > 2600 && now - lastTrick > 1700) {
         idleWaved = true;
         lastTrick = now;
         setTrick((current) => ({ trick: "wave", key: current.key + 1 }));
+        say("idle");
+      }
+      // Which band fills the middle of the screen? Checked a few times a second, only when the page is calm.
+      if (fast < 0.6 && now - lastBandCheck > 350) {
+        lastBandCheck = now;
+        for (const band of bands) {
+          const box = band.element?.getBoundingClientRect();
+          if (box && box.top < vh * 0.45 && box.bottom > vh * 0.55) say(band.id);
+        }
       }
     };
     frame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(hideTimer);
       observer.disconnect();
       trail.replaceChildren();
     };
@@ -150,10 +186,16 @@ export function WaterSwimmer() {
           onClick={() => {
             tapRef.current += 1;
             setTrick((current) => ({ trick: TAP_TRICKS[tapRef.current % TAP_TRICKS.length], key: current.key + 1 }));
+            sayRef.current("tickle", true);
           }}
         >
           <Bubbles trick={trick.trick} trickKey={trick.key} size={84} />
         </button>
+        {line && (
+          <span key={line.key} className="wcs-swim-say">
+            {t(`landing.swim.${line.id}`)}
+          </span>
+        )}
       </div>
     </div>
   );

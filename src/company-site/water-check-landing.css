@@ -252,6 +252,9 @@
 .waterLanding .wcs-swim[data-on="true"] .wcs-swim-fish { pointer-events: auto; }
 .waterLanding .wcs-swim-fish .wcb { display: block; }
 .waterLanding .wcs-swim-trail i { position: absolute; border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 50%; background: rgba(255, 255, 255, 0.22); animation: wcs-swim-rise 1.2s ease-out forwards; }
+.waterLanding .wcs-swim-say { position: absolute; bottom: calc(100% - 6px); left: 55%; width: max-content; max-width: min(220px, 58vw); padding: 8px 13px; border-radius: 16px 16px 16px 4px; color: #0b2a4a; background: #fff; box-shadow: 0 8px 22px rgba(0, 20, 50, 0.28); font-size: 14px; font-weight: 800; line-height: 1.25; animation: wcs-swim-say 2.6s ease both; }
+.waterLanding .wcs-swim[data-side="right"] .wcs-swim-say { left: auto; right: 55%; border-radius: 16px 16px 4px 16px; }
+@keyframes wcs-swim-say { 0% { transform: scale(0.4); opacity: 0; } 8% { transform: scale(1.08); opacity: 1; } 14%, 86% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.8); opacity: 0; } }
 @keyframes wcs-swim-rise { 0% { transform: translate(0, 0) scale(0.5); opacity: 0.95; } 100% { transform: translate(var(--dx), -70px) scale(1.15); opacity: 0; } }
 @media (max-width: 640px) {
   .waterLanding .wcs-swim-fish .wcb { width: 66px !important; height: 66px !important; }

@@ -139,6 +139,18 @@
       "accessibility": "Erişilebilirlik",
       "contact": "İletişim",
       "note": "The Water Check genel bir sağlıklı yaşam uygulamasıdır. Hiçbir rahatsızlığı teşhis etmez, tedavi etmez veya önlemez ve bir sağlık uzmanının tavsiyesinin yerini tutmaz. Acil bir durumda 911'i veya yerel acil durum numaranızı arayın. Uygulama ekranları uydurma verilerle bir test sürümünü gösterir; özellikler yayından önce değişebilir."
+    },
+    "swim": {
+      "wait": "Beni bekle!",
+      "dizzy": "Başım dönüyor...",
+      "idle": "Susadın mı?",
+      "tickle": "Hey, gıdıklanıyorum!",
+      "workout": "Güzel koşu! Su iç.",
+      "log": "Tek dokunuş. Tamam.",
+      "scan": "Tarat şunu. Meraklıyım.",
+      "widgets": "Vay, widget’lar!",
+      "crew": "Ekibini getir!",
+      "days": "Her gün önemli."
     }
   },
   "app": {
