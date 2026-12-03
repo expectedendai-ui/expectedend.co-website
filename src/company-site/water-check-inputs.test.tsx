@@ -33,7 +33,7 @@ it("presents the app preview and keeps the free calculator reachable", () => {
   expect(screen.getAllByRole("img", { name: /The Water Check .* on an iPhone/ })).toHaveLength(4);
   for (const image of screen.getAllByRole("img", { name: /The Water Check .* on an iPhone/ })) expect(image.getAttribute("src")).toMatch(/^\/media\/water-check\/2026-11\/screen-/);
   expect(screen.getByRole("link", { name: "Try the free calculator" })).toHaveAttribute("href", "#calculator");
-  expect(screen.getByRole("link", { name: /Download on the App Store/i })).toHaveAttribute("href", "https://apps.apple.com/us/app/the-water-check/id6799461651");
+  expect(screen.queryByRole("link", { name: /Download on the App Store/i })).not.toBeInTheDocument();
 });
 
 // Regression: the number boxes used to clamp on every keystroke, so clearing the age snapped to 18,

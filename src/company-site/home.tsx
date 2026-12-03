@@ -102,7 +102,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <div className={styles.meta}>
                       {project.badge ? (
                         <span className={styles.chip}>
-                          {project.artVariant === "mybiblelens" || project.artVariant === "watercheck" ? <AppStoreMark /> : null}
+                          {project.artVariant === "mybiblelens" ? <AppStoreMark /> : null}
                           {project.badge}
                         </span>
                       ) : null}
