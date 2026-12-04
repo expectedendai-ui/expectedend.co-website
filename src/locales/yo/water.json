@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Mu omi.<break/>Àwa yóò <em>máa kà á</em>.",
-      "sub": "Iye omi ojoojúmọ́ tìrẹ. Kọ ohun mímu sílẹ̀ pẹ̀lú títẹ̀ kan. Kò sí òfin gálọ́ọ̀nù, kò sí ẹ̀bi.",
+      "sub": "Àfojúsùn omi ojoojúmọ́ láti inú àwọn ìdáhùn rẹ. Kọ ohun mímu sílẹ̀ pẹ̀lú títẹ̀ kan. Kò sí òfin gálọ́ọ̀nù, kò sí ẹ̀bi.",
       "comingSoon": "Ó ń bọ̀ láìpẹ́",
       "appStoreLead": "Gbà á lórí",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Gálọ́ọ̀nù kan lójoojúmọ́ jẹ́ irọ́.",
       "p1": "Ara rẹ, ìdánrawò rẹ àti ojú ọjọ́ rẹ ló ń yí iye omi tí o nílò padà.",
-      "p2": "Dáhùn ìbéèrè kíákíá mẹ́fà, kí o sì gba iye tí a ṣe fún ọ.",
-      "label": "Iye tìrẹ",
+      "p2": "Dáhùn ìbéèrè kíákíá mẹ́fà, kí o sì gba àfojúsùn tó dá lórí àwọn ìdáhùn rẹ.",
+      "label": "Àfojúsùn rẹ",
       "amount": "81 oz lójoojúmọ́",
       "chips": {
         "body": "Ara rẹ",
@@ -77,7 +77,7 @@
         "title": "Ọ̀fẹ́",
         "sub": "Gbogbo ohun tí o nílò láti bójú tó omi tí o ń mu.",
         "items": {
-          "number": "Iye omi tìrẹ",
+          "number": "Àfojúsùn omi ojoojúmọ́",
           "log": "Kọ ohun mímu àti oúnjẹ olómi sílẹ̀",
           "barcode": "Àyẹ̀wò bákóòdù, ọ̀fẹ́ láìní òpin",
           "guide": "Gbogbo orí Ìtọ́sọ́nà",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Ṣé ìmọ̀ràn ìṣègùn ni The Water Check?",
-          "a": "Rárá. Áàpù àlàáfíà gbogbogbò ni. Iye omi tìrẹ jẹ́ ìṣirò àfojúbù fún ẹ̀kọ́, kì í ṣe ìwé oògùn, kò sì sí ohunkóhun nínú áàpù náà tó ń ṣe ìdámọ̀ àìsàn tàbí tọ́jú ohunkóhun. Tí o bá lóyún tàbí tí o ń fún ọmọ lọ́mú, tí o ń lo oògùn tó ń nípa lórí omi ara, tàbí tí o ní àìsàn kíndìnrín, ọkàn tàbí àìsàn mìíràn, béèrè lọ́wọ́ dókítà rẹ ohun tó tọ́ fún ọ."
+          "a": "Rárá. Áàpù àlàáfíà gbogbogbò ni. Àfojúsùn omi rẹ jẹ́ ìṣirò àfojúbù fún ẹ̀kọ́, kì í ṣe ìwé oògùn, kò sì sí ohunkóhun nínú áàpù náà tó ń ṣe ìdámọ̀ àìsàn tàbí tọ́jú ohunkóhun. Tí o bá lóyún tàbí tí o ń fún ọmọ lọ́mú, tí o ń lo oògùn tó ń nípa lórí omi ara, tàbí tí o ní àìsàn kíndìnrín, ọkàn tàbí àìsàn mìíràn, béèrè lọ́wọ́ dókítà rẹ ohun tó tọ́ fún ọ."
         },
         "phone": {
           "q": "Kí ló ń wà lórí fóònù mi?",
@@ -138,7 +138,7 @@
       "email": "Ìrànlọ́wọ́ nípasẹ̀ ímeèlì",
       "accessibility": "Ìwọlé fún gbogbo ènìyàn",
       "contact": "Kàn sí wa",
-      "note": "The Water Check jẹ́ áàpù àlàáfíà gbogbogbò. Kì í ṣe ìdámọ̀, ìtọ́jú tàbí ìdènà àìsàn kankan, kì í sì í ṣe àrọ́pò fún ìmọ̀ràn òṣìṣẹ́ ìlera. Ní ìgbà pàjáwìrì, pe 911 tàbí nọ́ńbà pàjáwìrì ní agbègbè rẹ. Àwòrán áàpù ń fi ẹ̀dà ìdánwò pẹ̀lú ìsọfúnni tí a hùmọ̀ hàn; àwọn ẹ̀yà lè yípadà kí ó tó jáde."
+      "note": "The Water Check jẹ́ áàpù àlàáfíà gbogbogbò. Kì í ṣe ìdámọ̀, ìtọ́jú tàbí ìdènà àìsàn kankan, kì í sì í ṣe àrọ́pò fún ìmọ̀ràn òṣìṣẹ́ ìlera. Ní ìgbà pàjáwìrì, pe 911 tàbí nọ́ńbà pàjáwìrì ní agbègbè rẹ. Àwòrán áàpù ń fi ẹ̀dà ìdánwò pẹ̀lú ìsọfúnni tí a hùmọ̀ hàn; àwọn ẹ̀yà lè yípadà."
     },
     "swim": {
       "wait": "Dúró dè mí!",
@@ -158,11 +158,11 @@
     "title": "Omi rẹ, ọjọ́ dé ọjọ́.",
     "body": "Bẹ̀rẹ̀ pẹ̀lú ìṣirò àfojúbù tìrẹ, lẹ́yìn náà kọ ohun mímu àti oúnjẹ olómi sílẹ̀ bí ọjọ́ rẹ ṣe ń lọ. Wo ìlọsíwájú rẹ nínú áàpù, lórí ojú-ìbojú ilé rẹ, àti jálẹ̀ oṣù.",
     "calculator": "Gbìyànjú ẹ̀rọ ìṣirò ọ̀fẹ́",
-    "caveat": "Ẹ̀rọ ìṣirò ń ṣiṣẹ́ níbí láìsí àkọọ́lẹ̀. Àwòrán áàpù ń fi ẹ̀dà àkọ́wò hàn; àwọn ẹ̀yà àti wíwà rẹ̀ lè yípadà kí ó tó jáde.",
+    "caveat": "Ẹ̀rọ ìṣirò ń ṣiṣẹ́ níbí láìsí àkọọ́lẹ̀. Àwòrán áàpù ń fi ẹ̀dà àkọ́wò hàn; àwọn ẹ̀yà àti wíwà rẹ̀ lè yípadà.",
     "screens": {
       "number": {
         "alt": "Ìṣirò omi ojoojúmọ́ tìrẹ ti The Water Check lórí iPhone",
-        "caption": "Iye tìrẹ"
+        "caption": "Àfojúsùn rẹ"
       },
       "log": {
         "alt": "Àkọsílẹ̀ ojoojúmọ́ The Water Check pẹ̀lú ohun mímu àti oúnjẹ lórí iPhone",

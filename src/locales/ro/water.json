@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Beți apă.<break/>Noi <em>ținem socoteala</em>.",
-      "sub": "Propriul număr zilnic de apă. Înregistrați o băutură dintr-o atingere. Fără regula galonului, fără vinovăție.",
+      "sub": "Un obiectiv zilnic de apă, pe baza răspunsurilor dvs. Înregistrați o băutură dintr-o atingere. Fără regula galonului, fără vinovăție.",
       "comingSoon": "În curând",
       "appStoreLead": "Descărcați din",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Un galon pe zi e o minciună.",
       "p1": "Corpul, antrenamentele și vremea dvs. schimbă de câtă apă aveți nevoie.",
-      "p2": "Răspundeți la șase întrebări rapide și primiți un număr făcut pentru dvs.",
-      "label": "Numărul dvs.",
+      "p2": "Răspundeți la șase întrebări rapide și primiți un obiectiv bazat pe răspunsurile dvs.",
+      "label": "Obiectivul dvs.",
       "amount": "81 oz pe zi",
       "chips": {
         "body": "Corpul dvs.",
@@ -77,7 +77,7 @@
         "title": "Gratuit",
         "sub": "Tot ce vă trebuie ca să țineți evidența apei pe care o beți.",
         "items": {
-          "number": "Propriul număr de apă",
+          "number": "Un obiectiv zilnic de apă",
           "log": "Înregistrați băuturi și alimente bogate în apă",
           "barcode": "Scanări de coduri de bare, gratuite și nelimitate",
           "guide": "Toate capitolele Ghidului",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check este un sfat medical?",
-          "a": "Nu. Este o aplicație generală pentru starea de bine. Numărul dvs. de apă este o estimare educativă, nu o prescripție, și nimic din aplicație nu diagnostichează și nu tratează nimic. Dacă sunteți însărcinată sau alăptați, luați medicamente care influențează lichidele sau aveți o afecțiune renală, cardiacă sau de altă natură, întrebați-vă medicul ce este potrivit pentru dvs."
+          "a": "Nu. Este o aplicație generală pentru starea de bine. Obiectivul dvs. de apă este o estimare educativă, nu o prescripție, și nimic din aplicație nu diagnostichează și nu tratează nimic. Dacă sunteți însărcinată sau alăptați, luați medicamente care influențează lichidele sau aveți o afecțiune renală, cardiacă sau de altă natură, întrebați-vă medicul ce este potrivit pentru dvs."
         },
         "phone": {
           "q": "Ce rămâne pe telefonul meu?",
@@ -138,7 +138,7 @@
       "email": "Asistență prin e-mail",
       "accessibility": "Accesibilitate",
       "contact": "Contact",
-      "note": "The Water Check este o aplicație generală pentru starea de bine. Nu diagnostichează, nu tratează și nu previne nicio afecțiune și nu înlocuiește sfatul unui cadru medical. În caz de urgență, sunați la 911 sau la numărul local de urgență. Ecranele aplicației arată o versiune de test cu date inventate; funcțiile se pot schimba înainte de lansare."
+      "note": "The Water Check este o aplicație generală pentru starea de bine. Nu diagnostichează, nu tratează și nu previne nicio afecțiune și nu înlocuiește sfatul unui cadru medical. În caz de urgență, sunați la 911 sau la numărul local de urgență. Ecranele aplicației arată o versiune de test cu date inventate; funcțiile se pot schimba."
     },
     "swim": {
       "wait": "Așteaptă-mă!",
@@ -158,11 +158,11 @@
     "title": "Apa dvs., zi de zi.",
     "body": "Începeți cu o estimare personală, apoi înregistrați băuturi și alimente bogate în apă pe parcursul zilei. Urmăriți-vă progresul în aplicație, pe ecranul principal și de-a lungul lunii.",
     "calculator": "Încercați calculatorul gratuit",
-    "caveat": "Calculatorul funcționează aici fără cont. Capturile de ecran arată o versiune de previzualizare; funcțiile și disponibilitatea se pot schimba înainte de lansare.",
+    "caveat": "Calculatorul funcționează aici fără cont. Capturile de ecran arată o versiune de previzualizare; funcțiile și disponibilitatea se pot schimba.",
     "screens": {
       "number": {
         "alt": "Estimarea zilnică personală de apă din The Water Check pe un iPhone",
-        "caption": "Numărul dvs."
+        "caption": "Obiectivul dvs."
       },
       "log": {
         "alt": "Jurnalul zilnic The Water Check cu băuturi și alimente pe un iPhone",

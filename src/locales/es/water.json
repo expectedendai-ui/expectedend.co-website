@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Toma agua.<break/>Nosotros <em>llevamos la cuenta</em>.",
-      "sub": "Tu propio número de agua al día. Registra una bebida con un toque. Sin reglas del galón, sin culpa.",
+      "sub": "Una meta diaria de agua a partir de tus respuestas. Registra una bebida con un toque. Sin reglas del galón, sin culpa.",
       "comingSoon": "Muy pronto",
       "appStoreLead": "Descárgalo en el",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Un galón al día es una mentira.",
       "p1": "Tu cuerpo, tus entrenamientos y tu clima cambian cuánta agua necesitas.",
-      "p2": "Responde seis preguntas rápidas y obtén un número hecho para ti.",
-      "label": "Tu número",
+      "p2": "Responde seis preguntas rápidas y obtén una meta basada en tus respuestas.",
+      "label": "Tu meta",
       "amount": "81 oz al día",
       "chips": {
         "body": "Tu cuerpo",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Todo lo que necesitas para registrar el agua que bebes.",
         "items": {
-          "number": "Tu propio número de agua",
+          "number": "Una meta diaria de agua",
           "log": "Registra bebidas y alimentos ricos en agua",
           "barcode": "Escaneos de código de barras, gratis e ilimitados",
           "guide": "Todos los capítulos de la Guía",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "¿The Water Check es consejo médico?",
-          "a": "No. Es una app de bienestar general. Tu número de agua es una estimación educativa, no una prescripción, y nada en la app diagnostica ni trata nada. Si estás embarazada o en lactancia, tomas medicamentos que afectan los líquidos o tienes una afección renal, cardíaca o de otro tipo, pregúntale a tu médico qué es lo adecuado para ti."
+          "a": "No. Es una app de bienestar general. Tu meta de agua es una estimación educativa, no una prescripción, y nada en la app diagnostica ni trata nada. Si estás embarazada o en lactancia, tomas medicamentos que afectan los líquidos o tienes una afección renal, cardíaca o de otro tipo, pregúntale a tu médico qué es lo adecuado para ti."
         },
         "phone": {
           "q": "¿Qué se queda en mi teléfono?",
@@ -138,7 +138,7 @@
       "email": "Soporte por correo",
       "accessibility": "Accesibilidad",
       "contact": "Contacto",
-      "note": "The Water Check es una app de bienestar general. No diagnostica, trata ni previene ninguna afección, y no sustituye el consejo de un profesional de la salud. En una emergencia, llama al 911 o al número de emergencias local. Las pantallas de la app muestran una versión de prueba con datos inventados; las funciones pueden cambiar antes del lanzamiento."
+      "note": "The Water Check es una app de bienestar general. No diagnostica, trata ni previene ninguna afección, y no sustituye el consejo de un profesional de la salud. En una emergencia, llama al 911 o al número de emergencias local. Las pantallas de la app muestran una versión de prueba con datos inventados; las funciones pueden cambiar."
     },
     "swim": {
       "wait": "¡Espérame!",
@@ -158,11 +158,11 @@
     "title": "Tu agua, día a día.",
     "body": "Empieza con una estimación personal y luego registra bebidas y alimentos ricos en agua a medida que avanza tu día. Mira tu progreso en la app, en tu pantalla de inicio y a lo largo del mes.",
     "calculator": "Prueba la calculadora gratis",
-    "caveat": "La calculadora funciona aquí sin cuenta. Las capturas de la app muestran una versión preliminar; las funciones y la disponibilidad pueden cambiar antes del lanzamiento.",
+    "caveat": "La calculadora funciona aquí sin cuenta. Las capturas de la app muestran una versión preliminar; las funciones y la disponibilidad pueden cambiar.",
     "screens": {
       "number": {
         "alt": "La estimación diaria personal de agua de The Water Check en un iPhone",
-        "caption": "Tu número"
+        "caption": "Tu meta"
       },
       "log": {
         "alt": "El registro diario de The Water Check con bebidas y comida en un iPhone",

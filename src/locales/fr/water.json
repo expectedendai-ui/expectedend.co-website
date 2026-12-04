@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Buvez.<break/>On <em>tient les comptes</em>.",
-      "sub": "Votre propre chiffre d’eau quotidien. Enregistrez une boisson en un geste. Pas de règle du gallon, pas de culpabilité.",
+      "sub": "Un objectif d’eau quotidien issu de vos réponses. Enregistrez une boisson en un geste. Pas de règle du gallon, pas de culpabilité.",
       "comingSoon": "Bientôt",
       "appStoreLead": "Télécharger dans",
       "appStore": "l’App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Un gallon par jour, c’est un mensonge.",
       "p1": "Votre corps, vos entraînements et votre météo changent tous la quantité d’eau qu’il vous faut.",
-      "p2": "Répondez à six questions rapides et obtenez un chiffre fait pour vous.",
-      "label": "Votre chiffre",
+      "p2": "Répondez à six questions rapides et obtenez un objectif basé sur vos réponses.",
+      "label": "Votre objectif",
       "amount": "81 oz par jour",
       "chips": {
         "body": "Votre corps",
@@ -77,7 +77,7 @@
         "title": "Gratuit",
         "sub": "Tout ce qu’il faut pour suivre votre consommation d’eau.",
         "items": {
-          "number": "Votre propre chiffre d’eau",
+          "number": "Un objectif d’eau quotidien",
           "log": "Enregistrez boissons et aliments riches en eau",
           "barcode": "Scans de codes-barres, gratuits et illimités",
           "guide": "Tous les chapitres du Guide",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check est-il un avis médical ?",
-          "a": "Non. C’est une appli de bien-être général. Votre chiffre d’eau est une estimation éducative, pas une prescription, et rien dans l’appli ne diagnostique ni ne traite quoi que ce soit. Si vous êtes enceinte ou allaitez, prenez un médicament qui agit sur les liquides, ou avez une maladie rénale, cardiaque ou autre, demandez à votre médecin ce qui vous convient."
+          "a": "Non. C’est une appli de bien-être général. Votre objectif d’eau est une estimation éducative, pas une prescription, et rien dans l’appli ne diagnostique ni ne traite quoi que ce soit. Si vous êtes enceinte ou allaitez, prenez un médicament qui agit sur les liquides, ou avez une maladie rénale, cardiaque ou autre, demandez à votre médecin ce qui vous convient."
         },
         "phone": {
           "q": "Qu’est-ce qui reste sur mon téléphone ?",
@@ -138,7 +138,7 @@
       "email": "Assistance par e-mail",
       "accessibility": "Accessibilité",
       "contact": "Contact",
-      "note": "The Water Check est une appli de bien-être général. Elle ne diagnostique, ne traite ni ne prévient aucune maladie, et ne remplace pas l’avis d’un professionnel de santé. En cas d’urgence, appelez le 911 ou le numéro d’urgence local. Les écrans de l’appli montrent une version de test avec des données fictives ; les fonctionnalités peuvent changer avant la sortie."
+      "note": "The Water Check est une appli de bien-être général. Elle ne diagnostique, ne traite ni ne prévient aucune maladie, et ne remplace pas l’avis d’un professionnel de santé. En cas d’urgence, appelez le 911 ou le numéro d’urgence local. Les écrans de l’appli montrent une version de test avec des données fictives ; les fonctionnalités peuvent changer."
     },
     "swim": {
       "wait": "Attends-moi !",
@@ -158,11 +158,11 @@
     "title": "Votre eau, jour après jour.",
     "body": "Commencez par une estimation personnelle, puis enregistrez boissons et aliments riches en eau au fil de la journée. Suivez votre progression dans l’appli, sur votre écran d’accueil et sur tout le mois.",
     "calculator": "Essayer le calculateur gratuit",
-    "caveat": "Le calculateur fonctionne ici sans compte. Les captures d’écran montrent une version préliminaire ; les fonctionnalités et la disponibilité peuvent changer avant la sortie.",
+    "caveat": "Le calculateur fonctionne ici sans compte. Les captures d’écran montrent une version préliminaire ; les fonctionnalités et la disponibilité peuvent changer.",
     "screens": {
       "number": {
         "alt": "L’estimation quotidienne personnelle d’eau de The Water Check sur un iPhone",
-        "caption": "Votre chiffre"
+        "caption": "Votre objectif"
       },
       "log": {
         "alt": "Le journal quotidien de The Water Check avec boissons et aliments sur un iPhone",

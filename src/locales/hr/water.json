@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Pijte.<break/>Mi ćemo <em>brojati</em>.",
-      "sub": "Vaš vlastiti dnevni broj za vodu. Zabilježite piće jednim dodirom. Bez pravila o galonu, bez krivnje.",
+      "sub": "Dnevni cilj za vodu prema vašim odgovorima. Zabilježite piće jednim dodirom. Bez pravila o galonu, bez krivnje.",
       "comingSoon": "Uskoro",
       "appStoreLead": "Preuzmite na",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Galon dnevno je laž.",
       "p1": "Vaše tijelo, vaši treninzi i vremenske prilike mijenjaju koliko vam vode treba.",
-      "p2": "Odgovorite na šest kratkih pitanja i dobijte broj napravljen za vas.",
-      "label": "Vaš broj",
+      "p2": "Odgovorite na šest kratkih pitanja i dobijte cilj na temelju svojih odgovora.",
+      "label": "Vaš cilj",
       "amount": "81 oz dnevno",
       "chips": {
         "body": "Vaše tijelo",
@@ -77,7 +77,7 @@
         "title": "Besplatno",
         "sub": "Sve što vam treba da pratite koliko vode pijete.",
         "items": {
-          "number": "Vaš vlastiti broj za vodu",
+          "number": "Dnevni cilj za vodu",
           "log": "Bilježenje pića i hrane bogate vodom",
           "barcode": "Skeniranje crtičnih kodova, besplatno i neograničeno",
           "guide": "Sva poglavlja Vodiča",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Je li The Water Check liječnički savjet?",
-          "a": "Ne. To je aplikacija za opću dobrobit. Vaš broj za vodu edukativna je procjena, a ne recept, i ništa u aplikaciji ne dijagnosticira ni ne liječi. Ako ste trudni ili dojite, uzimate lijekove koji utječu na tekućinu ili imate bolest bubrega, srca ili neko drugo stanje, pitajte svog liječnika što je ispravno za vas."
+          "a": "Ne. To je aplikacija za opću dobrobit. Vaš cilj za vodu edukativna je procjena, a ne recept, i ništa u aplikaciji ne dijagnosticira ni ne liječi. Ako ste trudni ili dojite, uzimate lijekove koji utječu na tekućinu ili imate bolest bubrega, srca ili neko drugo stanje, pitajte svog liječnika što je ispravno za vas."
         },
         "phone": {
           "q": "Što ostaje na mom telefonu?",
@@ -138,7 +138,7 @@
       "email": "Podrška e-poštom",
       "accessibility": "Pristupačnost",
       "contact": "Kontakt",
-      "note": "The Water Check je aplikacija za opću dobrobit. Ne dijagnosticira, ne liječi i ne sprječava nikakvo stanje te nije zamjena za savjet zdravstvenog djelatnika. U hitnom slučaju nazovite 911 ili lokalni broj za hitne slučajeve. Zasloni aplikacije prikazuju testnu verziju s izmišljenim podacima; značajke se mogu promijeniti prije izlaska."
+      "note": "The Water Check je aplikacija za opću dobrobit. Ne dijagnosticira, ne liječi i ne sprječava nikakvo stanje te nije zamjena za savjet zdravstvenog djelatnika. U hitnom slučaju nazovite 911 ili lokalni broj za hitne slučajeve. Zasloni aplikacije prikazuju testnu verziju s izmišljenim podacima; značajke se mogu promijeniti."
     },
     "swim": {
       "wait": "Čekaj me!",
@@ -158,11 +158,11 @@
     "title": "Vaša voda, dan po dan.",
     "body": "Počnite s osobnom procjenom, a zatim bilježite pića i hranu bogatu vodom kako vam dan teče. Pratite svoj napredak u aplikaciji, na početnom zaslonu i kroz cijeli mjesec.",
     "calculator": "Isprobajte besplatni kalkulator",
-    "caveat": "Kalkulator ovdje radi bez računa. Snimke zaslona aplikacije prikazuju pretpremijernu verziju; značajke i dostupnost mogu se promijeniti prije izlaska.",
+    "caveat": "Kalkulator ovdje radi bez računa. Snimke zaslona aplikacije prikazuju pretpremijernu verziju; značajke i dostupnost mogu se promijeniti.",
     "screens": {
       "number": {
         "alt": "Osobna dnevna procjena vode u aplikaciji The Water Check na iPhoneu",
-        "caption": "Vaš broj"
+        "caption": "Vaš cilj"
       },
       "log": {
         "alt": "Dnevni zapisnik aplikacije The Water Check s pićima i hranom na iPhoneu",

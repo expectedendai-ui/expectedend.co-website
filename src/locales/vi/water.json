@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Cứ uống đi.<break/>Chúng tôi sẽ <em>đếm giúp bạn</em>.",
-      "sub": "Con số nước mỗi ngày của riêng bạn. Ghi lại đồ uống chỉ với một chạm. Không quy tắc một gallon, không cảm giác tội lỗi.",
+      "sub": "Mục tiêu nước mỗi ngày dựa trên câu trả lời của bạn. Ghi lại đồ uống chỉ với một chạm. Không quy tắc một gallon, không cảm giác tội lỗi.",
       "comingSoon": "Sắp ra mắt",
       "appStoreLead": "Tải về trên",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Một gallon mỗi ngày là chuyện bịa.",
       "p1": "Cơ thể, việc tập luyện và thời tiết nơi bạn sống đều thay đổi lượng nước bạn cần.",
-      "p2": "Trả lời sáu câu hỏi nhanh để nhận con số dành riêng cho bạn.",
-      "label": "Con số của bạn",
+      "p2": "Trả lời sáu câu hỏi nhanh để nhận mục tiêu dựa trên câu trả lời của bạn.",
+      "label": "Mục tiêu của bạn",
       "amount": "81 oz mỗi ngày",
       "chips": {
         "body": "Cơ thể bạn",
@@ -77,7 +77,7 @@
         "title": "Miễn phí",
         "sub": "Mọi thứ bạn cần để theo dõi lượng nước uống.",
         "items": {
-          "number": "Con số nước của riêng bạn",
+          "number": "Mục tiêu nước mỗi ngày",
           "log": "Ghi lại đồ uống và thực phẩm giàu nước",
           "barcode": "Quét mã vạch miễn phí, không giới hạn",
           "guide": "Mọi chương Cẩm nang",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check có phải là lời khuyên y tế không?",
-          "a": "Không. Đây là một ứng dụng chăm sóc sức khỏe tổng quát. Con số nước của bạn là một ước tính mang tính giáo dục, không phải đơn thuốc, và không có gì trong ứng dụng chẩn đoán hay điều trị bất cứ điều gì. Nếu bạn đang mang thai hoặc cho con bú, dùng thuốc ảnh hưởng đến lượng dịch, hoặc có bệnh thận, bệnh tim hay bệnh lý khác, hãy hỏi bác sĩ điều gì phù hợp với bạn."
+          "a": "Không. Đây là một ứng dụng chăm sóc sức khỏe tổng quát. Mục tiêu nước của bạn là một ước tính mang tính giáo dục, không phải đơn thuốc, và không có gì trong ứng dụng chẩn đoán hay điều trị bất cứ điều gì. Nếu bạn đang mang thai hoặc cho con bú, dùng thuốc ảnh hưởng đến lượng dịch, hoặc có bệnh thận, bệnh tim hay bệnh lý khác, hãy hỏi bác sĩ điều gì phù hợp với bạn."
         },
         "phone": {
           "q": "Điều gì ở lại trên điện thoại của tôi?",
@@ -138,7 +138,7 @@
       "email": "Hỗ trợ qua email",
       "accessibility": "Hỗ trợ tiếp cận",
       "contact": "Liên hệ",
-      "note": "The Water Check là một ứng dụng chăm sóc sức khỏe tổng quát. Ứng dụng không chẩn đoán, điều trị hay phòng ngừa bất kỳ bệnh lý nào, và không thay thế lời khuyên của chuyên gia y tế. Trong trường hợp khẩn cấp, hãy gọi 911 hoặc số cấp cứu tại địa phương. Ảnh màn hình ứng dụng là bản thử nghiệm với dữ liệu mẫu; tính năng có thể thay đổi trước khi phát hành."
+      "note": "The Water Check là một ứng dụng chăm sóc sức khỏe tổng quát. Ứng dụng không chẩn đoán, điều trị hay phòng ngừa bất kỳ bệnh lý nào, và không thay thế lời khuyên của chuyên gia y tế. Trong trường hợp khẩn cấp, hãy gọi 911 hoặc số cấp cứu tại địa phương. Ảnh màn hình ứng dụng là bản thử nghiệm với dữ liệu mẫu; tính năng có thể thay đổi."
     },
     "swim": {
       "wait": "Đợi mình với!",
@@ -158,11 +158,11 @@
     "title": "Nước của bạn, từng ngày một.",
     "body": "Bắt đầu với một ước tính cá nhân, rồi ghi lại đồ uống và thực phẩm giàu nước khi ngày của bạn diễn ra. Xem tiến độ trong ứng dụng, trên Màn hình chính và suốt cả tháng.",
     "calculator": "Dùng thử công cụ tính miễn phí",
-    "caveat": "Công cụ tính hoạt động ngay tại đây mà không cần tài khoản. Ảnh chụp màn hình ứng dụng là bản xem trước; tính năng và thời điểm ra mắt có thể thay đổi trước khi phát hành.",
+    "caveat": "Công cụ tính hoạt động ngay tại đây mà không cần tài khoản. Ảnh chụp màn hình ứng dụng là bản xem trước; tính năng và thời điểm ra mắt có thể thay đổi.",
     "screens": {
       "number": {
         "alt": "Ước tính lượng nước cá nhân mỗi ngày của The Water Check trên iPhone",
-        "caption": "Con số của bạn"
+        "caption": "Mục tiêu của bạn"
       },
       "log": {
         "alt": "Nhật ký hằng ngày của The Water Check với đồ uống và thức ăn trên iPhone",

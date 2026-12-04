@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Afiyetle için.<break/><em>Saymayı</em> bize bırakın.",
-      "sub": "Size özel günlük su miktarı. İçeceğinizi tek dokunuşla kaydedin. Galon kuralı yok, suçluluk yok.",
+      "sub": "Yanıtlarınıza göre günlük su hedefi. İçeceğinizi tek dokunuşla kaydedin. Galon kuralı yok, suçluluk yok.",
       "comingSoon": "Çok yakında",
       "appStoreLead": "Şuradan indirin",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Günde bir galon kuralı bir efsane.",
       "p1": "Ne kadar suya ihtiyacınız olduğu bedeninize, antrenmanlarınıza ve havaya göre değişir.",
-      "p2": "Altı kısa soruyu yanıtlayın, size göre hesaplanmış bir miktar alın.",
-      "label": "Miktarınız",
+      "p2": "Altı kısa soruyu yanıtlayın, yanıtlarınıza göre bir hedef alın.",
+      "label": "Hedefiniz",
       "amount": "Günde 81 oz",
       "chips": {
         "body": "Bedeniniz",
@@ -77,7 +77,7 @@
         "title": "Ücretsiz",
         "sub": "Su takibiniz için ihtiyacınız olan her şey.",
         "items": {
-          "number": "Size özel su miktarı",
+          "number": "Günlük su hedefi",
           "log": "İçecekleri ve su açısından zengin yiyecekleri kaydedin",
           "barcode": "Ücretsiz ve sınırsız barkod taraması",
           "guide": "Rehber'in tüm bölümleri",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check tıbbi tavsiye mi?",
-          "a": "Hayır. Genel bir sağlıklı yaşam uygulamasıdır. Su miktarınız eğitim amaçlı bir tahmindir, reçete değildir ve uygulamadaki hiçbir şey herhangi bir şeyi teşhis etmez veya tedavi etmez. Hamileyseniz veya emziriyorsanız, vücut sıvılarını etkileyen ilaçlar kullanıyorsanız ya da böbrek, kalp veya başka bir rahatsızlığınız varsa sizin için neyin doğru olduğunu doktorunuza sorun."
+          "a": "Hayır. Genel bir sağlıklı yaşam uygulamasıdır. Su hedefiniz eğitim amaçlı bir tahmindir, reçete değildir ve uygulamadaki hiçbir şey herhangi bir şeyi teşhis etmez veya tedavi etmez. Hamileyseniz veya emziriyorsanız, vücut sıvılarını etkileyen ilaçlar kullanıyorsanız ya da böbrek, kalp veya başka bir rahatsızlığınız varsa sizin için neyin doğru olduğunu doktorunuza sorun."
         },
         "phone": {
           "q": "Telefonumda neler kalır?",
@@ -138,7 +138,7 @@
       "email": "E-posta desteği",
       "accessibility": "Erişilebilirlik",
       "contact": "İletişim",
-      "note": "The Water Check genel bir sağlıklı yaşam uygulamasıdır. Hiçbir rahatsızlığı teşhis etmez, tedavi etmez veya önlemez ve bir sağlık uzmanının tavsiyesinin yerini tutmaz. Acil bir durumda 911'i veya yerel acil durum numaranızı arayın. Uygulama ekranları uydurma verilerle bir test sürümünü gösterir; özellikler yayından önce değişebilir."
+      "note": "The Water Check genel bir sağlıklı yaşam uygulamasıdır. Hiçbir rahatsızlığı teşhis etmez, tedavi etmez veya önlemez ve bir sağlık uzmanının tavsiyesinin yerini tutmaz. Acil bir durumda 911'i veya yerel acil durum numaranızı arayın. Uygulama ekranları uydurma verilerle bir test sürümünü gösterir; özellikler değişebilir."
     },
     "swim": {
       "wait": "Beni bekle!",
@@ -158,11 +158,11 @@
     "title": "Suyunuz, gün gün.",
     "body": "Kişisel bir tahminle başlayın, ardından gün boyunca içecekleri ve su açısından zengin yiyecekleri kaydedin. İlerlemenizi uygulamada, Ana Ekranınızda ve ay boyunca görün.",
     "calculator": "Ücretsiz hesaplayıcıyı deneyin",
-    "caveat": "Hesaplayıcı burada hesap olmadan çalışır. Uygulama ekran görüntüleri bir önizleme sürümünü gösterir; özellikler ve kullanılabilirlik yayından önce değişebilir.",
+    "caveat": "Hesaplayıcı burada hesap olmadan çalışır. Uygulama ekran görüntüleri bir önizleme sürümünü gösterir; özellikler ve kullanılabilirlik değişebilir.",
     "screens": {
       "number": {
         "alt": "Bir iPhone'da The Water Check'in kişisel günlük su tahmini",
-        "caption": "Miktarınız"
+        "caption": "Hedefiniz"
       },
       "log": {
         "alt": "Bir iPhone'da içecekler ve yiyeceklerle The Water Check günlük kaydı",

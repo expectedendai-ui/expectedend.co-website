@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Pij śmiało.<break/>My <em>to policzymy</em>.",
-      "sub": "Twoja własna dzienna liczba wody. Zapisz napój jednym stuknięciem. Bez zasad galonu, bez poczucia winy.",
+      "sub": "Dzienny cel picia wody na podstawie Twoich odpowiedzi. Zapisz napój jednym stuknięciem. Bez zasad galonu, bez poczucia winy.",
       "comingSoon": "Już wkrótce",
       "appStoreLead": "Pobierz w",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Galon dziennie to kłamstwo.",
       "p1": "Twoje ciało, treningi i pogoda zmieniają to, ile wody potrzebujesz.",
-      "p2": "Odpowiedz na sześć krótkich pytań i dostań liczbę dopasowaną do Ciebie.",
-      "label": "Twoja liczba",
+      "p2": "Odpowiedz na sześć krótkich pytań i dostań cel oparty na Twoich odpowiedziach.",
+      "label": "Twój cel",
       "amount": "81 oz dziennie",
       "chips": {
         "body": "Twoje ciało",
@@ -77,7 +77,7 @@
         "title": "Za darmo",
         "sub": "Wszystko, czego potrzebujesz, żeby śledzić, ile wody pijesz.",
         "items": {
-          "number": "Twoja własna liczba wody",
+          "number": "Dzienny cel picia wody",
           "log": "Zapisywanie napojów i produktów bogatych w wodę",
           "barcode": "Skanowanie kodów kreskowych, za darmo i bez limitu",
           "guide": "Wszystkie rozdziały Poradnika",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Czy The Water Check to porada medyczna?",
-          "a": "Nie. To ogólna aplikacja o dobrostanie. Twoja liczba wody to orientacyjne wyliczenie edukacyjne, a nie zalecenie lekarskie, i nic w aplikacji niczego nie diagnozuje ani nie leczy. Jeśli jesteś w ciąży lub karmisz piersią, przyjmujesz leki wpływające na płyny albo masz chorobę nerek, serca lub inną, zapytaj lekarza, co jest dla Ciebie właściwe."
+          "a": "Nie. To ogólna aplikacja o dobrostanie. Twój cel picia wody to orientacyjne wyliczenie edukacyjne, a nie zalecenie lekarskie, i nic w aplikacji niczego nie diagnozuje ani nie leczy. Jeśli jesteś w ciąży lub karmisz piersią, przyjmujesz leki wpływające na płyny albo masz chorobę nerek, serca lub inną, zapytaj lekarza, co jest dla Ciebie właściwe."
         },
         "phone": {
           "q": "Co zostaje na moim telefonie?",
@@ -138,7 +138,7 @@
       "email": "Pomoc przez e-mail",
       "accessibility": "Dostępność",
       "contact": "Kontakt",
-      "note": "The Water Check to ogólna aplikacja o dobrostanie. Nie diagnozuje, nie leczy ani nie zapobiega żadnym schorzeniom i nie zastępuje porady lekarza ani innego pracownika ochrony zdrowia. W nagłym wypadku zadzwoń pod 911 lub lokalny numer alarmowy. Ekrany aplikacji pokazują wersję testową z wymyślonymi danymi; funkcje mogą się zmienić przed premierą."
+      "note": "The Water Check to ogólna aplikacja o dobrostanie. Nie diagnozuje, nie leczy ani nie zapobiega żadnym schorzeniom i nie zastępuje porady lekarza ani innego pracownika ochrony zdrowia. W nagłym wypadku zadzwoń pod 911 lub lokalny numer alarmowy. Ekrany aplikacji pokazują wersję testową z wymyślonymi danymi; funkcje mogą się zmienić."
     },
     "swim": {
       "wait": "Poczekaj na mnie!",
@@ -158,11 +158,11 @@
     "title": "Twoja woda, dzień po dniu.",
     "body": "Zacznij od osobistego wyliczenia, a potem zapisuj napoje i produkty bogate w wodę w ciągu dnia. Śledź postępy w aplikacji, na ekranie głównym i w skali całego miesiąca.",
     "calculator": "Wypróbuj darmowy kalkulator",
-    "caveat": "Kalkulator działa tutaj bez konta. Zrzuty ekranu pokazują wersję zapoznawczą aplikacji; funkcje i dostępność mogą się zmienić przed premierą.",
+    "caveat": "Kalkulator działa tutaj bez konta. Zrzuty ekranu pokazują wersję zapoznawczą aplikacji; funkcje i dostępność mogą się zmienić.",
     "screens": {
       "number": {
         "alt": "Osobiste dzienne wyliczenie wody w The Water Check na iPhonie",
-        "caption": "Twoja liczba"
+        "caption": "Twój cel"
       },
       "log": {
         "alt": "Dzienne wpisy w The Water Check z napojami i jedzeniem na iPhonie",

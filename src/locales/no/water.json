@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Drikk opp.<break/>Vi <em>holder tellingen</em>.",
-      "sub": "Ditt eget daglige vanntall. Logg en drikk med ett trykk. Ingen gallonregler, ingen dårlig samvittighet.",
+      "sub": "Et daglig vannmål ut fra svarene dine. Logg en drikk med ett trykk. Ingen gallonregler, ingen dårlig samvittighet.",
       "comingSoon": "Kommer snart",
       "appStoreLead": "Last ned fra",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "En gallon om dagen er en løgn.",
       "p1": "Kroppen din, treningen din og været rundt deg endrer hvor mye vann du trenger.",
-      "p2": "Svar på seks raske spørsmål og få et tall laget for deg.",
-      "label": "Tallet ditt",
+      "p2": "Svar på seks raske spørsmål og få et mål basert på svarene dine.",
+      "label": "Målet ditt",
       "amount": "81 oz om dagen",
       "chips": {
         "body": "Kroppen din",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Alt du trenger for å holde oversikt over vannet ditt.",
         "items": {
-          "number": "Ditt eget vanntall",
+          "number": "Et daglig vannmål",
           "log": "Logg drikke og vannrik mat",
           "barcode": "Strekkodeskanning, gratis og ubegrenset",
           "guide": "Alle kapitlene i guiden",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Er The Water Check medisinske råd?",
-          "a": "Nei. Det er en app for generell velvære. Vanntallet ditt er et anslag til informasjon, ikke en resept, og ingenting i appen diagnostiserer eller behandler noe. Hvis du er gravid eller ammer, bruker legemidler som påvirker væskebalansen, eller har en nyre-, hjerte- eller annen sykdom, spør legen din om hva som er riktig for deg."
+          "a": "Nei. Det er en app for generell velvære. Vannmålet ditt er et anslag til informasjon, ikke en resept, og ingenting i appen diagnostiserer eller behandler noe. Hvis du er gravid eller ammer, bruker legemidler som påvirker væskebalansen, eller har en nyre-, hjerte- eller annen sykdom, spør legen din om hva som er riktig for deg."
         },
         "phone": {
           "q": "Hva blir på telefonen min?",
@@ -138,7 +138,7 @@
       "email": "Støtte via e-post",
       "accessibility": "Tilgjengelighet",
       "contact": "Kontakt",
-      "note": "The Water Check er en app for generell velvære. Den diagnostiserer, behandler eller forebygger ingen tilstand og erstatter ikke råd fra helsepersonell. I en nødsituasjon, ring 911 eller ditt lokale nødnummer. Appskjermene viser en testversjon med oppdiktede data; funksjoner kan endres før lansering."
+      "note": "The Water Check er en app for generell velvære. Den diagnostiserer, behandler eller forebygger ingen tilstand og erstatter ikke råd fra helsepersonell. I en nødsituasjon, ring 911 eller ditt lokale nødnummer. Appskjermene viser en testversjon med oppdiktede data; funksjoner kan endres."
     },
     "swim": {
       "wait": "Vent på meg!",
@@ -158,11 +158,11 @@
     "title": "Vannet ditt, dag for dag.",
     "body": "Start med et personlig anslag, og logg så drikke og vannrik mat etter hvert som dagen går. Se fremgangen din i appen, på Hjem-skjermen og gjennom hele måneden.",
     "calculator": "Prøv den gratis kalkulatoren",
-    "caveat": "Kalkulatoren fungerer her uten konto. Skjermbildene fra appen viser en forhåndsversjon; funksjoner og tilgjengelighet kan endres før lansering.",
+    "caveat": "Kalkulatoren fungerer her uten konto. Skjermbildene fra appen viser en forhåndsversjon; funksjoner og tilgjengelighet kan endres.",
     "screens": {
       "number": {
         "alt": "Det personlige daglige vannanslaget i The Water Check på en iPhone",
-        "caption": "Tallet ditt"
+        "caption": "Målet ditt"
       },
       "log": {
         "alt": "Den daglige loggen i The Water Check med drikke og mat på en iPhone",

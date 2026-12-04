@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Minumlah.<break/>Kami yang <em>menghitungnya</em>.",
-      "sub": "Angka air harian Anda sendiri. Catat minuman dengan sekali ketuk. Tanpa aturan satu galon, tanpa rasa bersalah.",
+      "sub": "Target air harian dari jawaban Anda. Catat minuman dengan sekali ketuk. Tanpa aturan satu galon, tanpa rasa bersalah.",
       "comingSoon": "Segera hadir",
       "appStoreLead": "Unduh di",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Satu galon sehari itu bohong.",
       "p1": "Tubuh, olahraga, dan cuaca Anda semuanya mengubah berapa banyak air yang Anda butuhkan.",
-      "p2": "Jawab enam pertanyaan singkat dan dapatkan angka yang dibuat khusus untuk Anda.",
-      "label": "Angka Anda",
+      "p2": "Jawab enam pertanyaan singkat dan dapatkan target berdasarkan jawaban Anda.",
+      "label": "Target Anda",
       "amount": "81 oz sehari",
       "chips": {
         "body": "Tubuh Anda",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Semua yang Anda butuhkan untuk melacak asupan air Anda.",
         "items": {
-          "number": "Angka air Anda sendiri",
+          "number": "Target air harian",
           "log": "Catat minuman dan makanan kaya air",
           "barcode": "Pindai barcode, gratis dan tanpa batas",
           "guide": "Semua bab Panduan",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Apakah The Water Check memberi nasihat medis?",
-          "a": "Tidak. Ini adalah aplikasi kebugaran umum. Angka air Anda adalah perkiraan edukatif, bukan resep, dan tidak ada apa pun di aplikasi ini yang mendiagnosis atau mengobati apa pun. Jika Anda sedang hamil atau menyusui, mengonsumsi obat yang memengaruhi cairan tubuh, atau memiliki penyakit ginjal, jantung, atau kondisi lain, tanyakan kepada dokter apa yang tepat untuk Anda."
+          "a": "Tidak. Ini adalah aplikasi kebugaran umum. Target air Anda adalah perkiraan edukatif, bukan resep, dan tidak ada apa pun di aplikasi ini yang mendiagnosis atau mengobati apa pun. Jika Anda sedang hamil atau menyusui, mengonsumsi obat yang memengaruhi cairan tubuh, atau memiliki penyakit ginjal, jantung, atau kondisi lain, tanyakan kepada dokter apa yang tepat untuk Anda."
         },
         "phone": {
           "q": "Apa yang tetap di ponsel saya?",
@@ -138,7 +138,7 @@
       "email": "Dukungan via email",
       "accessibility": "Aksesibilitas",
       "contact": "Kontak",
-      "note": "The Water Check adalah aplikasi kebugaran umum. Aplikasi ini tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun, dan bukan pengganti nasihat dari tenaga kesehatan. Dalam keadaan darurat, hubungi 911 atau nomor darurat setempat. Layar aplikasi menampilkan versi uji dengan data rekaan; fitur dapat berubah sebelum dirilis."
+      "note": "The Water Check adalah aplikasi kebugaran umum. Aplikasi ini tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun, dan bukan pengganti nasihat dari tenaga kesehatan. Dalam keadaan darurat, hubungi 911 atau nomor darurat setempat. Layar aplikasi menampilkan versi uji dengan data rekaan; fitur dapat berubah."
     },
     "swim": {
       "wait": "Tunggu aku!",
@@ -158,11 +158,11 @@
     "title": "Air Anda, hari demi hari.",
     "body": "Mulailah dengan perkiraan pribadi, lalu catat minuman dan makanan kaya air sepanjang hari. Lihat progres Anda di aplikasi, di Layar Utama, dan sepanjang bulan.",
     "calculator": "Coba kalkulator gratis",
-    "caveat": "Kalkulator ini bisa dipakai di sini tanpa akun. Tangkapan layar aplikasi menampilkan versi pratinjau; fitur dan ketersediaan dapat berubah sebelum dirilis.",
+    "caveat": "Kalkulator ini bisa dipakai di sini tanpa akun. Tangkapan layar aplikasi menampilkan versi pratinjau; fitur dan ketersediaan dapat berubah.",
     "screens": {
       "number": {
         "alt": "Perkiraan air harian pribadi dari The Water Check di iPhone",
-        "caption": "Angka Anda"
+        "caption": "Target Anda"
       },
       "log": {
         "alt": "Catatan harian The Water Check berisi minuman dan makanan di iPhone",

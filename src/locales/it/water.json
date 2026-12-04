@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Bevi.<break/>Noi <em>teniamo il conto</em>.",
-      "sub": "Il tuo numero dell’acqua quotidiano. Registra una bevanda con un tocco. Niente regole del gallone, niente sensi di colpa.",
+      "sub": "Un obiettivo quotidiano d’acqua basato sulle tue risposte. Registra una bevanda con un tocco. Niente regole del gallone, niente sensi di colpa.",
       "comingSoon": "In arrivo",
       "appStoreLead": "Scarica su",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Un gallone al giorno è una bugia.",
       "p1": "Il tuo corpo, i tuoi allenamenti e il tuo meteo cambiano quanta acqua ti serve.",
-      "p2": "Rispondi a sei domande veloci e ottieni un numero fatto per te.",
-      "label": "Il tuo numero",
+      "p2": "Rispondi a sei domande veloci e ottieni un obiettivo basato sulle tue risposte.",
+      "label": "Il tuo obiettivo",
       "amount": "81 oz al giorno",
       "chips": {
         "body": "Il tuo corpo",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Tutto ciò che ti serve per tenere traccia dell’acqua che bevi.",
         "items": {
-          "number": "Il tuo numero dell’acqua",
+          "number": "Un obiettivo quotidiano d’acqua",
           "log": "Registra bevande e alimenti ricchi d’acqua",
           "barcode": "Scansioni del codice a barre, gratis e illimitate",
           "guide": "Tutti i capitoli della Guida",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check è un consiglio medico?",
-          "a": "No. È un’app di benessere generale. Il tuo numero dell’acqua è una stima educativa, non una prescrizione, e niente nell’app diagnostica o cura alcunché. Se sei in gravidanza o allatti, prendi farmaci che influiscono sui liquidi, o hai una patologia renale, cardiaca o di altro tipo, chiedi al tuo medico cosa è giusto per te."
+          "a": "No. È un’app di benessere generale. Il tuo obiettivo d’acqua è una stima educativa, non una prescrizione, e niente nell’app diagnostica o cura alcunché. Se sei in gravidanza o allatti, prendi farmaci che influiscono sui liquidi, o hai una patologia renale, cardiaca o di altro tipo, chiedi al tuo medico cosa è giusto per te."
         },
         "phone": {
           "q": "Cosa resta sul mio telefono?",
@@ -138,7 +138,7 @@
       "email": "Assistenza via email",
       "accessibility": "Accessibilità",
       "contact": "Contatti",
-      "note": "The Water Check è un’app di benessere generale. Non diagnostica, non cura e non previene alcuna condizione, e non sostituisce il parere di un professionista sanitario. In caso di emergenza, chiama il 911 o il numero di emergenza locale. Le schermate dell’app mostrano una versione di prova con dati inventati; le funzioni potrebbero cambiare prima del lancio."
+      "note": "The Water Check è un’app di benessere generale. Non diagnostica, non cura e non previene alcuna condizione, e non sostituisce il parere di un professionista sanitario. In caso di emergenza, chiama il 911 o il numero di emergenza locale. Le schermate dell’app mostrano una versione di prova con dati inventati; le funzioni potrebbero cambiare."
     },
     "swim": {
       "wait": "Aspettami!",
@@ -158,11 +158,11 @@
     "title": "La tua acqua, giorno per giorno.",
     "body": "Parti da una stima personale, poi registra bevande e alimenti ricchi d’acqua man mano che la giornata va avanti. Guarda i tuoi progressi nell’app, sulla schermata Home e nell’arco del mese.",
     "calculator": "Prova il calcolatore gratuito",
-    "caveat": "Il calcolatore funziona qui senza account. Gli screenshot dell’app mostrano una versione di anteprima; funzioni e disponibilità potrebbero cambiare prima del lancio.",
+    "caveat": "Il calcolatore funziona qui senza account. Gli screenshot dell’app mostrano una versione di anteprima; funzioni e disponibilità potrebbero cambiare.",
     "screens": {
       "number": {
         "alt": "La stima giornaliera personale dell’acqua di The Water Check su un iPhone",
-        "caption": "Il tuo numero"
+        "caption": "Il tuo obiettivo"
       },
       "log": {
         "alt": "Il registro giornaliero di The Water Check con bevande e cibo su un iPhone",

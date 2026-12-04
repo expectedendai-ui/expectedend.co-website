@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Bwè dlo.<break/>Nou <em>kenbe kont lan</em>.",
-      "sub": "Pwòp chif dlo pa w chak jou. Anrejistre yon bwason ak yon sèl tap. Pa gen règ galon, pa gen kilpabilite.",
+      "sub": "Yon objektif dlo chak jou ki soti nan repons ou yo. Anrejistre yon bwason ak yon sèl tap. Pa gen règ galon, pa gen kilpabilite.",
       "comingSoon": "Ap vini byento",
       "appStoreLead": "Telechaje sou",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Yon galon pa jou se manti.",
       "p1": "Kò w, antrènman ou ak tan ki fè kote w ye tout chanje kantite dlo ou bezwen.",
-      "p2": "Reponn sis ti kesyon rapid epi jwenn yon chif ki fèt pou ou.",
-      "label": "Chif pa w",
+      "p2": "Reponn sis ti kesyon rapid epi jwenn yon objektif ki baze sou repons ou yo.",
+      "label": "Objektif ou",
       "amount": "81 oz pa jou",
       "chips": {
         "body": "Kò w",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Tout sa ou bezwen pou swiv dlo ou bwè.",
         "items": {
-          "number": "Pwòp chif dlo pa w",
+          "number": "Yon objektif dlo chak jou",
           "log": "Anrejistre bwason ak manje ki gen anpil dlo",
           "barcode": "Eskanaj kòd ba, gratis e san limit",
           "guide": "Tout chapit Gid la",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Èske The Water Check se konsèy medikal?",
-          "a": "Non. Se yon aplikasyon byennèt jeneral. Chif dlo ou se yon estimasyon edikatif, se pa yon preskripsyon, epi pa gen anyen nan aplikasyon an ki fè dyagnostik oswa trete anyen. Si ou ansent oswa w ap bay tete, si w ap pran medikaman ki afekte likid, oswa si ou gen yon pwoblèm ren, kè oswa lòt maladi, mande doktè w sa ki bon pou ou."
+          "a": "Non. Se yon aplikasyon byennèt jeneral. Objektif dlo ou se yon estimasyon edikatif, se pa yon preskripsyon, epi pa gen anyen nan aplikasyon an ki fè dyagnostik oswa trete anyen. Si ou ansent oswa w ap bay tete, si w ap pran medikaman ki afekte likid, oswa si ou gen yon pwoblèm ren, kè oswa lòt maladi, mande doktè w sa ki bon pou ou."
         },
         "phone": {
           "q": "Kisa ki rete sou telefòn mwen?",
@@ -138,7 +138,7 @@
       "email": "Sipò pa imèl",
       "accessibility": "Aksesiblite",
       "contact": "Kontak",
-      "note": "The Water Check se yon aplikasyon byennèt jeneral. Li pa fè dyagnostik, li pa trete, ni li pa anpeche okenn maladi, epi li pa ranplase konsèy yon pwofesyonèl lasante. Si gen yon ijans, rele 911 oswa nimewo ijans lokal ou. Ekran aplikasyon an montre yon vèsyon tès ak done envante; fonksyon yo ka chanje anvan lansman an."
+      "note": "The Water Check se yon aplikasyon byennèt jeneral. Li pa fè dyagnostik, li pa trete, ni li pa anpeche okenn maladi, epi li pa ranplase konsèy yon pwofesyonèl lasante. Si gen yon ijans, rele 911 oswa nimewo ijans lokal ou. Ekran aplikasyon an montre yon vèsyon tès ak done envante; fonksyon yo ka chanje."
     },
     "swim": {
       "wait": "Tann mwen!",
@@ -158,11 +158,11 @@
     "title": "Dlo ou, jou apre jou.",
     "body": "Kòmanse ak yon estimasyon pèsonèl, apre sa anrejistre bwason ak manje ki gen anpil dlo pandan jounen an ap pase. Gade pwogrè ou nan aplikasyon an, sou ekran dakèy ou, ak sou tout mwa a.",
     "calculator": "Eseye kalkilatè gratis la",
-    "caveat": "Kalkilatè a mache isit la san kont. Foto ekran aplikasyon an montre yon vèsyon apèsi; fonksyon ak disponiblite ka chanje anvan lansman an.",
+    "caveat": "Kalkilatè a mache isit la san kont. Foto ekran aplikasyon an montre yon vèsyon apèsi; fonksyon ak disponiblite ka chanje.",
     "screens": {
       "number": {
         "alt": "Estimasyon dlo pèsonèl chak jou The Water Check sou yon iPhone",
-        "caption": "Chif pa w"
+        "caption": "Objektif ou"
       },
       "log": {
         "alt": "Jounal chak jou The Water Check ak bwason ak manje sou yon iPhone",

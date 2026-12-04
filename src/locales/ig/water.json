@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Ṅụọ mmiri.<break/>Anyị ga-<em>agụ ọnụ ya</em>.",
-      "sub": "Ọnụọgụ mmiri gị kwa ụbọchị, nke gị naanị. Dekọọ ihe ọṅụṅụ n'otu mpị. Enweghị iwu galọn, enweghị ịta onwe gị ụta.",
+      "sub": "Ebumnuche mmiri kwa ụbọchị sitere na azịza gị. Dekọọ ihe ọṅụṅụ n'otu mpị. Enweghị iwu galọn, enweghị ịta onwe gị ụta.",
       "comingSoon": "Ọ na-abịa n'oge na-adịghị anya",
       "appStoreLead": "Budata na",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Otu galọn kwa ụbọchị bụ ụgha.",
       "p1": "Ahụ gị, mmega ahụ gị na ihu igwe gị na-agbanwe oke mmiri ị chọrọ.",
-      "p2": "Zaa ajụjụ isii dị ngwa, nweta ọnụọgụ e mere maka gị.",
-      "label": "Ọnụọgụ gị",
+      "p2": "Zaa ajụjụ isii dị ngwa, nweta ebumnuche dabere na azịza gị.",
+      "label": "Ebumnuche gị",
       "amount": "81 oz kwa ụbọchị",
       "chips": {
         "body": "Ahụ gị",
@@ -77,7 +77,7 @@
         "title": "N'efu",
         "sub": "Ihe niile ị chọrọ iji sochie mmiri ị na-aṅụ.",
         "items": {
-          "number": "Ọnụọgụ mmiri nke gị",
+          "number": "Ebumnuche mmiri kwa ụbọchị",
           "log": "Dekọọ ihe ọṅụṅụ na nri nwere ọtụtụ mmiri",
           "barcode": "Nyocha barcode, n'efu na-enweghị oke",
           "guide": "Isi Ntụziaka niile",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check ọ̀ bụ ndụmọdụ ahụike?",
-          "a": "Mba. Ọ bụ ngwa ọdịmma ahụike izugbe. Ọnụọgụ mmiri gị bụ ntụle mmụta, ọ bụghị ndenye ọgwụ, ọ dịghịkwa ihe ọ bụla na ngwa ahụ na-achọpụta ma ọ bụ na-agwọ ọrịa ọ bụla. Ọ bụrụ na ị dị ime ma ọ bụ na-enye nwa ara, na-aṅụ ọgwụ na-emetụta mmiri ahụ, ma ọ bụ nwere ọrịa akụrụ, obi ma ọ bụ ọrịa ọzọ, jụọ dọkịta gị ihe dabara gị."
+          "a": "Mba. Ọ bụ ngwa ọdịmma ahụike izugbe. Ebumnuche mmiri gị bụ ntụle mmụta, ọ bụghị ndenye ọgwụ, ọ dịghịkwa ihe ọ bụla na ngwa ahụ na-achọpụta ma ọ bụ na-agwọ ọrịa ọ bụla. Ọ bụrụ na ị dị ime ma ọ bụ na-enye nwa ara, na-aṅụ ọgwụ na-emetụta mmiri ahụ, ma ọ bụ nwere ọrịa akụrụ, obi ma ọ bụ ọrịa ọzọ, jụọ dọkịta gị ihe dabara gị."
         },
         "phone": {
           "q": "Gịnị na-anọ na ekwentị m?",
@@ -138,7 +138,7 @@
       "email": "Enyemaka site na email",
       "accessibility": "Ịdị mfe iji",
       "contact": "Kpọtụrụ anyị",
-      "note": "The Water Check bụ ngwa ọdịmma ahụike izugbe. Ọ naghị achọpụta, agwọ ma ọ bụ egbochi ọrịa ọ bụla, ọ bụghịkwa ihe nnọchi maka ndụmọdụ onye ọkachamara ahụike. N'oge ihe mberede, kpọọ 911 ma ọ bụ nọmba ihe mberede mpaghara gị. Ihuenyo ngwa ahụ na-egosi ụdị nnwale nwere data e chepụtara echepụta; njirimara nwere ike ịgbanwe tupu mwepụta."
+      "note": "The Water Check bụ ngwa ọdịmma ahụike izugbe. Ọ naghị achọpụta, agwọ ma ọ bụ egbochi ọrịa ọ bụla, ọ bụghịkwa ihe nnọchi maka ndụmọdụ onye ọkachamara ahụike. N'oge ihe mberede, kpọọ 911 ma ọ bụ nọmba ihe mberede mpaghara gị. Ihuenyo ngwa ahụ na-egosi ụdị nnwale nwere data e chepụtara echepụta; njirimara nwere ike ịgbanwe."
     },
     "swim": {
       "wait": "Chere m!",
@@ -158,11 +158,11 @@
     "title": "Mmiri gị, kwa ụbọchị.",
     "body": "Malite na ntụle nke gị, wee dekọọ ihe ọṅụṅụ na nri nwere ọtụtụ mmiri ka ụbọchị gị na-aga. Hụ ọganihu gị na ngwa ahụ, n'ihuenyo mbụ gị, na n'ọnwa niile.",
     "calculator": "Nwalee ihe mgbako n'efu",
-    "caveat": "Ihe mgbako ahụ na-arụ ọrụ ebe a na-enweghị akaụntụ. Foto ihuenyo ngwa ahụ na-egosi ụdị nlele tupu mwepụta; njirimara na nnweta nwere ike ịgbanwe tupu mwepụta.",
+    "caveat": "Ihe mgbako ahụ na-arụ ọrụ ebe a na-enweghị akaụntụ. Foto ihuenyo ngwa ahụ na-egosi ụdị nlele tupu mwepụta; njirimara na nnweta nwere ike ịgbanwe.",
     "screens": {
       "number": {
         "alt": "Ntụle mmiri kwa ụbọchị nke gị na The Water Check n'elu iPhone",
-        "caption": "Ọnụọgụ gị"
+        "caption": "Ebumnuche gị"
       },
       "log": {
         "alt": "Ndekọ kwa ụbọchị nke The Water Check nwere ihe ọṅụṅụ na nri n'elu iPhone",
