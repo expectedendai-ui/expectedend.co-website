@@ -12,7 +12,7 @@
       "category": "Hydration community",
       "action": "Visit app",
       "tagline": "Understand what you drink. Your own water number, in a tap.",
-      "badge": "Releasing in 2027"
+      "badge": "On the App Store"
     },
     "mybiblelens-store": {
       "category": "Store · Coming soon",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hydration app · iOS",
-      "status": "Releasing in 2027"
+      "status": "On the App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens for Android",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Crews",
       "category": "Team hydration",
-      "status": "Built"
+      "status": "Live"
     },
     "home-screen-widgets": {
       "name": "Home Screen widgets",
       "category": "iOS widgets",
-      "status": "Built"
+      "status": "Live"
     },
     "hydration-calculator": {
       "name": "Hydration calculator",

@@ -12,7 +12,7 @@
       "category": "হাইড্রেশন কমিউনিটি",
       "action": "অ্যাপ দেখুন",
       "tagline": "জানুন আপনি কী পান করছেন। আপনার নিজের জলের পরিমাণ, এক ট্যাপেই।",
-      "badge": "২০২৭ সালে আসছে"
+      "badge": "App Store-এ"
     },
     "mybiblelens-store": {
       "category": "স্টোর · শিগগিরই আসছে",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "হাইড্রেশন অ্যাপ · iOS",
-      "status": "২০২৭ সালে আসছে"
+      "status": "App Store-এ"
     },
     "mybiblelens-for-android": {
       "name": "Android-এর জন্য MyBibleLens",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check দল",
       "category": "টিম হাইড্রেশন",
-      "status": "তৈরি"
+      "status": "লাইভ"
     },
     "home-screen-widgets": {
       "name": "হোম স্ক্রিন উইজেট",
       "category": "iOS উইজেট",
-      "status": "তৈরি"
+      "status": "লাইভ"
     },
     "hydration-calculator": {
       "name": "হাইড্রেশন ক্যালকুলেটর",

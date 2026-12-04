@@ -12,7 +12,7 @@
       "category": "Społeczność nawodnienia",
       "action": "Zobacz aplikację",
       "tagline": "Zrozum, co pijesz. Twoja własna liczba wody, jednym stuknięciem.",
-      "badge": "Premiera w 2027"
+      "badge": "W App Store"
     },
     "mybiblelens-store": {
       "category": "Sklep · Już wkrótce",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikacja do nawodnienia · iOS",
-      "status": "Premiera w 2027"
+      "status": "W App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens na Androida",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Ekipy w Water Check",
       "category": "Nawodnienie w grupie",
-      "status": "Gotowe"
+      "status": "Działa"
     },
     "home-screen-widgets": {
       "name": "Widżety na ekran główny",
       "category": "Widżety iOS",
-      "status": "Gotowe"
+      "status": "Działa"
     },
     "hydration-calculator": {
       "name": "Kalkulator nawodnienia",

@@ -12,7 +12,7 @@
       "category": "수분 커뮤니티",
       "action": "앱 보기",
       "tagline": "무엇을 마시는지 이해하세요. 나만의 수분 목표를 탭 한 번에.",
-      "badge": "2027년 출시"
+      "badge": "App Store 출시"
     },
     "mybiblelens-store": {
       "category": "스토어 · 곧 오픈",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "수분 앱 · iOS",
-      "status": "2027년 출시"
+      "status": "App Store 출시"
     },
     "mybiblelens-for-android": {
       "name": "Android용 MyBibleLens",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check 크루",
       "category": "팀 수분 관리",
-      "status": "완성"
+      "status": "운영 중"
     },
     "home-screen-widgets": {
       "name": "홈 화면 위젯",
       "category": "iOS 위젯",
-      "status": "완성"
+      "status": "운영 중"
     },
     "hydration-calculator": {
       "name": "수분 계산기",

@@ -11,8 +11,9 @@ const EFFECTIVE = "November 11, 2026";
 // hour. Both pages that carried that date have moved on to later ones below.
 /** History: every drink you scan, saved with your account; a photo you take stays on your phone (16 November). */
 const HISTORY_UPDATE = "November 16, 2026";
-/** Crew nudges, buzzes, water times and the nudger of the week, with at most 6 pushes a day in all (17 November). */
-const CREW_CALLS_UPDATE = "November 17, 2026";
+// November 17, 2026: Crew nudges, buzzes, water times and the nudger of the week, with at most 6 pushes a day.
+/** Crew shows whether a member has been away 2 weeks, a month or 3 months, never a date (4 December). */
+const CREW_QUIET_UPDATE = "December 4, 2026";
 const EMAIL = "expectedendai@gmail.com";
 
 export const WATER_CHECK_LEGAL = {
@@ -21,7 +22,7 @@ export const WATER_CHECK_LEGAL = {
     title: "The Water Check Privacy Policy",
     intro:
       "This policy explains what The Water Check app collects, where it is kept, who helps us run it, and the choices you have. The app is made by EXPECTEDEND LLC, a Florida company. Our Expected End website has its own privacy statement.",
-    effectiveDate: CREW_CALLS_UPDATE,
+    effectiveDate: CREW_QUIET_UPDATE,
     related: [
       { label: "Consumer Health Data Privacy Policy", href: "/thewatercheck/consumer-health-data" },
       { label: "Delete your account", href: "/thewatercheck/delete-account" },
@@ -95,7 +96,7 @@ export const WATER_CHECK_LEGAL = {
       {
         heading: "Crew: what other people see",
         paragraphs: [
-          "Crew is invite only. People in a Crew with you see your first name, your widget colors, today's percent of your own goal, your streak, the days you reached your goal this week, and the quick messages and cheers you send. They never see your ounces, body measurements, sign-up answers, notes or anything you drink, including alcohol.",
+          "Crew is invite only. People in a Crew with you see your first name, your widget colors, today's percent of your own goal, your streak, the days you reached your goal this week, whether you have not logged a drink for 2 weeks, a month or 3 months (only which of those, never a date), and the quick messages and cheers you send. They never see your ounces, body measurements, sign-up answers, notes or anything you drink, including alcohol.",
           "You can hide yourself in a Crew; the Crew's captain can still see that you are a member. Reports are reviewed by us and kept so we can keep Crews safe. A report about you keeps your first name and the Crew name, even after you delete your account.",
         ],
       },

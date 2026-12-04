@@ -12,7 +12,7 @@
       "category": "Community fürs Trinken",
       "action": "App ansehen",
       "tagline": "Versteh, was du trinkst. Deine eigene Wasserzahl, mit einem Tipp.",
-      "badge": "Erscheint 2027"
+      "badge": "Im App Store"
     },
     "mybiblelens-store": {
       "category": "Store · Bald erhältlich",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "Trink-App · iOS",
-      "status": "Erscheint 2027"
+      "status": "Im App Store"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens für Android",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Crews",
       "category": "Trinken im Team",
-      "status": "Gebaut"
+      "status": "Live"
     },
     "home-screen-widgets": {
       "name": "Widgets für den Home-Bildschirm",
       "category": "iOS-Widgets",
-      "status": "Gebaut"
+      "status": "Live"
     },
     "hydration-calculator": {
       "name": "Wasserbedarfsrechner",

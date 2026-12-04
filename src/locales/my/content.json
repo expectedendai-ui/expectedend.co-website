@@ -12,7 +12,7 @@
       "category": "ရေဓာတ် အသိုင်းအဝိုင်း",
       "action": "အက်ပ်သို့ သွားရန်",
       "tagline": "သင်သောက်သည့်အရာကို နားလည်ပါ။ သင့်ကိုယ်ပိုင် ရေပမာဏ၊ တစ်ချက်နှိပ်ရုံဖြင့်။",
-      "badge": "၂၀၂၇ တွင် ထွက်ရှိမည်"
+      "badge": "App Store တွင် ရနိုင်ပြီ"
     },
     "mybiblelens-store": {
       "category": "စတိုး · မကြာမီ",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "ရေဓာတ် အက်ပ် · iOS",
-      "status": "၂၀၂၇ တွင် ထွက်ရှိမည်"
+      "status": "App Store တွင် ရနိုင်ပြီ"
     },
     "mybiblelens-for-android": {
       "name": "Android အတွက် MyBibleLens",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check အဖွဲ့များ",
       "category": "အသင်းလိုက် ရေဓာတ်",
-      "status": "တည်ဆောက်ပြီး"
+      "status": "အသုံးပြုနိုင်ပြီ"
     },
     "home-screen-widgets": {
       "name": "ပင်မစခရင် ဝစ်ဂျက်များ",
       "category": "iOS ဝစ်ဂျက်များ",
-      "status": "တည်ဆောက်ပြီး"
+      "status": "အသုံးပြုနိုင်ပြီ"
     },
     "hydration-calculator": {
       "name": "ရေဓာတ် တွက်စက်",

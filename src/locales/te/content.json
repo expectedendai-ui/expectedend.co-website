@@ -12,7 +12,7 @@
       "category": "హైడ్రేషన్ కమ్యూనిటీ",
       "action": "యాప్ చూడండి",
       "tagline": "మీరు ఏం తాగుతున్నారో తెలుసుకోండి. మీకంటూ ఒక నీటి లెక్క, ఒక్క ట్యాప్‌లో.",
-      "badge": "2027లో విడుదల"
+      "badge": "App Storeలో"
     },
     "mybiblelens-store": {
       "category": "స్టోర్ · త్వరలో",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "హైడ్రేషన్ యాప్ · iOS",
-      "status": "2027లో విడుదల"
+      "status": "App Storeలో"
     },
     "mybiblelens-for-android": {
       "name": "Android కోసం MyBibleLens",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check బృందాలు",
       "category": "టీమ్ హైడ్రేషన్",
-      "status": "సిద్ధం"
+      "status": "లైవ్"
     },
     "home-screen-widgets": {
       "name": "హోమ్ స్క్రీన్ విడ్జెట్‌లు",
       "category": "iOS విడ్జెట్‌లు",
-      "status": "సిద్ధం"
+      "status": "లైవ్"
     },
     "hydration-calculator": {
       "name": "హైడ్రేషన్ కాలిక్యులేటర్",

@@ -12,7 +12,7 @@
       "category": "የውሃ መጠጣት ማህበረሰብ",
       "action": "መተግበሪያውን ይጎብኙ",
       "tagline": "የሚጠጡትን ይረዱ። የራስዎ የውሃ ቁጥር፣ በአንድ ንክኪ።",
-      "badge": "በ2027 ይለቀቃል"
+      "badge": "በApp Store ላይ"
     },
     "mybiblelens-store": {
       "category": "መደብር · በቅርቡ ይመጣል",
@@ -34,7 +34,7 @@
     "the-water-check": {
       "name": "The Water Check",
       "category": "የውሃ መጠጣት መተግበሪያ · iOS",
-      "status": "በ2027 ይለቀቃል"
+      "status": "በApp Store ላይ"
     },
     "mybiblelens-for-android": {
       "name": "MyBibleLens ለAndroid",
@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "የWater Check ቡድኖች",
       "category": "የቡድን ውሃ መጠጣት",
-      "status": "ተሠርቷል"
+      "status": "በሥራ ላይ"
     },
     "home-screen-widgets": {
       "name": "የመነሻ ስክሪን ዊጀቶች",
       "category": "የiOS ዊጀቶች",
-      "status": "ተሠርቷል"
+      "status": "በሥራ ላይ"
     },
     "hydration-calculator": {
       "name": "የውሃ ፍላጎት ማስሊያ",
