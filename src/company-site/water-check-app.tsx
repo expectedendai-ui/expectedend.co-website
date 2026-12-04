@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { WATER_CHECK_APP_STORE_URL } from "./content";
 import "./water-check-app.css";
 
 const screens = [
@@ -18,7 +19,9 @@ export function WaterCheckApp() {
           <h2 id="water-app-title">{t("app.title")}</h2>
           <p>{t("app.body")}</p>
           <div className="waterAppActions">
-            <span className="waterAppComingSoon">{t("app.comingSoon")}</span>
+            <a className="waterAppStoreLink" href={WATER_CHECK_APP_STORE_URL} target="_blank" rel="noreferrer">
+              {t("landing.hero.appStoreLead")} {t("landing.hero.appStore")}
+            </a>
             <a href="#calculator">{t("app.calculator")}</a>
           </div>
           <p className="waterAppCaveat">{t("app.caveat")}</p>
