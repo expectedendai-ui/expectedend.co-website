@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Igyon csak.<break/>Mi <em>számoljuk</em>.",
-      "sub": "Az Ön saját napi vízmennyisége. Egy koppintással rögzíthet egy italt. Nincs gallonszabály, nincs bűntudat.",
+      "sub": "Napi vízcél az Ön válaszai alapján. Egy koppintással rögzíthet egy italt. Nincs gallonszabály, nincs bűntudat.",
       "comingSoon": "Hamarosan",
       "appStoreLead": "Töltse le:",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "A napi egy gallon hazugság.",
       "p1": "A teste, az edzései és az időjárás mind befolyásolják, mennyi vízre van szüksége.",
-      "p2": "Válaszoljon hat gyors kérdésre, és kap egy Önre szabott számot.",
-      "label": "Az Ön száma",
+      "p2": "Válaszoljon hat gyors kérdésre, és kap egy célt a válaszai alapján.",
+      "label": "Az Ön célja",
       "amount": "napi 81 oz",
       "chips": {
         "body": "Az Ön teste",
@@ -77,7 +77,7 @@
         "title": "Ingyenes",
         "sub": "Minden, ami ahhoz kell, hogy nyomon kövesse a vízfogyasztását.",
         "items": {
-          "number": "Az Ön saját vízmennyisége",
+          "number": "Napi vízcél",
           "log": "Italok és vízben gazdag ételek rögzítése",
           "barcode": "Vonalkód-beolvasás, ingyen és korlátlanul",
           "guide": "Az Útmutató összes fejezete",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Orvosi tanácsnak számít a The Water Check?",
-          "a": "Nem. Ez egy általános jólléti alkalmazás. Az Ön vízmennyisége oktatási célú becslés, nem előírás, és az alkalmazásban semmi sem diagnosztizál vagy kezel semmit. Ha terhes vagy szoptat, a folyadékháztartást befolyásoló gyógyszert szed, vagy vese-, szív- vagy más betegsége van, kérdezze meg orvosát, mi a helyes az Ön számára."
+          "a": "Nem. Ez egy általános jólléti alkalmazás. Az Ön vízcélja oktatási célú becslés, nem előírás, és az alkalmazásban semmi sem diagnosztizál vagy kezel semmit. Ha terhes vagy szoptat, a folyadékháztartást befolyásoló gyógyszert szed, vagy vese-, szív- vagy más betegsége van, kérdezze meg orvosát, mi a helyes az Ön számára."
         },
         "phone": {
           "q": "Mi marad a telefonomon?",
@@ -138,7 +138,7 @@
       "email": "E-mailes támogatás",
       "accessibility": "Akadálymentesség",
       "contact": "Kapcsolat",
-      "note": "A The Water Check általános jólléti alkalmazás. Nem diagnosztizál, nem kezel és nem előz meg semmilyen betegséget, és nem helyettesíti egy egészségügyi szakember tanácsát. Vészhelyzetben hívja a 911-et vagy a helyi segélyhívó számot. Az alkalmazás képernyőképei kitalált adatokkal futó tesztverziót mutatnak; a funkciók a megjelenésig változhatnak."
+      "note": "A The Water Check általános jólléti alkalmazás. Nem diagnosztizál, nem kezel és nem előz meg semmilyen betegséget, és nem helyettesíti egy egészségügyi szakember tanácsát. Vészhelyzetben hívja a 911-et vagy a helyi segélyhívó számot. Az alkalmazás képernyőképei kitalált adatokkal futó tesztverziót mutatnak; a funkciók változhatnak."
     },
     "swim": {
       "wait": "Várj meg!",
@@ -158,11 +158,11 @@
     "title": "Az Ön vize, napról napra.",
     "body": "Kezdjen egy személyes becsléssel, aztán rögzítse az italokat és a vízben gazdag ételeket, ahogy telik a napja. Kövesse a haladását az alkalmazásban, a Főképernyőn és az egész hónapon át.",
     "calculator": "Próbálja ki az ingyenes kalkulátort",
-    "caveat": "A kalkulátor itt fiók nélkül is működik. Az alkalmazás képernyőképei előzetes verziót mutatnak; a funkciók és az elérhetőség a megjelenésig változhatnak.",
+    "caveat": "A kalkulátor itt fiók nélkül is működik. Az alkalmazás képernyőképei előzetes verziót mutatnak; a funkciók és az elérhetőség változhatnak.",
     "screens": {
       "number": {
         "alt": "A The Water Check személyes napi vízbecslése iPhone-on",
-        "caption": "Az Ön mennyisége"
+        "caption": "Az Ön célja"
       },
       "log": {
         "alt": "A The Water Check napi naplója italokkal és ételekkel iPhone-on",

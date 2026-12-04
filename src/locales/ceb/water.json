@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Inom lang.<break/>Kami na ang <em>moihap</em>.",
-      "sub": "Imong kaugalingong numero sa tubig matag adlaw. Mag-log og ilimnon sa usa ka tap. Walay lagda nga usa ka galon, walay pagbasol.",
+      "sub": "Adlaw-adlaw nga tumong sa tubig gikan sa imong mga tubag. Mag-log og ilimnon sa usa ka tap. Walay lagda nga usa ka galon, walay pagbasol.",
       "comingSoon": "Hapit na",
       "appStoreLead": "I-download sa",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Bakak ang usa ka galon matag adlaw.",
       "p1": "Ang imong lawas, imong mga workout ug ang panahon diha kanimo tanan mausab sa gidaghanon sa tubig nga imong kinahanglan.",
-      "p2": "Tubaga ang unom ka dali nga pangutana ug makakuha og numero nga gihimo para nimo.",
-      "label": "Imong numero",
+      "p2": "Tubaga ang unom ka dali nga pangutana ug makakuha og tumong base sa imong mga tubag.",
+      "label": "Imong tumong",
       "amount": "81 oz matag adlaw",
       "chips": {
         "body": "Imong lawas",
@@ -77,7 +77,7 @@
         "title": "Libre",
         "sub": "Tanan nga imong kinahanglan aron masubay ang imong pag-inom og tubig.",
         "items": {
-          "number": "Imong kaugalingong numero sa tubig",
+          "number": "Adlaw-adlaw nga tumong sa tubig",
           "log": "Mag-log og ilimnon ug pagkaon nga daghag tubig",
           "barcode": "Pag-scan sa barcode, libre ug walay limitasyon",
           "guide": "Ang matag kapitulo sa Giya",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Medikal nga tambag ba ang The Water Check?",
-          "a": "Dili. Usa kini ka kinatibuk-ang wellness app. Ang imong numero sa tubig usa ka edukasyonal nga banabana, dili reseta, ug walay bisan unsa sa app nga mo-diagnose o motambal og bisan unsa. Kung mabdos ka o nagpasuso, nag-inom og tambal nga makaapekto sa likido sa lawas, o adunay sakit sa kidney, kasingkasing, o laing kahimtang, pangutan-a ang imong doktor kung unsa ang husto para nimo."
+          "a": "Dili. Usa kini ka kinatibuk-ang wellness app. Ang imong tumong sa tubig usa ka edukasyonal nga banabana, dili reseta, ug walay bisan unsa sa app nga mo-diagnose o motambal og bisan unsa. Kung mabdos ka o nagpasuso, nag-inom og tambal nga makaapekto sa likido sa lawas, o adunay sakit sa kidney, kasingkasing, o laing kahimtang, pangutan-a ang imong doktor kung unsa ang husto para nimo."
         },
         "phone": {
           "q": "Unsa ang magpabilin sa akong phone?",
@@ -138,7 +138,7 @@
       "email": "Suporta pinaagi sa email",
       "accessibility": "Aksesibilidad",
       "contact": "Kontak",
-      "note": "Ang The Water Check usa ka kinatibuk-ang wellness app. Dili kini mo-diagnose, motambal, o mopugong sa bisan unsang kahimtang, ug dili kini puli sa tambag gikan sa usa ka propesyonal sa panglawas. Sa emergency, tawag sa 911 o sa imong lokal nga emergency number. Ang mga screen sa app nagpakita og test build nga may hinimo-himo nga datos; ang mga feature mahimong mausab sa dili pa ang release."
+      "note": "Ang The Water Check usa ka kinatibuk-ang wellness app. Dili kini mo-diagnose, motambal, o mopugong sa bisan unsang kahimtang, ug dili kini puli sa tambag gikan sa usa ka propesyonal sa panglawas. Sa emergency, tawag sa 911 o sa imong lokal nga emergency number. Ang mga screen sa app nagpakita og test build nga may hinimo-himo nga datos; ang mga feature mahimong mausab."
     },
     "swim": {
       "wait": "Hulata ko!",
@@ -158,11 +158,11 @@
     "title": "Imong tubig, adlaw-adlaw.",
     "body": "Sugdi sa personal nga banabana, dayon mag-log og ilimnon ug pagkaon nga daghag tubig samtang nagpadayon ang imong adlaw. Tan-awa ang imong pag-uswag sa app, sa imong Home Screen, ug sa tibuok bulan.",
     "calculator": "Sulayi ang libre nga calculator",
-    "caveat": "Mogana dinhi ang calculator bisan walay account. Ang mga screenshot sa app nagpakita og preview build; ang mga feature ug availability mahimong mausab sa dili pa ang release.",
+    "caveat": "Mogana dinhi ang calculator bisan walay account. Ang mga screenshot sa app nagpakita og preview build; ang mga feature ug availability mahimong mausab.",
     "screens": {
       "number": {
         "alt": "Ang personal nga banabana sa adlaw-adlaw nga tubig sa The Water Check sa usa ka iPhone",
-        "caption": "Imong numero"
+        "caption": "Imong tumong"
       },
       "log": {
         "alt": "Ang adlaw-adlaw nga log sa The Water Check uban ang mga ilimnon ug pagkaon sa usa ka iPhone",

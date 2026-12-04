@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Pite.<break/>My to <em>zrátame</em>.",
-      "sub": "Vaše vlastné denné číslo pre vodu. Nápoj zapíšete jedným ťuknutím. Žiadne pravidlá o galónoch, žiadne výčitky.",
+      "sub": "Denný cieľ pitia vody podľa vašich odpovedí. Nápoj zapíšete jedným ťuknutím. Žiadne pravidlá o galónoch, žiadne výčitky.",
       "comingSoon": "Čoskoro",
       "appStoreLead": "Stiahnite si v",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Galón denne je lož.",
       "p1": "Vaše telo, vaše tréningy a vaše počasie menia to, koľko vody potrebujete.",
-      "p2": "Odpovedzte na šesť rýchlych otázok a získajte číslo, ktoré je urobené pre vás.",
-      "label": "Vaše číslo",
+      "p2": "Odpovedzte na šesť rýchlych otázok a získajte cieľ podľa vašich odpovedí.",
+      "label": "Váš cieľ",
       "amount": "81 oz denne",
       "chips": {
         "body": "Vaše telo",
@@ -77,7 +77,7 @@
         "title": "Zadarmo",
         "sub": "Všetko, čo potrebujete na sledovanie vody.",
         "items": {
-          "number": "Vaše vlastné číslo pre vodu",
+          "number": "Denný cieľ pitia vody",
           "log": "Zapisovanie nápojov a jedla bohatého na vodu",
           "barcode": "Skenovanie čiarových kódov, zadarmo a bez obmedzení",
           "guide": "Každá kapitola Sprievodcu",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Je The Water Check lekárska rada?",
-          "a": "Nie. Je to všeobecná wellness aplikácia. Vaše číslo pre vodu je vzdelávací odhad, nie predpis, a nič v aplikácii nič nediagnostikuje ani nelieči. Ak ste tehotná alebo dojčíte, užívate lieky, ktoré ovplyvňujú tekutiny, alebo máte ochorenie obličiek, srdca či iné ochorenie, opýtajte sa svojho lekára, čo je pre vás správne."
+          "a": "Nie. Je to všeobecná wellness aplikácia. Váš cieľ pitia vody je vzdelávací odhad, nie predpis, a nič v aplikácii nič nediagnostikuje ani nelieči. Ak ste tehotná alebo dojčíte, užívate lieky, ktoré ovplyvňujú tekutiny, alebo máte ochorenie obličiek, srdca či iné ochorenie, opýtajte sa svojho lekára, čo je pre vás správne."
         },
         "phone": {
           "q": "Čo zostáva v mojom telefóne?",
@@ -138,7 +138,7 @@
       "email": "Podpora e-mailom",
       "accessibility": "Prístupnosť",
       "contact": "Kontakt",
-      "note": "The Water Check je všeobecná wellness aplikácia. Nediagnostikuje, nelieči ani nepredchádza žiadnemu ochoreniu a nenahrádza radu zdravotníckeho odborníka. V núdzi volajte 911 alebo miestne číslo tiesňového volania. Obrazovky aplikácie zobrazujú testovaciu verziu s vymyslenými údajmi; funkcie sa môžu pred vydaním zmeniť."
+      "note": "The Water Check je všeobecná wellness aplikácia. Nediagnostikuje, nelieči ani nepredchádza žiadnemu ochoreniu a nenahrádza radu zdravotníckeho odborníka. V núdzi volajte 911 alebo miestne číslo tiesňového volania. Obrazovky aplikácie zobrazujú testovaciu verziu s vymyslenými údajmi; funkcie sa môžu zmeniť."
     },
     "swim": {
       "wait": "Počkaj na mňa!",
@@ -158,11 +158,11 @@
     "title": "Vaša voda, deň po dni.",
     "body": "Začnite osobným odhadom a potom zapisujte nápoje a jedlo bohaté na vodu tak, ako plynie váš deň. Svoj pokrok uvidíte v aplikácii, na ploche aj za celý mesiac.",
     "calculator": "Vyskúšať bezplatnú kalkulačku",
-    "caveat": "Kalkulačka tu funguje bez účtu. Snímky obrazovky aplikácie ukazujú ukážkovú verziu; funkcie a dostupnosť sa môžu pred vydaním zmeniť.",
+    "caveat": "Kalkulačka tu funguje bez účtu. Snímky obrazovky aplikácie ukazujú ukážkovú verziu; funkcie a dostupnosť sa môžu zmeniť.",
     "screens": {
       "number": {
         "alt": "Osobný denný odhad vody v The Water Check na iPhone",
-        "caption": "Vaše číslo"
+        "caption": "Váš cieľ"
       },
       "log": {
         "alt": "Denný záznam v The Water Check s nápojmi a jedlom na iPhone",

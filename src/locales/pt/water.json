@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Beba água.<break/>A gente <em>faz a conta</em>.",
-      "sub": "Seu próprio número de água por dia. Registre uma bebida com um toque. Sem regra do galão, sem culpa.",
+      "sub": "Uma meta diária de água a partir das suas respostas. Registre uma bebida com um toque. Sem regra do galão, sem culpa.",
       "comingSoon": "Em breve",
       "appStoreLead": "Baixar na",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Um galão por dia é mentira.",
       "p1": "Seu corpo, seus treinos e seu clima mudam quanta água você precisa.",
-      "p2": "Responda seis perguntas rápidas e ganhe um número feito para você.",
-      "label": "Seu número",
+      "p2": "Responda seis perguntas rápidas e receba uma meta com base nas suas respostas.",
+      "label": "Sua meta",
       "amount": "81 oz por dia",
       "chips": {
         "body": "Seu corpo",
@@ -77,7 +77,7 @@
         "title": "Grátis",
         "sub": "Tudo o que você precisa para acompanhar seu consumo de água.",
         "items": {
-          "number": "Seu próprio número de água",
+          "number": "Uma meta diária de água",
           "log": "Registre bebidas e alimentos ricos em água",
           "barcode": "Escaneamento de código de barras, grátis e ilimitado",
           "guide": "Todos os capítulos do Guia",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "O The Water Check é orientação médica?",
-          "a": "Não. É um app de bem-estar geral. Seu número de água é uma estimativa educativa, não uma prescrição, e nada no app diagnostica ou trata qualquer coisa. Se você está grávida ou amamentando, toma remédios que afetam os líquidos ou tem uma condição renal, cardíaca ou outra, pergunte ao seu médico o que é certo para você."
+          "a": "Não. É um app de bem-estar geral. Sua meta de água é uma estimativa educativa, não uma prescrição, e nada no app diagnostica ou trata qualquer coisa. Se você está grávida ou amamentando, toma remédios que afetam os líquidos ou tem uma condição renal, cardíaca ou outra, pergunte ao seu médico o que é certo para você."
         },
         "phone": {
           "q": "O que fica no meu celular?",
@@ -138,7 +138,7 @@
       "email": "Suporte por e-mail",
       "accessibility": "Acessibilidade",
       "contact": "Contato",
-      "note": "O The Water Check é um app de bem-estar geral. Ele não diagnostica, trata nem previne nenhuma condição e não substitui a orientação de um profissional de saúde. Em uma emergência, ligue para o 911 ou para o número de emergência local. As telas do app mostram uma versão de teste com dados fictícios; os recursos podem mudar antes do lançamento."
+      "note": "O The Water Check é um app de bem-estar geral. Ele não diagnostica, trata nem previne nenhuma condição e não substitui a orientação de um profissional de saúde. Em uma emergência, ligue para o 911 ou para o número de emergência local. As telas do app mostram uma versão de teste com dados fictícios; os recursos podem mudar."
     },
     "swim": {
       "wait": "Espera por mim!",
@@ -158,11 +158,11 @@
     "title": "Sua água, dia a dia.",
     "body": "Comece com uma estimativa pessoal e depois registre bebidas e alimentos ricos em água ao longo do dia. Veja seu progresso no app, na Tela de Início e ao longo do mês.",
     "calculator": "Experimente a calculadora grátis",
-    "caveat": "A calculadora funciona aqui sem conta. As capturas de tela do app mostram uma versão prévia; recursos e disponibilidade podem mudar antes do lançamento.",
+    "caveat": "A calculadora funciona aqui sem conta. As capturas de tela do app mostram uma versão prévia; recursos e disponibilidade podem mudar.",
     "screens": {
       "number": {
         "alt": "A estimativa diária pessoal de água do The Water Check em um iPhone",
-        "caption": "Seu número"
+        "caption": "Sua meta"
       },
       "log": {
         "alt": "O registro diário do The Water Check com bebidas e comida em um iPhone",

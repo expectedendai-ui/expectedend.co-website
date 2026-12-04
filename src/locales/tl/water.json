@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Inom lang.<break/>Kami na ang <em>bibilang</em>.",
-      "sub": "Ang sarili mong numero sa tubig kada araw. Mag-log ng inumin sa isang tap. Walang patakarang isang galon, walang guilt.",
+      "sub": "Layunin sa tubig kada araw mula sa mga sagot mo. Mag-log ng inumin sa isang tap. Walang patakarang isang galon, walang guilt.",
       "comingSoon": "Malapit na",
       "appStoreLead": "I-download sa",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Kasinungalingan ang isang galon kada araw.",
       "p1": "Nagbabago ang dami ng tubig na kailangan mo depende sa katawan mo, sa mga workout mo, at sa panahon sa inyo.",
-      "p2": "Sagutin ang anim na mabilis na tanong at makakuha ng numerong para talaga sa iyo.",
-      "label": "Ang numero mo",
+      "p2": "Sagutin ang anim na mabilis na tanong at makakuha ng layuning batay sa mga sagot mo.",
+      "label": "Ang layunin mo",
       "amount": "81 oz kada araw",
       "chips": {
         "body": "Ang katawan mo",
@@ -77,7 +77,7 @@
         "title": "Libre",
         "sub": "Lahat ng kailangan mo para masubaybayan ang iniinom mong tubig.",
         "items": {
-          "number": "Ang sarili mong numero sa tubig",
+          "number": "Layunin sa tubig kada araw",
           "log": "Mag-log ng inumin at pagkaing mayaman sa tubig",
           "barcode": "Pag-scan ng barcode, libre at walang limitasyon",
           "guide": "Bawat kabanata ng Gabay",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Medikal na payo ba ang The Water Check?",
-          "a": "Hindi. Isa itong pangkalahatang wellness app. Ang numero mo sa tubig ay pang-edukasyong tantiya, hindi reseta, at walang anuman sa app na nagda-diagnose o gumagamot ng kahit ano. Kung buntis ka o nagpapasuso, umiinom ng gamot na nakakaapekto sa likido sa katawan, o may sakit sa bato, puso, o ibang kondisyon, tanungin ang doktor mo kung ano ang tama para sa iyo."
+          "a": "Hindi. Isa itong pangkalahatang wellness app. Ang layunin mo sa tubig ay pang-edukasyong tantiya, hindi reseta, at walang anuman sa app na nagda-diagnose o gumagamot ng kahit ano. Kung buntis ka o nagpapasuso, umiinom ng gamot na nakakaapekto sa likido sa katawan, o may sakit sa bato, puso, o ibang kondisyon, tanungin ang doktor mo kung ano ang tama para sa iyo."
         },
         "phone": {
           "q": "Ano ang nananatili sa phone ko?",
@@ -138,7 +138,7 @@
       "email": "Suporta sa email",
       "accessibility": "Aksesibilidad",
       "contact": "Makipag-ugnayan",
-      "note": "Ang The Water Check ay isang pangkalahatang wellness app. Hindi ito nagda-diagnose, gumagamot, o pumipigil sa anumang kondisyon, at hindi ito kapalit ng payo mula sa isang healthcare professional. Sa emergency, tumawag sa 911 o sa lokal mong emergency number. Ipinapakita ng mga screen ng app ang isang test build na may gawa-gawang datos; maaaring magbago ang mga feature bago ang release."
+      "note": "Ang The Water Check ay isang pangkalahatang wellness app. Hindi ito nagda-diagnose, gumagamot, o pumipigil sa anumang kondisyon, at hindi ito kapalit ng payo mula sa isang healthcare professional. Sa emergency, tumawag sa 911 o sa lokal mong emergency number. Ipinapakita ng mga screen ng app ang isang test build na may gawa-gawang datos; maaaring magbago ang mga feature."
     },
     "swim": {
       "wait": "Hintayin mo ako!",
@@ -158,11 +158,11 @@
     "title": "Ang tubig mo, araw-araw.",
     "body": "Magsimula sa personal na tantiya, saka mag-log ng inumin at pagkaing mayaman sa tubig habang lumilipas ang araw mo. Tingnan ang progreso mo sa app, sa Home Screen mo, at sa buong buwan.",
     "calculator": "Subukan ang libreng calculator",
-    "caveat": "Gumagana rito ang calculator kahit walang account. Preview build ang ipinapakita ng mga screenshot ng app; maaaring magbago ang mga feature at availability bago ang release.",
+    "caveat": "Gumagana rito ang calculator kahit walang account. Preview build ang ipinapakita ng mga screenshot ng app; maaaring magbago ang mga feature at availability.",
     "screens": {
       "number": {
         "alt": "Ang personal na tantiya ng araw-araw na tubig ng The Water Check sa isang iPhone",
-        "caption": "Ang numero mo"
+        "caption": "Ang layunin mo"
       },
       "log": {
         "alt": "Ang araw-araw na log ng The Water Check na may mga inumin at pagkain sa isang iPhone",

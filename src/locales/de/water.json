@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Trink was.<break/>Wir <em>zählen mit</em>.",
-      "sub": "Deine eigene tägliche Wasserzahl. Trag ein Getränk mit einem Tipp ein. Keine Gallonen-Regeln, kein schlechtes Gewissen.",
+      "sub": "Ein tägliches Wasserziel aus deinen Antworten. Trag ein Getränk mit einem Tipp ein. Keine Gallonen-Regeln, kein schlechtes Gewissen.",
       "comingSoon": "Bald erhältlich",
       "appStoreLead": "Laden im",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Eine Gallone am Tag ist eine Lüge.",
       "p1": "Dein Körper, deine Workouts und dein Wetter verändern, wie viel Wasser du brauchst.",
-      "p2": "Beantworte sechs kurze Fragen und bekomm eine Zahl, die zu dir passt.",
-      "label": "Deine Zahl",
+      "p2": "Beantworte sechs kurze Fragen und bekomm ein Ziel, das auf deinen Antworten beruht.",
+      "label": "Dein Ziel",
       "amount": "81 oz am Tag",
       "chips": {
         "body": "Dein Körper",
@@ -77,7 +77,7 @@
         "title": "Kostenlos",
         "sub": "Alles, was du brauchst, um dein Wasser im Blick zu behalten.",
         "items": {
-          "number": "Deine eigene Wasserzahl",
+          "number": "Ein tägliches Wasserziel",
           "log": "Getränke und wasserreiche Lebensmittel eintragen",
           "barcode": "Barcode-Scans, kostenlos und unbegrenzt",
           "guide": "Jedes Kapitel im Ratgeber",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Ist The Water Check medizinischer Rat?",
-          "a": "Nein. Es ist eine allgemeine Wellness-App. Deine Wasserzahl ist eine Schätzung zu Informationszwecken, keine Verordnung, und nichts in der App diagnostiziert oder behandelt irgendetwas. Wenn du schwanger bist oder stillst, Medikamente nimmst, die den Flüssigkeitshaushalt beeinflussen, oder eine Nieren-, Herz- oder andere Erkrankung hast, frag deine Ärztin oder deinen Arzt, was für dich richtig ist."
+          "a": "Nein. Es ist eine allgemeine Wellness-App. Dein Wasserziel ist eine Schätzung zu Informationszwecken, keine Verordnung, und nichts in der App diagnostiziert oder behandelt irgendetwas. Wenn du schwanger bist oder stillst, Medikamente nimmst, die den Flüssigkeitshaushalt beeinflussen, oder eine Nieren-, Herz- oder andere Erkrankung hast, frag deine Ärztin oder deinen Arzt, was für dich richtig ist."
         },
         "phone": {
           "q": "Was bleibt auf meinem Handy?",
@@ -138,7 +138,7 @@
       "email": "Support per E-Mail",
       "accessibility": "Barrierefreiheit",
       "contact": "Kontakt",
-      "note": "The Water Check ist eine allgemeine Wellness-App. Sie diagnostiziert, behandelt oder verhindert keine Erkrankung und ersetzt nicht den Rat von medizinischem Fachpersonal. Ruf im Notfall die 911 oder deine örtliche Notrufnummer an. Die App-Bildschirme zeigen eine Testversion mit erfundenen Daten; Funktionen können sich vor der Veröffentlichung ändern."
+      "note": "The Water Check ist eine allgemeine Wellness-App. Sie diagnostiziert, behandelt oder verhindert keine Erkrankung und ersetzt nicht den Rat von medizinischem Fachpersonal. Ruf im Notfall die 911 oder deine örtliche Notrufnummer an. Die App-Bildschirme zeigen eine Testversion mit erfundenen Daten; Funktionen können sich ändern."
     },
     "swim": {
       "wait": "Warte auf mich!",
@@ -158,11 +158,11 @@
     "title": "Dein Wasser, Tag für Tag.",
     "body": "Starte mit einer persönlichen Schätzung und trag dann im Lauf des Tages Getränke und wasserreiche Lebensmittel ein. Sieh deinen Fortschritt in der App, auf deinem Home-Bildschirm und über den ganzen Monat.",
     "calculator": "Kostenlosen Rechner ausprobieren",
-    "caveat": "Der Rechner funktioniert hier ohne Konto. App-Screenshots zeigen eine Vorschauversion; Funktionen und Verfügbarkeit können sich vor der Veröffentlichung ändern.",
+    "caveat": "Der Rechner funktioniert hier ohne Konto. App-Screenshots zeigen eine Vorschauversion; Funktionen und Verfügbarkeit können sich ändern.",
     "screens": {
       "number": {
         "alt": "Die persönliche tägliche Wasserschätzung von The Water Check auf einem iPhone",
-        "caption": "Deine Zahl"
+        "caption": "Dein Ziel"
       },
       "log": {
         "alt": "Die Tageseinträge von The Water Check mit Getränken und Lebensmitteln auf einem iPhone",

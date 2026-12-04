@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Kunywa maji.<break/>Sisi <em>tutahesabu</em>.",
-      "sub": "Kiasi chako mwenyewe cha maji kwa siku. Rekodi kinywaji kwa mguso mmoja. Hakuna sheria za galoni, hakuna hatia.",
+      "sub": "Lengo la maji la kila siku kutokana na majibu yako. Rekodi kinywaji kwa mguso mmoja. Hakuna sheria za galoni, hakuna hatia.",
       "comingSoon": "Inakuja hivi karibuni",
       "appStoreLead": "Pakua kwenye",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Galoni moja kwa siku ni uongo.",
       "p1": "Mwili wako, mazoezi yako na hali ya hewa yako vyote hubadilisha kiasi cha maji unachohitaji.",
-      "p2": "Jibu maswali sita ya haraka upate kiasi kilichoundwa kwa ajili yako.",
-      "label": "Kiasi chako",
+      "p2": "Jibu maswali sita ya haraka upate lengo linalotokana na majibu yako.",
+      "label": "Lengo lako",
       "amount": "81 oz kwa siku",
       "chips": {
         "body": "Mwili wako",
@@ -77,7 +77,7 @@
         "title": "Bure",
         "sub": "Kila unachohitaji ili kufuatilia maji unayokunywa.",
         "items": {
-          "number": "Kiasi chako cha maji",
+          "number": "Lengo la maji la kila siku",
           "log": "Rekodi vinywaji na vyakula vyenye maji mengi",
           "barcode": "Kuchanganua msimbopau, bure bila kikomo",
           "guide": "Kila sura ya Mwongozo",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Je, The Water Check ni ushauri wa kitabibu?",
-          "a": "Hapana. Ni programu ya ustawi wa jumla. Kiasi chako cha maji ni makadirio ya kielimu, si agizo la daktari, na hakuna kitu kwenye programu kinachotambua au kutibu ugonjwa wowote. Ikiwa una mimba au unanyonyesha, unatumia dawa zinazoathiri maji mwilini, au una ugonjwa wa figo, wa moyo au mwingine, muulize daktari wako kinachokufaa."
+          "a": "Hapana. Ni programu ya ustawi wa jumla. Lengo lako la maji ni makadirio ya kielimu, si agizo la daktari, na hakuna kitu kwenye programu kinachotambua au kutibu ugonjwa wowote. Ikiwa una mimba au unanyonyesha, unatumia dawa zinazoathiri maji mwilini, au una ugonjwa wa figo, wa moyo au mwingine, muulize daktari wako kinachokufaa."
         },
         "phone": {
           "q": "Nini hubaki kwenye simu yangu?",
@@ -138,7 +138,7 @@
       "email": "Msaada kwa barua pepe",
       "accessibility": "Ufikivu",
       "contact": "Mawasiliano",
-      "note": "The Water Check ni programu ya ustawi wa jumla. Haitambui, haitibu wala haizuii ugonjwa wowote, na si mbadala wa ushauri wa mtaalamu wa afya. Katika dharura, piga 911 au namba ya dharura ya eneo lako. Skrini za programu zinaonyesha toleo la majaribio lenye data ya kubuni; vipengele vinaweza kubadilika kabla ya kuzinduliwa."
+      "note": "The Water Check ni programu ya ustawi wa jumla. Haitambui, haitibu wala haizuii ugonjwa wowote, na si mbadala wa ushauri wa mtaalamu wa afya. Katika dharura, piga 911 au namba ya dharura ya eneo lako. Skrini za programu zinaonyesha toleo la majaribio lenye data ya kubuni; vipengele vinaweza kubadilika."
     },
     "swim": {
       "wait": "Nisubiri!",
@@ -158,11 +158,11 @@
     "title": "Maji yako, siku kwa siku.",
     "body": "Anza na makadirio yako binafsi, kisha rekodi vinywaji na vyakula vyenye maji mengi kadiri siku yako inavyoendelea. Ona maendeleo yako kwenye programu, kwenye Skrini ya Mwanzo, na katika mwezi mzima.",
     "calculator": "Jaribu kikokotoo cha bure",
-    "caveat": "Kikokotoo kinafanya kazi hapa bila akaunti. Picha za skrini za programu zinaonyesha toleo la awali; vipengele na upatikanaji vinaweza kubadilika kabla ya kuzinduliwa.",
+    "caveat": "Kikokotoo kinafanya kazi hapa bila akaunti. Picha za skrini za programu zinaonyesha toleo la awali; vipengele na upatikanaji vinaweza kubadilika.",
     "screens": {
       "number": {
         "alt": "Makadirio binafsi ya maji ya kila siku ya The Water Check kwenye iPhone",
-        "caption": "Kiasi chako"
+        "caption": "Lengo lako"
       },
       "log": {
         "alt": "Rekodi ya kila siku ya The Water Check yenye vinywaji na chakula kwenye iPhone",

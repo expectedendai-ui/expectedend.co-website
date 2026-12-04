@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Biyo cab.<break/>Annaga ayaa <em>tirinayna</em>.",
-      "sub": "Tiradaada biyaha maalinlaha ah ee gaarka ah. Cabbitaan ku diiwaangeli hal taabasho. Xeerka galaanka ma jiro, dambi-dareen ma jiro.",
+      "sub": "Hadaf biyo oo maalinle ah oo ku salaysan jawaabahaaga. Cabbitaan ku diiwaangeli hal taabasho. Xeerka galaanka ma jiro, dambi-dareen ma jiro.",
       "comingSoon": "Dhowaan",
       "appStoreLead": "Ka soo deji",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Hal galaan maalintii waa been.",
       "p1": "Jidhkaaga, jimicsigaaga iyo cimiladaadu dhammaan waxay beddelaan inta biyo ee aad u baahan tahay.",
-      "p2": "Ka jawaab lix su'aalood oo degdeg ah, hel tiro adiga laguu sameeyay.",
-      "label": "Tiradaada",
+      "p2": "Ka jawaab lix su'aalood oo degdeg ah, hel hadaf ku salaysan jawaabahaaga.",
+      "label": "Hadafkaaga",
       "amount": "81 oz maalintii",
       "chips": {
         "body": "Jidhkaaga",
@@ -77,7 +77,7 @@
         "title": "Bilaash",
         "sub": "Wax kasta oo aad u baahan tahay si aad ula socoto biyaha aad cabto.",
         "items": {
-          "number": "Tiradaada biyaha ee gaarka ah",
+          "number": "Hadaf biyo oo maalinle ah",
           "log": "Diiwaangeli cabbitaannada iyo cuntooyinka biyaha badan leh",
           "barcode": "Iskaanka baarkoodka, bilaash oo aan xad lahayn",
           "guide": "Cutub kasta oo Hagaha ah",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "The Water Check ma talo caafimaad baa?",
-          "a": "Maya. Waa ab ladnaan guud. Tiradaada biyuhu waa qiyaas waxbarasho, ma aha qoraal daawo, waxba oo abka ku jira ma ogaanayaan mana daaweeyaan wax cudur ah. Haddii aad uur leedahay ama naas nuujinayso, aad qaadato daawo saamaysa dareeraha, ama aad qabto xanuun kelyaha, wadnaha ama xaalad kale, weydii takhtarkaaga waxa kuu habboon."
+          "a": "Maya. Waa ab ladnaan guud. Hadafkaaga biyuhu waa qiyaas waxbarasho, ma aha qoraal daawo, waxba oo abka ku jira ma ogaanayaan mana daaweeyaan wax cudur ah. Haddii aad uur leedahay ama naas nuujinayso, aad qaadato daawo saamaysa dareeraha, ama aad qabto xanuun kelyaha, wadnaha ama xaalad kale, weydii takhtarkaaga waxa kuu habboon."
         },
         "phone": {
           "q": "Maxaa ku hadha telefoonkayga?",
@@ -138,7 +138,7 @@
       "email": "Taageero iimayl ah",
       "accessibility": "Helitaanka",
       "contact": "Xidhiidh",
-      "note": "The Water Check waa ab ladnaan guud. Ma ogaanayso, ma daaweyso, kamana hortagto xaalad kasta, mana aha beddelka talada xirfadle caafimaad. Xaalad degdeg ah, wac 911 ama lambarka gurmadka degdegga ah ee deegaankaaga. Shaashadaha abka waxay muujinayaan nooc tijaabo ah oo xog male ah leh; astaamuhu way isbeddeli karaan ka hor soo saarka."
+      "note": "The Water Check waa ab ladnaan guud. Ma ogaanayso, ma daaweyso, kamana hortagto xaalad kasta, mana aha beddelka talada xirfadle caafimaad. Xaalad degdeg ah, wac 911 ama lambarka gurmadka degdegga ah ee deegaankaaga. Shaashadaha abka waxay muujinayaan nooc tijaabo ah oo xog male ah leh; astaamuhu way isbeddeli karaan."
     },
     "swim": {
       "wait": "I sug!",
@@ -158,11 +158,11 @@
     "title": "Biyahaaga, maalin maalin.",
     "body": "Ka bilow qiyaas shakhsi ah, kadibna diiwaangeli cabbitaannada iyo cuntooyinka biyaha badan leh inta maalintaadu socoto. Horumarkaaga ka arag abka, shaashaddaada hore, iyo bisha oo dhan.",
     "calculator": "Isku day xisaabiyaha bilaashka ah",
-    "caveat": "Xisaabiyuhu halkan wuu ka shaqeeyaa akoon la'aan. Sawirrada abka waxay muujinayaan nooc horudhac ah; astaamaha iyo helitaanku way isbeddeli karaan ka hor soo saarka.",
+    "caveat": "Xisaabiyuhu halkan wuu ka shaqeeyaa akoon la'aan. Sawirrada abka waxay muujinayaan nooc horudhac ah; astaamaha iyo helitaanku way isbeddeli karaan.",
     "screens": {
       "number": {
         "alt": "Qiyaasta biyaha maalinlaha ah ee shakhsiga ah ee The Water Check oo ku jirta iPhone",
-        "caption": "Tiradaada"
+        "caption": "Hadafkaaga"
       },
       "log": {
         "alt": "Diiwaanka maalinlaha ah ee The Water Check oo leh cabbitaanno iyo cunto, oo ku jira iPhone",

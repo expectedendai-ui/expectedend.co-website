@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Drink up.<break/>We'll <em>keep count</em>.",
-      "sub": "Your own daily water number. Log a drink in one tap. No gallon rules, no guilt.",
+      "sub": "A daily water goal from your answers. Log a drink in one tap. No gallon rules, no guilt.",
       "comingSoon": "Coming soon",
       "appStoreLead": "Download on the",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "A gallon a day is a lie.",
       "p1": "Your body, your workouts and your weather all change how much water you need.",
-      "p2": "Answer six quick questions and get a number made for you.",
-      "label": "Your number",
+      "p2": "Answer six quick questions and get a goal based on your answers.",
+      "label": "Your goal",
       "amount": "81 oz a day",
       "chips": {
         "body": "Your body",
@@ -77,7 +77,7 @@
         "title": "Free",
         "sub": "Everything you need to track your water.",
         "items": {
-          "number": "Your own water number",
+          "number": "A daily water goal",
           "log": "Log drinks and water-rich food",
           "barcode": "Barcode scans, free and unlimited",
           "guide": "Every Guide chapter",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Is The Water Check medical advice?",
-          "a": "No. It is a general wellness app. Your water number is an educational estimate, not a prescription, and nothing in the app diagnoses or treats anything. If you are pregnant or breastfeeding, take medicine that affects fluids, or have a kidney, heart or other condition, ask your doctor what is right for you."
+          "a": "No. It is a general wellness app. Your water goal is an educational estimate, not a prescription, and nothing in the app diagnoses or treats anything. If you are pregnant or breastfeeding, take medicine that affects fluids, or have a kidney, heart or other condition, ask your doctor what is right for you."
         },
         "phone": {
           "q": "What stays on my phone?",
@@ -138,7 +138,7 @@
       "email": "Email support",
       "accessibility": "Accessibility",
       "contact": "Contact",
-      "note": "The Water Check is a general wellness app. It does not diagnose, treat or prevent any condition, and it is not a substitute for advice from a healthcare professional. In an emergency, call 911 or your local emergency number. App screens show a test build with made-up data; features may change before release."
+      "note": "The Water Check is a general wellness app. It does not diagnose, treat or prevent any condition, and it is not a substitute for advice from a healthcare professional. In an emergency, call 911 or your local emergency number. App screens show a test build with made-up data; features may change."
     },
     "swim": {
       "wait": "Wait for me!",
@@ -158,11 +158,11 @@
     "title": "Your water, day by day.",
     "body": "Start with a personal estimate, then log drinks and water-rich food as your day unfolds. See your progress in the app, on your Home Screen, and across the month.",
     "calculator": "Try the free calculator",
-    "caveat": "The calculator works here without an account. App screenshots show a preview build; features and availability may change before release.",
+    "caveat": "The calculator works here without an account. App screenshots show a preview build; features and availability may change.",
     "screens": {
       "number": {
         "alt": "The Water Check personal daily water estimate on an iPhone",
-        "caption": "Your number"
+        "caption": "Your goal"
       },
       "log": {
         "alt": "The Water Check daily log with drinks and food on an iPhone",

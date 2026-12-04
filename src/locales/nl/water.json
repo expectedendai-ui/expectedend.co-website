@@ -3,7 +3,7 @@
   "landing": {
     "hero": {
       "title": "Drink maar.<break/>Wij <em>houden het bij</em>.",
-      "sub": "Je eigen dagelijkse watergetal. Log een drankje met één tik. Geen gallonregels, geen schuldgevoel.",
+      "sub": "Een dagelijks waterdoel op basis van je antwoorden. Log een drankje met één tik. Geen gallonregels, geen schuldgevoel.",
       "comingSoon": "Binnenkort",
       "appStoreLead": "Download in de",
       "appStore": "App Store",
@@ -18,8 +18,8 @@
     "number": {
       "title": "Een gallon per dag is een leugen.",
       "p1": "Je lichaam, je workouts en je weer bepalen samen hoeveel water je nodig hebt.",
-      "p2": "Beantwoord zes korte vragen en krijg een getal dat bij jou past.",
-      "label": "Je getal",
+      "p2": "Beantwoord zes korte vragen en krijg een doel op basis van je antwoorden.",
+      "label": "Je doel",
       "amount": "81 oz per dag",
       "chips": {
         "body": "Je lichaam",
@@ -77,7 +77,7 @@
         "title": "Gratis",
         "sub": "Alles wat je nodig hebt om bij te houden hoeveel water je drinkt.",
         "items": {
-          "number": "Je eigen watergetal",
+          "number": "Een dagelijks waterdoel",
           "log": "Drankjes en waterrijk eten loggen",
           "barcode": "Barcodescans, gratis en onbeperkt",
           "guide": "Elk hoofdstuk van de Gids",
@@ -104,7 +104,7 @@
       "items": {
         "medical": {
           "q": "Is The Water Check medisch advies?",
-          "a": "Nee. Het is een algemene welzijnsapp. Je watergetal is een educatieve schatting, geen voorschrift, en niets in de app stelt een diagnose of behandelt iets. Als je zwanger bent of borstvoeding geeft, medicijnen gebruikt die je vochtbalans beïnvloeden, of een nier-, hart- of andere aandoening hebt, vraag dan je arts wat goed is voor jou."
+          "a": "Nee. Het is een algemene welzijnsapp. Je waterdoel is een educatieve schatting, geen voorschrift, en niets in de app stelt een diagnose of behandelt iets. Als je zwanger bent of borstvoeding geeft, medicijnen gebruikt die je vochtbalans beïnvloeden, of een nier-, hart- of andere aandoening hebt, vraag dan je arts wat goed is voor jou."
         },
         "phone": {
           "q": "Wat blijft er op mijn telefoon?",
@@ -138,7 +138,7 @@
       "email": "Support per e-mail",
       "accessibility": "Toegankelijkheid",
       "contact": "Contact",
-      "note": "The Water Check is een algemene welzijnsapp. De app stelt geen diagnose, behandelt of voorkomt geen enkele aandoening en is geen vervanging voor advies van een zorgverlener. Bel bij een noodgeval 911 of je lokale alarmnummer. App-schermen tonen een testversie met verzonnen gegevens; functies kunnen vóór de release nog veranderen."
+      "note": "The Water Check is een algemene welzijnsapp. De app stelt geen diagnose, behandelt of voorkomt geen enkele aandoening en is geen vervanging voor advies van een zorgverlener. Bel bij een noodgeval 911 of je lokale alarmnummer. App-schermen tonen een testversie met verzonnen gegevens; functies kunnen nog veranderen."
     },
     "swim": {
       "wait": "Wacht op mij!",
@@ -158,11 +158,11 @@
     "title": "Je water, dag voor dag.",
     "body": "Begin met een persoonlijke schatting en log daarna in de loop van de dag drankjes en waterrijk eten. Zie je voortgang in de app, op je beginscherm en over de hele maand.",
     "calculator": "Probeer de gratis calculator",
-    "caveat": "De calculator werkt hier zonder account. Schermafbeeldingen van de app tonen een previewversie; functies en beschikbaarheid kunnen vóór de release nog veranderen.",
+    "caveat": "De calculator werkt hier zonder account. Schermafbeeldingen van de app tonen een previewversie; functies en beschikbaarheid kunnen nog veranderen.",
     "screens": {
       "number": {
         "alt": "De persoonlijke dagelijkse waterschatting van The Water Check op een iPhone",
-        "caption": "Je getal"
+        "caption": "Je doel"
       },
       "log": {
         "alt": "Het dagelijkse logboek van The Water Check met drankjes en eten op een iPhone",
