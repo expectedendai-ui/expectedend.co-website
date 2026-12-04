@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check-gjenger",
       "category": "Væske i lag",
-      "status": "Bygget"
+      "status": "Live"
     },
     "home-screen-widgets": {
       "name": "Widgeter for Hjem-skjermen",
       "category": "iOS-widgeter",
-      "status": "Bygget"
+      "status": "Live"
     },
     "hydration-calculator": {
       "name": "Væskekalkulator",

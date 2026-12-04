@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Crews",
       "category": "Tímový pitný režim",
-      "status": "Hotové"
+      "status": "Spustené"
     },
     "home-screen-widgets": {
       "name": "Widgety na plochu",
       "category": "Widgety pre iOS",
-      "status": "Hotové"
+      "status": "Spustené"
     },
     "hydration-calculator": {
       "name": "Kalkulačka pitného režimu",

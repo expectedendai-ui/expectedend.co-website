@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check 小队",
       "category": "团队补水",
-      "status": "已完成"
+      "status": "已上线"
     },
     "home-screen-widgets": {
       "name": "主屏幕小组件",
       "category": "iOS 小组件",
-      "status": "已完成"
+      "status": "已上线"
     },
     "hydration-calculator": {
       "name": "补水计算器",

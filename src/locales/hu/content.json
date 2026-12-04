@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Csapatok",
       "category": "Csapatos hidratálás",
-      "status": "Elkészült"
+      "status": "Elérhető"
     },
     "home-screen-widgets": {
       "name": "Főképernyő-widgetek",
       "category": "iOS-widgetek",
-      "status": "Elkészült"
+      "status": "Elérhető"
     },
     "hydration-calculator": {
       "name": "Hidratációs kalkulátor",

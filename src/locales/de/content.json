@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Crews",
       "category": "Trinken im Team",
-      "status": "Gebaut"
+      "status": "Live"
     },
     "home-screen-widgets": {
       "name": "Widgets für den Home-Bildschirm",
       "category": "iOS-Widgets",
-      "status": "Gebaut"
+      "status": "Live"
     },
     "hydration-calculator": {
       "name": "Wasserbedarfsrechner",

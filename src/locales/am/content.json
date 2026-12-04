@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "የWater Check ቡድኖች",
       "category": "የቡድን ውሃ መጠጣት",
-      "status": "ተሠርቷል"
+      "status": "በሥራ ላይ"
     },
     "home-screen-widgets": {
       "name": "የመነሻ ስክሪን ዊጀቶች",
       "category": "የiOS ዊጀቶች",
-      "status": "ተሠርቷል"
+      "status": "በሥራ ላይ"
     },
     "hydration-calculator": {
       "name": "የውሃ ፍላጎት ማስሊያ",

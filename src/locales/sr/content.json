@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Екипе",
       "category": "Тимска хидратација",
-      "status": "Направљено"
+      "status": "Активно"
     },
     "home-screen-widgets": {
       "name": "Виџети за почетни екран",
       "category": "iOS виџети",
-      "status": "Направљено"
+      "status": "Активно"
     },
     "hydration-calculator": {
       "name": "Калкулатор хидратације",

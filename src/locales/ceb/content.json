@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Mga Barkada sa Water Check",
       "category": "Hydration sa team",
-      "status": "Nahimo na"
+      "status": "Live na"
     },
     "home-screen-widgets": {
       "name": "Mga widget sa Home Screen",
       "category": "Mga iOS widget",
-      "status": "Nahimo na"
+      "status": "Live na"
     },
     "hydration-calculator": {
       "name": "Calculator sa hydration",

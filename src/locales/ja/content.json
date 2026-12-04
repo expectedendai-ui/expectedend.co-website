@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check の仲間",
       "category": "チームで水分補給",
-      "status": "完成"
+      "status": "公開中"
     },
     "home-screen-widgets": {
       "name": "ホーム画面ウィジェット",
       "category": "iOS ウィジェット",
-      "status": "完成"
+      "status": "公開中"
     },
     "hydration-calculator": {
       "name": "水分量計算ツール",

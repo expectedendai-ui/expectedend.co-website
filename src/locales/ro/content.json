@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Găștile Water Check",
       "category": "Hidratare în echipă",
-      "status": "Dezvoltat"
+      "status": "Disponibil"
     },
     "home-screen-widgets": {
       "name": "Widgeturi pentru ecranul principal",
       "category": "Widgeturi iOS",
-      "status": "Dezvoltat"
+      "status": "Disponibil"
     },
     "hydration-calculator": {
       "name": "Calculator de hidratare",

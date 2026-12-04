@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check குழுக்கள்",
       "category": "அணியாக நீரேற்றம்",
-      "status": "தயார்"
+      "status": "லைவ்"
     },
     "home-screen-widgets": {
       "name": "முகப்புத் திரை விட்ஜெட்கள்",
       "category": "iOS விட்ஜெட்கள்",
-      "status": "தயார்"
+      "status": "லைவ்"
     },
     "hydration-calculator": {
       "name": "நீரேற்ற கால்குலேட்டர்",

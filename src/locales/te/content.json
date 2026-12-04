@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check బృందాలు",
       "category": "టీమ్ హైడ్రేషన్",
-      "status": "సిద్ధం"
+      "status": "లైవ్"
     },
     "home-screen-widgets": {
       "name": "హోమ్ స్క్రీన్ విడ్జెట్‌లు",
       "category": "iOS విడ్జెట్‌లు",
-      "status": "సిద్ధం"
+      "status": "లైవ్"
     },
     "hydration-calculator": {
       "name": "హైడ్రేషన్ కాలిక్యులేటర్",

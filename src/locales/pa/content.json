@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check ਟੋਲੀਆਂ",
       "category": "ਟੀਮ ਹਾਈਡ੍ਰੇਸ਼ਨ",
-      "status": "ਤਿਆਰ"
+      "status": "ਲਾਈਵ"
     },
     "home-screen-widgets": {
       "name": "ਹੋਮ ਸਕਰੀਨ ਵਿਜੇਟ",
       "category": "iOS ਵਿਜੇਟ",
-      "status": "ਤਿਆਰ"
+      "status": "ਲਾਈਵ"
     },
     "hydration-calculator": {
       "name": "ਹਾਈਡ੍ਰੇਸ਼ਨ ਕੈਲਕੁਲੇਟਰ",

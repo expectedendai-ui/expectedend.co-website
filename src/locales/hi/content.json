@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check टोलियाँ",
       "category": "टीम हाइड्रेशन",
-      "status": "तैयार"
+      "status": "लाइव"
     },
     "home-screen-widgets": {
       "name": "होम स्क्रीन विजेट",
       "category": "iOS विजेट",
-      "status": "तैयार"
+      "status": "लाइव"
     },
     "hydration-calculator": {
       "name": "हाइड्रेशन कैलकुलेटर",

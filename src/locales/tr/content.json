@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Ekipleri",
       "category": "Takım halinde hidrasyon",
-      "status": "Hazır"
+      "status": "Yayında"
     },
     "home-screen-widgets": {
       "name": "Ana Ekran widget'ları",
       "category": "iOS widget'ları",
-      "status": "Hazır"
+      "status": "Yayında"
     },
     "hydration-calculator": {
       "name": "Su ihtiyacı hesaplayıcısı",

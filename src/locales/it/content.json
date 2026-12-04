@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Squadre di Water Check",
       "category": "Idratazione di squadra",
-      "status": "Realizzato"
+      "status": "Online"
     },
     "home-screen-widgets": {
       "name": "Widget della schermata Home",
       "category": "Widget per iOS",
-      "status": "Realizzato"
+      "status": "Online"
     },
     "hydration-calculator": {
       "name": "Calcolatore di idratazione",

@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Bandes Water Check",
       "category": "Hydratation en équipe",
-      "status": "Développé"
+      "status": "En ligne"
     },
     "home-screen-widgets": {
       "name": "Widgets de l’écran d’accueil",
       "category": "Widgets iOS",
-      "status": "Développé"
+      "status": "En ligne"
     },
     "hydration-calculator": {
       "name": "Calculateur d’hydratation",

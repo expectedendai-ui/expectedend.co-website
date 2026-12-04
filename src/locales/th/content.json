@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "แก๊ง Water Check",
       "category": "ดื่มน้ำเป็นทีม",
-      "status": "สร้างเสร็จแล้ว"
+      "status": "ใช้งานได้แล้ว"
     },
     "home-screen-widgets": {
       "name": "วิดเจ็ตหน้าจอโฮม",
       "category": "วิดเจ็ต iOS",
-      "status": "สร้างเสร็จแล้ว"
+      "status": "ใช้งานได้แล้ว"
     },
     "hydration-calculator": {
       "name": "เครื่องคำนวณปริมาณน้ำ",

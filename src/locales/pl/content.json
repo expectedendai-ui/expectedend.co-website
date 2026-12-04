@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Ekipy w Water Check",
       "category": "Nawodnienie w grupie",
-      "status": "Gotowe"
+      "status": "Działa"
     },
     "home-screen-widgets": {
       "name": "Widżety na ekran główny",
       "category": "Widżety iOS",
-      "status": "Gotowe"
+      "status": "Działa"
     },
     "hydration-calculator": {
       "name": "Kalkulator nawodnienia",

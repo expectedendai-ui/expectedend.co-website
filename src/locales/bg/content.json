@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Екипи в The Water Check",
       "category": "Хидратация в екип",
-      "status": "Създадено"
+      "status": "Активно"
     },
     "home-screen-widgets": {
       "name": "Уиджети за Начален екран",
       "category": "Уиджети за iOS",
-      "status": "Създадено"
+      "status": "Активно"
     },
     "hydration-calculator": {
       "name": "Калкулатор за хидратация",

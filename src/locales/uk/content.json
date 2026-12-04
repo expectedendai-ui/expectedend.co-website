@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Команди Water Check",
       "category": "Командна гідратація",
-      "status": "Створено"
+      "status": "Працює"
     },
     "home-screen-widgets": {
       "name": "Віджети для початкового екрана",
       "category": "Віджети iOS",
-      "status": "Створено"
+      "status": "Працює"
     },
     "hydration-calculator": {
       "name": "Калькулятор гідратації",

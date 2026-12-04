@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Nhóm Water Check",
       "category": "Uống nước cùng nhóm",
-      "status": "Đã hoàn thiện"
+      "status": "Đã ra mắt"
     },
     "home-screen-widgets": {
       "name": "Widget Màn hình chính",
       "category": "Widget iOS",
-      "status": "Đã hoàn thiện"
+      "status": "Đã ra mắt"
     },
     "hydration-calculator": {
       "name": "Công cụ tính lượng nước",

@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Ekip Water Check",
       "category": "Idratasyon an ekip",
-      "status": "Fin bati"
+      "status": "Disponib"
     },
     "home-screen-widgets": {
       "name": "Widjèt ekran dakèy",
       "category": "Widjèt iOS",
-      "status": "Fin bati"
+      "status": "Disponib"
     },
     "hydration-calculator": {
       "name": "Kalkilatè idratasyon",

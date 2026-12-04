@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check အဖွဲ့များ",
       "category": "အသင်းလိုက် ရေဓာတ်",
-      "status": "တည်ဆောက်ပြီး"
+      "status": "အသုံးပြုနိုင်ပြီ"
     },
     "home-screen-widgets": {
       "name": "ပင်မစခရင် ဝစ်ဂျက်များ",
       "category": "iOS ဝစ်ဂျက်များ",
-      "status": "တည်ဆောက်ပြီး"
+      "status": "အသုံးပြုနိုင်ပြီ"
     },
     "hydration-calculator": {
       "name": "ရေဓာတ် တွက်စက်",

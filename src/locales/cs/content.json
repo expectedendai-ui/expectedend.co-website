@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Party ve Water Check",
       "category": "Pitný režim v týmu",
-      "status": "Hotovo"
+      "status": "Spuštěno"
     },
     "home-screen-widgets": {
       "name": "Widgety na plochu",
       "category": "Widgety pro iOS",
-      "status": "Hotovo"
+      "status": "Spuštěno"
     },
     "hydration-calculator": {
       "name": "Kalkulačka pitného režimu",

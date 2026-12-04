@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Grupos de Water Check",
       "category": "Hidratación en equipo",
-      "status": "Desarrollado"
+      "status": "Disponible"
     },
     "home-screen-widgets": {
       "name": "Widgets de pantalla de inicio",
       "category": "Widgets de iOS",
-      "status": "Desarrollado"
+      "status": "Disponible"
     },
     "hydration-calculator": {
       "name": "Calculadora de hidratación",

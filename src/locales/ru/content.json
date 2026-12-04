@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Команды в Water Check",
       "category": "Командный питьевой режим",
-      "status": "Готово"
+      "status": "Запущено"
     },
     "home-screen-widgets": {
       "name": "Виджеты для экрана «Домой»",
       "category": "Виджеты iOS",
-      "status": "Готово"
+      "status": "Запущено"
     },
     "hydration-calculator": {
       "name": "Калькулятор питьевой нормы",

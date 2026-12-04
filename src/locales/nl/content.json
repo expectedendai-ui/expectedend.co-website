@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Water Check Ploegen",
       "category": "Samen hydrateren",
-      "status": "Gebouwd"
+      "status": "Live"
     },
     "home-screen-widgets": {
       "name": "Widgets voor het beginscherm",
       "category": "iOS-widgets",
-      "status": "Gebouwd"
+      "status": "Live"
     },
     "hydration-calculator": {
       "name": "Hydratatiecalculator",

@@ -54,12 +54,12 @@
     "water-check-crews": {
       "name": "Galeras do Water Check",
       "category": "Hidratação em grupo",
-      "status": "Pronto"
+      "status": "No ar"
     },
     "home-screen-widgets": {
       "name": "Widgets da Tela de Início",
       "category": "Widgets para iOS",
-      "status": "Pronto"
+      "status": "No ar"
     },
     "hydration-calculator": {
       "name": "Calculadora de hidratação",
