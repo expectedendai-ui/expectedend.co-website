@@ -86,7 +86,8 @@ describe("public-content deployment guard", () => {
     );
 
     expect(indexHtml).toContain('"url": "https://expectedend.co/thewatercheckpage"');
-    expect(indexHtml).toContain('"description": "A private hydration estimate and practical water habits."');
+    expect(indexHtml).toContain("available on the App Store");
+    expect(indexHtml).toContain('"installUrl": "https://apps.apple.com/us/app/the-water-check/id6799461651"');
     expect(organizationSchema.founder.sameAs).toContain("https://www.wikidata.org/wiki/Q140198525");
     expect(organizationSchema.founder.jobTitle).toBe("Founder and Full-Stack Developer");
     expect(organizationSchema.founder.description).toBe(
