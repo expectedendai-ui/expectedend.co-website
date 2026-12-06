@@ -13,7 +13,7 @@ describe("Expected End public site", () => {
   it("renders the approved mission and compact project destinations", () => {
     const { container } = render(<CompanySite leaving={false} onOpenArtWorld={vi.fn()} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Purpose, built beautifully." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "ExpectedEnd Purpose, built beautifully." })).toBeInTheDocument();
     expect(container.querySelector("video")).toBeNull();
     const hero = container.querySelector<HTMLElement>("[data-cyber-hero='home']");
     expect(hero).not.toBeNull();

@@ -41,6 +41,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <Trans t={t} i18nKey="hero.eyebrow" components={{ em: <em /> }} />
         </p>
         <h1 id="hero-title" className={`${cyber.heroTitle} ${cyber.rise}`} style={{ animationDelay: ".3s" }}>
+          <span className={cyber.heroBrand}>ExpectedEnd </span>
           <Trans t={t} i18nKey="hero.title" components={{ break: <br /> }} />
         </h1>
         <p className={`${cyber.heroText} ${cyber.rise}`} style={{ animationDelay: ".5s" }}>

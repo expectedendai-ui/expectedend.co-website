@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender-routes.mjs",
     "test": "vitest",
     "check:public-content": "RELEASE_CHECK=1 vitest run src/company-site/public-content.test.ts",
     "check:locales": "vitest run src/i18n src/company-site/language-chooser.test.tsx src/company-site/join-page.test.ts",
