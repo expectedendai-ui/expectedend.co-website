@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ArrowDownIcon, ArrowUpRightIcon } from "./action-icons";
 import { BioDialog } from "./bio-dialog";
 import { ContactDialog } from "./contact-dialog";
-import { PROJECTS, SERVICES } from "./content";
+import { MYBIBLELENS_APP_STORE_URL, PROJECTS, SERVICES, WATER_CHECK_APP_STORE_URL } from "./content";
 import { useContentText } from "./content-i18n";
 import cyber from "./cyber.module.css";
 import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
@@ -41,6 +41,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <Trans t={t} i18nKey="hero.eyebrow" components={{ em: <em /> }} />
         </p>
         <h1 id="hero-title" className={`${cyber.heroTitle} ${cyber.rise}`} style={{ animationDelay: ".3s" }}>
+          <span className={cyber.heroBrand}>ExpectedEnd </span>
           <Trans t={t} i18nKey="hero.title" components={{ break: <br /> }} />
         </h1>
         <p className={`${cyber.heroText} ${cyber.rise}`} style={{ animationDelay: ".5s" }}>
@@ -100,11 +101,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </a>
                   <div className={styles.body}>
                     <div className={styles.meta}>
-                      {project.badge ? (
-                        <span className={styles.chip}>
-                          {project.artVariant === "mybiblelens" || project.artVariant === "watercheck" ? <AppStoreMark /> : null}
+                      {project.badge && (project.artVariant === "mybiblelens" || project.artVariant === "watercheck") ? (
+                        <a
+                          className={`${styles.chip} ${styles.chipLink}`}
+                          href={project.artVariant === "mybiblelens" ? MYBIBLELENS_APP_STORE_URL : WATER_CHECK_APP_STORE_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.name}: ${project.badge}`}
+                        >
+                          <AppStoreMark />
                           {project.badge}
-                        </span>
+                        </a>
+                      ) : project.badge ? (
+                        <span className={styles.chip}>{project.badge}</span>
                       ) : null}
                       <span className={`${styles.chip} ${styles.chipSoft}`}>
                         <AndroidMark />

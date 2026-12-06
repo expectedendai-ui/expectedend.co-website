@@ -86,13 +86,22 @@ describe("public-content deployment guard", () => {
     );
 
     expect(indexHtml).toContain('"url": "https://expectedend.co/thewatercheckpage"');
-    expect(indexHtml).toContain('"description": "A private hydration estimate and practical water habits."');
+    expect(indexHtml).toContain("available on the App Store");
+    expect(indexHtml).toContain('"installUrl": "https://apps.apple.com/us/app/the-water-check/id6799461651"');
     expect(organizationSchema.founder.sameAs).toContain("https://www.wikidata.org/wiki/Q140198525");
     expect(organizationSchema.founder.jobTitle).toBe("Founder and Full-Stack Developer");
     expect(organizationSchema.founder.description).toBe(
       "Denzel Rigaud is the founder and full-stack developer behind Expected End, MyBibleLens, the Sanctuary App for Christianity, and The Water Check."
     );
-    expect(organizationSchema.sameAs).toBeUndefined();
+    expect(organizationSchema.sameAs).toEqual(
+      expect.arrayContaining([
+        "https://apps.apple.com/us/app/mybiblelens/id6764069602",
+        "https://apps.apple.com/us/app/the-water-check/id6799461651",
+      ])
+    );
+    expect(indexHtml).toContain("<title>ExpectedEnd: Makers of MyBibleLens &amp; The Water Check</title>");
+    expect(indexHtml).toContain('"@type": "WebSite"');
+    expect(indexHtml).not.toContain("noindex");
     expect(myBibleLens?.sameAs).toContain("https://www.wikidata.org/wiki/Q141251174");
     expect(waterCheck?.sameAs).toEqual(
       expect.arrayContaining(["https://www.instagram.com/thewatercheck/", "https://www.wikidata.org/wiki/Q141251206"])

@@ -154,3 +154,4 @@ export const SERVICES = [
 ] as const;
 
 export const WATER_CHECK_APP_STORE_URL = "https://apps.apple.com/us/app/the-water-check/id6799461651";
+export const MYBIBLELENS_APP_STORE_URL = "https://apps.apple.com/us/app/mybiblelens/id6764069602";

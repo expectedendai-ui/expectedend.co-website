@@ -70,7 +70,11 @@ const PERSON_SCHEMA = {
       "@id": "https://expectedend.co/thewatercheckpage#application",
       name: "The Water Check",
       url: "https://expectedend.co/thewatercheckpage",
-      sameAs: ["https://www.wikidata.org/wiki/Q141251206", "https://www.instagram.com/thewatercheck/"],
+      sameAs: [
+        "https://www.wikidata.org/wiki/Q141251206",
+        "https://apps.apple.com/us/app/the-water-check/id6799461651",
+        "https://www.instagram.com/thewatercheck/",
+      ],
     },
   ],
   sameAs: [
