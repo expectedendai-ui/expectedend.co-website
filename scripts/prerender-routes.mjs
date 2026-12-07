@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const SITE = "https://expectedend.co";
-const DEFAULT_IMAGE = `${SITE}/media/expected-end-hero-poster.jpg`;
+const DEFAULT_IMAGE = `${SITE}/media/expected-end-og.jpg`;
 const dist = path.resolve("dist");
 const shell = readFileSync(path.join(dist, "index.html"), "utf8");
 const meta = JSON.parse(readFileSync("src/locales/en/meta.json", "utf8"));

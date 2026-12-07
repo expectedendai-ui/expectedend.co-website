@@ -61,7 +61,7 @@ const updateDocumentMetadata = (pathname: string, t: Translate) => {
       "meta[property='og:image']",
       "property",
       "og:image",
-      metadata.image ?? "https://expectedend.co/media/expected-end-hero-poster.jpg",
+      metadata.image ?? "https://expectedend.co/media/expected-end-og.jpg",
     ],
     ["meta[name='twitter:card']", "name", "twitter:card", "summary_large_image"],
     ["meta[name='twitter:title']", "name", "twitter:title", metadata.title],
@@ -70,7 +70,7 @@ const updateDocumentMetadata = (pathname: string, t: Translate) => {
       "meta[name='twitter:image']",
       "name",
       "twitter:image",
-      metadata.image ?? "https://expectedend.co/media/expected-end-hero-poster.jpg",
+      metadata.image ?? "https://expectedend.co/media/expected-end-og.jpg",
     ],
   ] as const;
 
