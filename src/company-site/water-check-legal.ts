@@ -9,11 +9,11 @@ import type { LegalPageContent } from "./legal-content";
 const EFFECTIVE = "November 11, 2026";
 // November 12, 2026: workouts from Health Connect on Android, and the workout card on the Lock Screen for an
 // hour. Both pages that carried that date have moved on to later ones below.
-/** History: every drink you scan, saved with your account; a photo you take stays on your phone (16 November). */
-const HISTORY_UPDATE = "November 16, 2026";
+// November 16, 2026: History, every drink you scan saved with your account; a photo you take stays on your phone.
 // November 17, 2026: Crew nudges, buzzes, water times and the nudger of the week, with at most 6 pushes a day.
-/** Crew shows whether a member has been away 2 weeks, a month or 3 months, never a date (4 December). */
-const CREW_QUIET_UPDATE = "December 4, 2026";
+// December 4, 2026: Crew shows whether a member has been away 2 weeks, a month or 3 months, never a date.
+/** Weather texts from Bubbles (the day's high and UV from Open-Meteo) and Bubbles faces in Crew (10 December). */
+const BUBBLES_TEXTS_UPDATE = "December 10, 2026";
 const EMAIL = "expectedendai@gmail.com";
 
 export const WATER_CHECK_LEGAL = {
@@ -22,7 +22,7 @@ export const WATER_CHECK_LEGAL = {
     title: "The Water Check Privacy Policy",
     intro:
       "This policy explains what The Water Check app collects, where it is kept, who helps us run it, and the choices you have. The app is made by EXPECTEDEND LLC, a Florida company. Our Expected End website has its own privacy statement.",
-    effectiveDate: CREW_QUIET_UPDATE,
+    effectiveDate: BUBBLES_TEXTS_UPDATE,
     related: [
       { label: "Consumer Health Data Privacy Policy", href: "/thewatercheck/consumer-health-data" },
       { label: "Delete your account", href: "/thewatercheck/delete-account" },
@@ -349,7 +349,7 @@ export const WATER_CHECK_LEGAL = {
     title: "Consumer Health Data Privacy Policy",
     intro:
       "Some states, including Washington, Nevada and Connecticut, give extra protection to information about your health. This policy explains how The Water Check, made by EXPECTEDEND LLC, handles that kind of information. It adds to our Privacy Policy.",
-    effectiveDate: HISTORY_UPDATE,
+    effectiveDate: BUBBLES_TEXTS_UPDATE,
     related: [
       { label: "Privacy Policy", href: "/thewatercheck/privacy" },
       { label: "Delete your account", href: "/thewatercheck/delete-account" },
