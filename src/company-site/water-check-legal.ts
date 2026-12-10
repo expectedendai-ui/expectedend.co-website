@@ -12,7 +12,7 @@ const EFFECTIVE = "November 11, 2026";
 // November 16, 2026: History, every drink you scan saved with your account; a photo you take stays on your phone.
 // November 17, 2026: Crew nudges, buzzes, water times and the nudger of the week, with at most 6 pushes a day.
 // December 4, 2026: Crew shows whether a member has been away 2 weeks, a month or 3 months, never a date.
-/** Weather texts from Bubbles (the day's high and UV from Open-Meteo) and Bubbles faces in Crew (10 December). */
+/** Weather texts and faces from Bubbles, Dress up Bubbles and Crew winners (10 December). */
 const BUBBLES_TEXTS_UPDATE = "December 10, 2026";
 const EMAIL = "expectedendai@gmail.com";
 
@@ -96,7 +96,8 @@ export const WATER_CHECK_LEGAL = {
       {
         heading: "Crew: what other people see",
         paragraphs: [
-          "Crew is invite only. People in a Crew with you see your first name, your widget colors, today's percent of your own goal, your streak, the days you reached your goal this week, whether you have not logged a drink for 2 weeks, a month or 3 months (only which of those, never a date), and the quick messages and cheers you send. A Bubbles face you send a crewmate (one a day each) is a cheer too: they see which face you sent, and it is stored like the other cheers. They never see your ounces, body measurements, sign-up answers, notes or anything you drink, including alcohol.",
+          "Crew is invite only. People in a Crew with you see your first name, your widget colors, today's percent of your own goal, your streak, the days you reached your goal this week, whether you have not logged a drink for 2 weeks, a month or 3 months (only which of those, never a date), and the quick messages and cheers you send. A Bubbles face you send a crewmate (one a day each) is a cheer too: they see which face you sent, and it is stored like the other cheers. If you dress up your Bubbles (Profile, then Dress up Bubbles), the look you pick (his color, hat, face, spikes and extras) is kept with your account, and people in a Crew with you see your Bubbles dressed that way. They never see your ounces, body measurements, sign-up answers, notes or anything you drink, including alcohol.",
+          "Each Crew also keeps a history of its winners: who won each week, month and year, with their days at goal. It is written once when the period ends, only people in that Crew can see it, and it never shows on your profile. If you leave a Crew, wins you already had stay in its history. You can turn off Show me in winners for any Crew in Manage: you still drink with the Crew, but you are left out of its rankings and cannot win.",
           "You can hide yourself in a Crew; the Crew's captain can still see that you are a member. Reports are reviewed by us and kept so we can keep Crews safe. A report about you keeps your first name and the Crew name, even after you delete your account.",
         ],
       },
