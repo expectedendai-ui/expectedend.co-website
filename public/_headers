@@ -11,3 +11,10 @@
 
 /.well-known/apple-app-site-association
   Content-Type: application/json
+
+# The Road to $1M page is a hidden easter egg on /denzel-rigaud: keep it out of search.
+/road-to-1m/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/road-to-1m
+  X-Robots-Tag: noindex, nofollow, noarchive
