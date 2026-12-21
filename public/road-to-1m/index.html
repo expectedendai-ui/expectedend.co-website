@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>MyBibleLens: Road to $1 million a month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Alegreya:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f07;--bg2:#2a170a;--card:#33200f;--line:rgba(215,171,99,.35);--ink:#f5ecdd;--soft:#d7c3a4;--mute:#a8957a;--gold:#F0C850;--ember:#D4921F;--green:#9fd18b;--red:#f2a38a;--track:rgba(255,255,255,.06);--dim:var(--soft);--out:var(--red);--halo:#F0C850}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:"Hammersmith One",Inter,system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h1 b{font-weight:400;color:var(--gold)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px}
+p{margin:0}
+.kick{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(240,200,80,.16);color:var(--gold);margin-bottom:12px}
+.lead{font-family:Alegreya,Georgia,serif;font-size:20px;color:var(--soft);max-width:62ch;margin-top:10px}
+header{background:radial-gradient(120% 90% at 50% 0%,#4a2c14 0%,var(--bg2) 45%,var(--bg) 100%);margin-inline:calc(50% - 50vw);padding:40px calc(50vw - 50%) 48px}
+section{padding-block:44px;border-top:1px solid var(--line)}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
+.grid{display:grid;gap:22px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
+.head{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(180deg,rgba(240,200,80,.07),rgba(0,0,0,.25))}
+.head span{display:block;font-size:15px;color:var(--soft)}
+.head b{display:block;font-family:"Hammersmith One",Inter,sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin-top:6px}
+.head small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.head.pocket{border:0;background:linear-gradient(180deg,#f0c850,#d4921f);color:#2a170a;box-shadow:0 18px 50px rgba(240,200,80,.12)}
+.head.pocket span,.head.pocket small{color:#2a170a}
+.head.pocket small{font-weight:600}
+
+.ctl{display:grid;gap:14px;margin-top:6px}
+.row label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--soft)}
+.row label b{font-family:"Hammersmith One",Inter,sans-serif;font-weight:400;font-size:19px;color:var(--gold)}
+.row small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+input[type=range]{width:100%;accent-color:#f0c850;margin:4px 0 0;height:28px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.3);margin-bottom:8px}
+button.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;padding:8px 10px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.2;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+button.chip small{font-weight:500;font-size:12.5px;opacity:.8}
+button.chip:not([aria-pressed=true]):hover{background:rgba(240,200,80,.08)}
+button.chip[aria-pressed=true]{background:linear-gradient(180deg,#f0c850,#d4921f);color:#2a170a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.fall{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:14px}
+@media (max-width:560px){.step{grid-template-columns:minmax(0,1fr) 100px}.step .bar{grid-column:1/-1;order:3}}
+.step .name{color:var(--ink);font-weight:500}
+.step .name small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.bar{height:26px;background:var(--track);border-radius:8px;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:8px}
+.step.keep .bar i{background:#f0c850}
+.step.out .bar i{background:#8a5a2b}
+.step .amt{text-align:right;font-weight:600;color:var(--ink)}
+.step.out .amt{color:var(--red)}
+.step.total{padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#f0c850,#d4921f);margin-top:6px}
+.step.total .name{color:#2a170a;font-weight:600;font-size:16px}
+.step.total .amt{color:#2a170a;font-family:"Hammersmith One",Inter,sans-serif;font-weight:400;font-size:26px}
+.step.total .bar{background:rgba(42,23,10,.2)}
+.step.total .bar i{background:#2a170a}
+
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:22px 0}
+.target{border-radius:16px;padding:16px 18px;background:rgba(240,200,80,.07);border:1px solid var(--line)}
+.target span{display:block;font-size:14px;color:var(--soft)}
+.target b{display:block;font-family:"Hammersmith One",Inter,sans-serif;font-weight:400;font-size:30px;color:var(--gold);margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid rgba(215,171,99,.18);white-space:nowrap;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{color:var(--ink);font-weight:500}
+th{font-family:"Hammersmith One",Inter,sans-serif;font-weight:400;color:var(--gold);font-size:15px;white-space:normal;vertical-align:bottom}
+td b{color:var(--ink);font-weight:600}
+tr.you td{background:rgba(240,200,80,.12);color:var(--ink)}
+tr.hit td:first-child::after{content:"$1M";font-size:12px;font-weight:600;color:#2a170a;background:linear-gradient(180deg,#f0c850,#d4921f);border-radius:999px;padding:2px 9px;margin-left:8px}
+td.pocket{color:var(--green);font-weight:600}
+td.neg{color:var(--red)}
+.mini{display:inline-block;vertical-align:middle;width:80px;height:8px;border-radius:99px;background:#8a5a2b;margin-left:10px;overflow:hidden}
+.mini i{display:block;height:100%;background:#f0c850}
+
+.note{font-size:13px;color:var(--mute);max-width:80ch}
+ul.note{font-size:15px;color:var(--soft);display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+ul.note li{border-left:3px solid #f0c850;padding:2px 0 2px 14px}
+ul.note b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{padding-block:30px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kick">MyBibleLens</div>
+  <h1>Road to <b>$1 million</b> a month</h1>
+  <p class="lead">Your scenario first: 50,000 people, 10,000 of them on Plus at $9.99. Move the sliders to see any other month, with yearly, Group and Church plans in the mix. Every cut comes off in order, down to what lands in your pocket.</p>
+  <div class="heads">
+    <div class="head"><span>People using the app</span><b id="hUsers"></b><small id="hPaying"></small></div>
+    <div class="head"><span>Sales this month</span><b id="hSales"></b><small id="hYear"></small></div>
+    <div class="head pocket"><span>In your pocket this month</span><b id="hPocket"></b><small id="hShare"></small></div>
+  </div>
+</header>
+
+<section>
+  <div class="grid two">
+    <div class="card">
+      <h3>Set the month</h3>
+      <div class="chips" style="margin-top:14px" role="group" aria-label="Scenario">
+        <button class="chip" data-preset="dream" aria-pressed="true"><span>Your scenario</span><small>1 in 5 pays</small></button>
+        <button class="chip" data-preset="typical" aria-pressed="false"><span>Typical app</span><small>3 in 100 pay</small></button>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="users">People using the app <b id="vUsers"></b></label><input id="users" type="range" min="0" max="1000" step="1"></div>
+        <div class="row"><label for="rate">Share who pay <b id="vRate"></b></label><input id="rate" type="range" min="0.5" max="30" step="0.5"><small>Most apps see 2 to 5 in 100. Yours at 20 would be exceptional.</small></div>
+        <div class="row"><label for="price">Plus price each month <b id="vPrice"></b></label><input id="price" type="range" min="4" max="15" step="0.01"><small>Plus is $9.99 today.</small></div>
+        <div class="row"><label for="yearly">Plus members on the yearly plan <b id="vYearly"></b></label><input id="yearly" type="range" min="0" max="100" step="5"><small>$69.99 a year works out to $5.83 a month. They pay less but rarely cancel.</small></div>
+        <div class="row"><label for="groups">Group plans per 1,000 people <b id="vGroups"></b></label><input id="groups" type="range" min="0" max="20" step="0.5"><small>$29.99 a month each, up to 10 people.</small></div>
+        <div class="row"><label for="churches">Church plans per 1,000 people <b id="vChurches"></b></label><input id="churches" type="range" min="0" max="5" step="0.1"><small>$99.99 a month each, up to 50 people.</small></div>
+        <div class="row"><label>Average paid per paying account each month <b id="vAvg"></b></label><small>Worked out from the four sliders above.</small></div>
+        <div class="row"><label for="store">Apple and Google's cut <b id="vStore"></b></label><input id="store" type="range" min="15" max="30" step="1"><small>30% is the standard rate. 15% applies under each store's small business terms.</small></div>
+        <div class="row"><label for="mkt">Marketing, share of what the stores pay you <b id="vMkt"></b></label><input id="mkt" type="range" min="0" max="50" step="1"></div>
+        <div class="row"><label for="other">Other: investors and the future <b id="vOther"></b></label><input id="other" type="range" min="0" max="40" step="1"></div>
+        <div class="row"><label for="tax">Taxes set aside, share of profit <b id="vTax"></b></label><input id="tax" type="range" min="0" max="45" step="1"></div>
+        <div class="row"><label style="justify-content:flex-start;gap:10px;align-items:center"><input id="team" type="checkbox" checked style="width:20px;height:20px;accent-color:#f0c850"> Count the people you would need to hire</label></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Where every dollar goes</h3>
+      <p class="note" style="margin:6px 0 16px">Gold is money still yours at that step. Brown is what leaves.</p>
+      <div class="fall" id="fall"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">Milestones</div>
+  <h2>The road, one milestone at a time</h2>
+  <p class="lead">Each row uses the settings above. The highlighted row is the month you set. The gold tag marks the first milestone where sales pass $1 million a month.</p>
+  <div class="targets">
+    <div class="target"><span>$1 million a month in sales arrives at</span><b id="tSales"></b><span id="tSalesSub"></span></div>
+    <div class="target"><span>$1 million a month in your pocket arrives at</span><b id="tPocket"></b><span id="tPocketSub"></span></div>
+  </div>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>People</th><th>Paying accounts</th><th>Sales a month</th><th>Cost to run</th><th>In your pocket</th><th>A year</th></tr></thead>
+      <tbody id="miles"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="kick">The bill</div>
+  <h2>What the app costs to run</h2>
+  <p class="lead">From 5,000 people to 50 million. Technology first, then the people you would need. These are estimates built from published list prices and the way the app is built today, so treat each figure as a planning number, not a quote.</p>
+  <div class="card scroll" style="margin-top:22px">
+    <table>
+      <thead><tr><th>People</th><th>Database and servers</th><th>Photo storage</th><th>Data sent to phones</th><th>Sign-ins, live sharing, tools</th><th>Technology total</th><th>Team</th><th>All in, a month</th><th>Per person</th></tr></thead>
+      <tbody id="costs"></tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:#f0c850"></span>Technology</span>
+    <span><span class="sw" style="background:#8a5a2b"></span>Team</span>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>What the numbers assume</h3>
+    <ul class="note">
+      <li><b>Database and servers:</b> the app's backend plan, stepping up to bigger machines as more people are on at once. Past 5 million people this means several databases, not one.</li>
+      <li><b>Photo storage:</b> a free member keeps about 20 MB of canvas photos; a paying member about 600 MB of their 5 GB. A Group is counted at 8 GB of its shared 40 GB, a Church at 20 GB of its 100 GB. Priced at about 2 cents a gigabyte a month.</li>
+      <li><b>Data sent to phones:</b> about a tenth of a gigabyte per person a month, at about 9 cents a gigabyte. Stickers and Bibles ship inside the app, which keeps this low.</li>
+      <li><b>Sign-ins, live sharing, tools:</b> sign-ins are free for the first 100,000 people, then a third of a cent each. Includes shared-canvas messages, crash reports, email, the domain and the yearly developer fees.</li>
+      <li><b>Team:</b> nobody until about 25,000 people, then part-time support, then engineers, support and operations as the numbers grow. This becomes the largest cost long before servers do.</li>
+      <li><b>RevenueCat:</b> about 1% of sales once sales pass $2,500 a month. It is shown in the dollar breakdown, not in this table.</li>
+      <li><b>No AI:</b> the app sends nothing to an AI provider, so there is no AI bill at any size.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p class="note">A planning model for MyBibleLens, made December 19, 2026. It is not a forecast or a promise of results. Store rates, backend prices and tax rules change, so check the current ones before sharing figures with an investor. Yearly figures are twelve times the month shown.</p>
+</footer>
+</div>
+
+<script>
+// ---------- the model (pure) ----------
+var MILESTONES=[5000,10000,50000,100000,500000,1000000,5000000,10000000,50000000];
+// monthly database and server cost at each size, joined by straight lines on a log scale
+var DB=[[1000,25],[5000,35],[10000,60],[50000,110],[100000,210],[500000,560],[1000000,1100],[5000000,4500],[10000000,9000],[50000000,40000]];
+var TEAM=[[1000,0],[25000,0],[50000,2000],[100000,8000],[500000,40000],[1000000,90000],[5000000,300000],[10000000,600000],[50000000,2500000]];
+function curve(points,x){
+  if(x<=points[0][0])return points[0][1];
+  for(var i=1;i<points.length;i++){
+    if(x<=points[i][0]){
+      var a=points[i-1],b=points[i],t=(Math.log(x)-Math.log(a[0]))/(Math.log(b[0])-Math.log(a[0]));
+      return a[1]+(b[1]-a[1])*t;
+    }
+  }
+  return points[points.length-1][1];
+}
+function costs(users,rate,groups,churches){
+  var paying=users*rate/100,free=users-paying;
+  var db=curve(DB,users);
+  // a Group shares 40 GB and a Church 100 GB; assume about a fifth of each pool is used
+  var gb=free*0.02+paying*0.6+(groups||0)*8+(churches||0)*20;
+  var storage=Math.max(0,gb-100)*0.021;
+  var transfer=Math.max(0,users*0.1-250)*0.09;
+  var signins=Math.max(0,users-100000)*0.00325;
+  var live=users*0.0008;
+  var tools=60+Math.min(users*0.0004,4000);
+  var rest=signins+live+tools;
+  var tech=db+storage+transfer+rest;
+  var team=curve(TEAM,users);
+  return {db:db,storage:storage,transfer:transfer,rest:rest,tech:tech,team:team};
+}
+function month(s){
+  var paying=s.users*s.rate/100;
+  var yearly=paying*(s.yearly||0)/100,monthly=paying-yearly;
+  var groups=s.users/1000*(s.groups||0),churches=s.users/1000*(s.churches||0);
+  var sales=monthly*s.price+yearly*69.99/12+groups*29.99+churches*99.99;
+  var stores=sales*s.store/100;
+  var bank=sales-stores;
+  var rc=sales>2500?sales*0.01:0;
+  var marketing=bank*s.mkt/100;
+  var c=costs(s.users,s.rate,groups,churches);
+  var run=c.tech+(s.team?c.team:0);
+  var other=bank*s.other/100;
+  var profit=bank-rc-marketing-run-other;
+  var taxes=profit>0?profit*s.tax/100:0;
+  return {paying:paying,yearly:yearly,groups:groups,churches:churches,accounts:paying+groups+churches,sales:sales,stores:stores,bank:bank,rc:rc,marketing:marketing,run:run,other:other,profit:profit,taxes:taxes,pocket:profit-taxes,c:c};
+}
+// smallest number of people at which pick(month) reaches the goal
+function reach(s,pick,goal){
+  var lo=100,hi=2e9;
+  var at=function(u){var t={};for(var k in s)t[k]=s[k];t.users=u;return pick(month(t));};
+  if(at(hi)<goal)return null;
+  for(var i=0;i<80;i++){var mid=Math.sqrt(lo*hi);if(at(mid)>=goal)hi=mid;else lo=mid;}
+  return hi;
+}
+if(typeof module!=='undefined')module.exports={month:month,costs:costs,reach:reach};
+
+// ---------- the page ----------
+if(typeof document!=='undefined'){(function(){
+  var $=function(id){return document.getElementById(id);};
+  var money=function(n){
+    var a=Math.abs(n),sign=n<0?'-':'';
+    if(a>=1e9)return sign+'$'+(a/1e9).toFixed(2)+' billion';
+    if(a>=1e7)return sign+'$'+(a/1e6).toFixed(1)+' million';
+    return sign+'$'+Math.round(a).toLocaleString('en-US');
+  };
+  var people=function(n){return Math.round(n).toLocaleString('en-US');};
+  var round=function(n){ // a friendly round number of people
+    var p=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-2));return Math.ceil(n/p)*p;
+  };
+  // the people slider is logarithmic: 1,000 to 50,000,000
+  var LO=Math.log(1000),HI=Math.log(50000000);
+  var toUsers=function(v){var u=Math.exp(LO+(HI-LO)*v/1000);var p=Math.pow(10,Math.max(0,Math.floor(Math.log10(u))-1));return Math.round(u/p)*p;};
+  var toSlider=function(u){return Math.round((Math.log(u)-LO)/(HI-LO)*1000);};
+
+  var s={users:50000,rate:20,price:9.99,yearly:0,groups:0,churches:0,store:30,mkt:20,other:10,tax:25,team:true};
+  var ids=['rate','price','yearly','groups','churches','store','mkt','other','tax'];
+
+  function step(cls,name,sub,from,to,amount,max){
+    var left=Math.max(0,Math.min(from,to))/max*100,width=Math.abs(to-from)/max*100;
+    if(cls==='keep'){left=0;width=Math.max(0,to)/max*100;}
+    return '<div class="step '+cls+'"><div class="name">'+name+(sub?'<small>'+sub+'</small>':'')+'</div>'+
+      '<div class="bar"><i style="left:'+left+'%;width:'+Math.max(width,0.4)+'%"></i></div>'+
+      '<div class="amt">'+amount+'</div></div>';
+  }
+
+  function draw(){
+    var m=month(s);
+    $('vUsers').textContent=people(s.users);
+    $('vRate').textContent=s.rate+'%';
+    $('vPrice').textContent='$'+s.price.toFixed(2);
+    $('vYearly').textContent=s.yearly+'%';
+    $('vGroups').textContent=s.groups+' ('+people(m.groups)+' plans)';
+    $('vChurches').textContent=s.churches+' ('+people(m.churches)+' plans)';
+    $('vAvg').textContent=m.accounts>0?'$'+(m.sales/m.accounts).toFixed(2):'$0.00';
+    $('vStore').textContent=s.store+'%';
+    $('vMkt').textContent=s.mkt+'%';
+    $('vOther').textContent=s.other+'%';
+    $('vTax').textContent=s.tax+'%';
+
+    $('hUsers').textContent=people(s.users);
+    $('hPaying').textContent=people(m.paying)+' Plus members'+(m.groups+m.churches>0?', '+people(m.groups)+' Groups, '+people(m.churches)+' Churches':'');
+    $('hSales').textContent=money(m.sales);
+    $('hYear').textContent=money(m.sales*12)+' a year';
+    $('hPocket').textContent=money(m.pocket);
+    $('hShare').textContent=m.sales>0&&m.pocket>0?Math.round(m.pocket/m.sales*100)+' cents of every dollar sold, '+money(m.pocket*12)+' a year':'This month runs at a loss';
+
+    var max=Math.max(m.sales,1),left=m.sales,html='';
+    html+=step('keep','Sales',people(m.accounts)+' paying accounts x $'+(m.accounts>0?(m.sales/m.accounts).toFixed(2):'0.00')+' on average',0,m.sales,money(m.sales),max);
+    var cut=function(name,sub,amount){var from=left;left-=amount;html+=step('out',name,sub,from,left,'-'+money(amount),max);};
+    cut('Apple and Google',s.store+'% of sales',m.stores);
+    html+=step('keep','Reaches your bank','',0,left,money(left),max);
+    cut('RevenueCat',m.rc>0?'about 1% of sales':'free under $2,500 a month',m.rc);
+    cut('Marketing',s.mkt+'% of what reaches the bank',m.marketing);
+    cut('Running the app',s.team?'technology and team, from the table below':'technology only, from the table below',m.run);
+    cut('Other',s.other+'% for investors and the future',m.other);
+    html+=step('keep','Profit before taxes','',0,left,money(left),max);
+    cut('Taxes set aside',s.tax+'% of profit',m.taxes);
+    html+=step('keep total','In your pocket','',0,left,money(left),max);
+    $('fall').innerHTML=html;
+
+    // milestones
+    var rows='',hit=false,list=MILESTONES.slice();
+    if(list.indexOf(s.users)<0){list.push(s.users);list.sort(function(a,b){return a-b;});}
+    var top=month(Object.assign({},s,{users:list[list.length-1]})).pocket;
+    list.forEach(function(u){
+      var r=month(Object.assign({},s,{users:u}));
+      var cls=[];if(u===s.users)cls.push('you');
+      if(!hit&&r.sales>=1e6){hit=true;cls.push('hit');}
+      rows+='<tr class="'+cls.join(' ')+'"><td>'+people(u)+'</td><td>'+people(r.accounts)+'</td><td>'+money(r.sales)+'</td><td>'+money(r.run)+'</td>'+
+        '<td class="'+(r.pocket<0?'neg':'pocket')+'">'+money(r.pocket)+'</td><td>'+money(r.pocket*12)+'</td></tr>';
+    });
+    $('miles').innerHTML=rows;
+
+    var a=reach(s,function(x){return x.sales;},1e6),b=reach(s,function(x){return x.pocket;},1e6);
+    $('tSales').textContent=a?people(round(a))+' people':'Not at these settings';
+    $('tSalesSub').textContent=a?people(round(a)*s.rate/100)+' of them on Plus':'';
+    $('tPocket').textContent=b?people(round(b))+' people':'Not at these settings';
+    $('tPocketSub').textContent=b?people(round(b)*s.rate/100)+' of them on Plus':'';
+
+    // costs
+    var out='';
+    MILESTONES.forEach(function(u){
+      var c=costs(u,s.rate,u/1000*s.groups,u/1000*s.churches),all=c.tech+c.team,share=all>0?c.tech/all*100:100;
+      out+='<tr'+(u===s.users?' class="you"':'')+'><td>'+people(u)+'</td><td>'+money(c.db)+'</td><td>'+money(c.storage)+'</td><td>'+money(c.transfer)+'</td><td>'+money(c.rest)+'</td>'+
+        '<td><b>'+money(c.tech)+'</b></td><td>'+(c.team>0?money(c.team):'None yet')+'</td>'+
+        '<td><b>'+money(all)+'</b><span class="mini" title="Technology share of the bill"><i style="width:'+share+'%"></i></span></td>'+
+        '<td>'+(all/u<1?Math.max(1,Math.round(all/u*100))+' cents':'$'+(all/u).toFixed(2))+'</td></tr>';
+    });
+    $('costs').innerHTML=out;
+
+    var dream=s.rate===20,typical=s.rate===3;
+    document.querySelector('[data-preset=dream]').setAttribute('aria-pressed',dream);
+    document.querySelector('[data-preset=typical]').setAttribute('aria-pressed',typical);
+  }
+
+  $('users').value=toSlider(s.users);
+  $('users').addEventListener('input',function(e){s.users=toUsers(+e.target.value);draw();});
+  ids.forEach(function(id){
+    $(id).value=s[id];
+    $(id).addEventListener('input',function(e){s[id]=+e.target.value;draw();});
+  });
+  $('team').addEventListener('change',function(e){s.team=e.target.checked;draw();});
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click',function(){s.rate=b.dataset.preset==='dream'?20:3;$('rate').value=s.rate;draw();});
+  });
+  draw();
+})();}
+</script>
+</body>
+</html>

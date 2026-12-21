@@ -124,10 +124,53 @@ const MEMORY_PHOTOS = [
   },
 ] as const;
 
+// Hidden easter egg: holding Memory 03 for 3.5 seconds opens the MyBibleLens Road to $1M page.
+const SECRET_HOLD_MS = 3_500;
+const SECRET_HOLD_URL = "/road-to-1m/index.html";
+
+function useSecretHold() {
+  const [holding, setHolding] = React.useState(false);
+  const timer = React.useRef<number | null>(null);
+  const start = React.useRef<{ x: number; y: number } | null>(null);
+
+  const cancel = React.useCallback(() => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
+    start.current = null;
+    setHolding(false);
+  }, []);
+
+  React.useEffect(() => cancel, [cancel]);
+
+  const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.button !== 0 || (event.target as HTMLElement).closest("a")) return;
+    start.current = { x: event.clientX, y: event.clientY };
+    setHolding(true);
+    timer.current = window.setTimeout(() => {
+      cancel();
+      window.location.assign(SECRET_HOLD_URL);
+    }, SECRET_HOLD_MS);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (start.current && Math.hypot(event.clientX - start.current.x, event.clientY - start.current.y) > 12) cancel();
+  };
+
+  return {
+    "data-holding": holding ? "true" : undefined,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: cancel,
+    onPointerLeave: cancel,
+    onPointerCancel: cancel,
+    onContextMenu: (event: React.MouseEvent) => event.preventDefault(),
+  };
+}
+
 export function DenzelPage({ onNavigate }: DenzelPageProps) {
   const { t } = useTranslation("founder");
   const mainRef = React.useRef<HTMLElement>(null);
   const [showVerse, setShowVerse] = React.useState(false);
+  const secretHold = useSecretHold();
   const [bioOpener, setBioOpener] = React.useState<HTMLButtonElement | null>(null);
   useHomeMotion(mainRef);
   const turningPoints: readonly ArcStat[] = [
@@ -439,7 +482,12 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
                 const memoryNumber = String(index + 1).padStart(2, "0");
                 const title = t(`memory.photos.${photo.id}.title`);
                 return (
-                  <figure className={pageStyles.memoryCard} key={photo.download} data-reveal>
+                  <figure
+                    className={pageStyles.memoryCard}
+                    key={photo.download}
+                    data-reveal
+                    {...(photo.id === "workspace" ? { ...secretHold, "data-secret-hold": "true" } : {})}
+                  >
                     <div className={pageStyles.memoryFrame}>
                       <img src={photo.src} alt={t(`memory.photos.${photo.id}.alt`)} loading="lazy" decoding="async" />
                       <a

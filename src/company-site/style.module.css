@@ -290,8 +290,10 @@
   touch-action: manipulation;
 }
 .eggButton:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
-.eggButton img { display: block; width: 15px; height: 15px; border-radius: 50%; opacity: 0; transition: opacity 180ms ease; }
-.eggButton:hover img, .eggButton:focus-visible img { opacity: .16; }
+/* The golden egg rests at 8% so it can be found, then pops up on hover or focus. */
+.eggButton img { display: block; width: 15px; height: 15px; border-radius: 50%; opacity: .08; transition: opacity 180ms ease, transform 220ms cubic-bezier(.34, 1.56, .64, 1); }
+.eggButton:hover img, .eggButton:focus-visible img { opacity: .9; transform: scale(1.6); }
+@media (prefers-reduced-motion: reduce) { .eggButton img { transition: opacity 180ms ease; } .eggButton:hover img, .eggButton:focus-visible img { transform: none; } }
 
 .infoArticle { width: min(860px, 100%); margin: 2vh auto 0; }
 .infoHeader { padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
