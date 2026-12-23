@@ -276,7 +276,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
             <img src="/brand/story-buttons/mybiblelens-96.png" alt="" width="24" height="24" decoding="async" />
             <span className={pageStyles.storyLinkText}>
               <strong>{t("coordinates.more.bible")}</strong>
-              <small>{t("coordinates.more.story")}</small>
+              <small>{t("coordinates.more.app")}</small>
             </span>
             <ArrowUpRightIcon />
           </a>
