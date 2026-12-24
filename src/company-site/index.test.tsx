@@ -31,7 +31,7 @@ describe("Expected End public site", () => {
     expect(screen.getByRole("link", { name: "Visit MyBibleLens" })).toHaveAttribute("href", "https://mybiblelens.us/");
     expect(screen.getByRole("link", { name: "Bio for MyBibleLens" })).toHaveAttribute(
       "href",
-      "/mybiblelens-story/"
+      "/mybiblelensstory/"
     );
     const waterCheckArtwork = screen.getByRole("link", { name: "Visit The Water Check" });
     expect(waterCheckArtwork).toHaveAttribute("href", "/thewatercheckpage");
