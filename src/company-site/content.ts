@@ -17,7 +17,7 @@ export const PROJECTS = [
     },
     secondaryAction: {
       label: "Bio",
-      href: "/mybiblelens-story/",
+      href: "/mybiblelensstory/",
     },
     image: "/brand/mybiblelens.png",
     tagline: "The Sanctuary App for Christianity.",
