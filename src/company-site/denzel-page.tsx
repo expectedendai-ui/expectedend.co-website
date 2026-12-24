@@ -272,11 +272,11 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
               <small>{t("coordinates.more.story")}</small>
             </span>
           </button>
-          <a className={`${pageStyles.storyLink} ${pageStyles.storyLinkBible}`} href="https://mybiblelens.us/legal.html#about" target="_blank" rel="noreferrer">
+          <a className={`${pageStyles.storyLink} ${pageStyles.storyLinkBible}`} href="/mybiblelens-story/" target="_blank" rel="noreferrer">
             <img src="/brand/story-buttons/mybiblelens-96.png" alt="" width="24" height="24" decoding="async" />
             <span className={pageStyles.storyLinkText}>
               <strong>{t("coordinates.more.bible")}</strong>
-              <small>{t("coordinates.more.app")}</small>
+              <small>{t("coordinates.more.story")}</small>
             </span>
             <ArrowUpRightIcon />
           </a>
