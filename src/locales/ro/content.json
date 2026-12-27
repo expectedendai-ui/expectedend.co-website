@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Muzică",
       "tagline": "Ascultă ce spune cu adevărat muzica ta.",
-      "badge": "În curând"
+      "badge": "În lucru",
+      "action": "Vizitați Song Decoder"
     },
     "mr-popular": {
       "category": "Jocuri",
-      "tagline": "Jocuri pe care am vrut mereu să le creez, încă din copilărie.",
-      "badge": "În curând"
+      "tagline": "Jocurile pe care nu le-am terminat de creat în copilărie.",
+      "action": "Vizitați Mr. Popular"
     }
   },
   "proof": {

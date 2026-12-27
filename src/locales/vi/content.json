@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Âm nhạc",
       "tagline": "Lắng nghe điều âm nhạc của bạn thực sự muốn nói.",
-      "badge": "Sắp ra mắt"
+      "badge": "Đang thực hiện",
+      "action": "Truy cập Song Decoder"
     },
     "mr-popular": {
       "category": "Trò chơi",
-      "tagline": "Những trò chơi tôi luôn muốn tạo ra từ thuở nhỏ.",
-      "badge": "Sắp ra mắt"
+      "tagline": "Những trò chơi tôi chưa bao giờ làm xong khi còn nhỏ.",
+      "action": "Truy cập Mr. Popular"
     }
   },
   "proof": {

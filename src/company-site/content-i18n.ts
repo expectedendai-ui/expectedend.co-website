@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import type { PROJECTS, ProofItem, SERVICES, UPCOMING_PROJECTS } from "./content";
+import type { PROJECTS, ProofItem, SERVICES } from "./content";
 
 type Project = (typeof PROJECTS)[number];
-type UpcomingProject = (typeof UPCOMING_PROJECTS)[number];
 type Service = (typeof SERVICES)[number];
 
 const slug = (name: string) =>
@@ -34,13 +33,6 @@ export function useContentText() {
     };
   };
 
-  const upcoming = (item: UpcomingProject) => ({
-    ...item,
-    category: text(`projects.${item.artVariant}.category`, item.category),
-    tagline: text(`projects.${item.artVariant}.tagline`, item.tagline),
-    badge: text(`projects.${item.artVariant}.badge`, item.badge),
-  });
-
   const proof = (item: ProofItem): ProofItem => {
     const key = `proof.${slug(item.name)}`;
     return {
@@ -59,5 +51,5 @@ export function useContentText() {
     reasonLabel: text(`services.${number}.interest`, reason),
   });
 
-  return { project, upcoming, proof, service, founderDescription: (english: string) => text("founderDescription", english) };
+  return { project, proof, service, founderDescription: (english: string) => text("founderDescription", english) };
 }

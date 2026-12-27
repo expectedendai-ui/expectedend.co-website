@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Muzik",
       "tagline": "Dengar apa yang sebenarnya dikatakan oleh muzik anda.",
-      "badge": "Akan datang"
+      "badge": "Sedang diusahakan",
+      "action": "Lawati Song Decoder"
     },
     "mr-popular": {
       "category": "Permainan",
-      "tagline": "Permainan yang sentiasa ingin saya cipta sejak kecil.",
-      "badge": "Akan datang"
+      "tagline": "Permainan yang tidak pernah siap saya cipta semasa kecil.",
+      "action": "Lawati Mr. Popular"
     }
   },
   "proof": {

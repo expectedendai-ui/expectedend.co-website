@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "সঙ্গীত",
       "tagline": "আপনার গান আসলে কী বলছে, শুনুন।",
-      "badge": "শিগগিরই আসছে"
+      "badge": "তৈরি হচ্ছে",
+      "action": "Song Decoder দেখুন"
     },
     "mr-popular": {
       "category": "গেম",
-      "tagline": "ছোটবেলা থেকে যে গেমগুলো বানাতে চেয়েছি।",
-      "badge": "শিগগিরই আসছে"
+      "tagline": "ছোটবেলায় যে গেমগুলো বানানো শেষ করা হয়নি।",
+      "action": "Mr. Popular দেখুন"
     }
   },
   "proof": {

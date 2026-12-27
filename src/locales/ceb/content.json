@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Musika",
       "tagline": "Paminawa kung unsa gyud ang gisulti sa imong musika.",
-      "badge": "Hapit na"
+      "badge": "Ginabuhat pa",
+      "action": "Bisitaha ang Song Decoder"
     },
     "mr-popular": {
       "category": "Mga dula",
-      "tagline": "Mga dula nga gusto na nakong buhaton sukad sa bata pa ko.",
-      "badge": "Hapit na"
+      "tagline": "Ang mga dula nga wala nako mahuman og himo sa bata pa ko.",
+      "action": "Bisitaha ang Mr. Popular"
     }
   },
   "proof": {

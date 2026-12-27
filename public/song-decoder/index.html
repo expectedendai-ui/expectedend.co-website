@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>Song Decoder | Expected End</title>
+<meta name="description" content="Pull a record, press play, then find out what your own songs are telling you.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--ink:#FFF3E0;--soft:rgba(255,240,220,.82);--dark:#1c1017;--ease:cubic-bezier(.2,.8,.2,1);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--purple:#5B21B6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1c1017;color:var(--ink);font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+img{display:block;-webkit-user-drag:none}
+#view{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:893px;transform-origin:0 0}
+#room{position:absolute;inset:0;width:1600px;height:893px;object-fit:cover}
+#wall{position:absolute}
+.toggle{position:absolute;top:26px;left:50%;transform:translateX(-50%);display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.toggle button{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:8px 14px}
+.toggle [aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.go{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--purple);color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:6px 16px 6px 7px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.go:hover{background:#3A1078}.go img{width:24px;height:24px}
+
+#strip{position:absolute;top:158px;left:0;right:0;height:250px;overflow:hidden;cursor:grab;touch-action:none;transition:opacity .4s,transform .5s var(--ease),visibility 0s}
+#strip.drag{cursor:grabbing}
+#row{position:absolute;top:42px;left:0;display:flex;gap:9px;transition:transform .7s var(--ease)}
+.drag #row{transition:none}
+.cover{flex:none;width:120px;height:120px;border-radius:4px;cursor:inherit;transition:transform .6s var(--ease),margin .7s var(--ease);box-shadow:0 14px 26px -14px rgba(60,30,90,.6)}
+.cover img{width:100%;height:100%;border-radius:4px;object-fit:cover;pointer-events:none}
+.cover.on{transform:scale(1.3);margin:0 22px}
+#cap{position:absolute;top:194px;left:0;right:0;text-align:center;font-size:10px;line-height:1.5;pointer-events:none}#cap b{display:block;font-weight:600}#cap i{display:block;font-style:normal;color:var(--soft)}
+.out #strip{opacity:0;transform:translateY(18px);visibility:hidden;transition:opacity .4s,transform .5s var(--ease),visibility 0s .4s}
+#hint{position:absolute;left:0;right:0;bottom:98px;text-align:center;font:400 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);transition:opacity .3s}
+.out #hint{opacity:0}
+
+#shelf{position:absolute;left:0;top:669px}
+#shade{position:absolute;top:-5px;height:11px;background:rgba(40,34,70,.42);filter:blur(6px);border-radius:50%}
+.spine{position:absolute;bottom:0;width:17.4px;border-radius:1.5px 1.5px 0 0;transform-origin:50% 100%;transform:rotate(var(--lean));transition:transform .45s var(--ease),filter .3s;box-shadow:inset 1.5px 0 0 rgba(255,255,255,.28),inset -3px 0 4px -1px rgba(0,0,0,.3)}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px) rotate(var(--lean))}
+.spine.up{transform:translateY(-34px) rotate(var(--lean));filter:brightness(.82)}
+.spine .t{position:absolute;left:0;bottom:19px;width:17.4px;height:calc(100% - 24px);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;overflow:hidden;line-height:17.4px;font-size:6.6px;font-weight:800;text-transform:uppercase}
+.spine .t small{font:400 5.2px/17.4px var(--mono);opacity:.75;margin-top:4px;text-transform:none}
+.spine .g{position:absolute;left:5.2px;bottom:6px;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;background:radial-gradient(circle,currentColor 1px,transparent 1.4px)}
+#tip{position:absolute;background:var(--dark);color:#fff;font-size:10px;line-height:1.4;padding:7px 11px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+#tip b{font-weight:600;display:block}#tip span{opacity:.6}#tip.on{opacity:1}
+
+#rec{position:absolute;left:0;top:0;width:260px;height:260px;transform-origin:0 0;visibility:hidden}
+#rec.live{visibility:visible}
+#sleeve{position:absolute;inset:0;transform-origin:0 0;z-index:2;box-shadow:0 34px 50px -22px rgba(30,22,60,.55),0 6px 14px -4px rgba(30,22,60,.25);border-radius:2px}
+#sleeve img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+#disc{position:absolute;left:24px;top:12px;width:236px;height:236px;border-radius:50%;opacity:0;transition:transform .8s var(--ease),opacity 0s .8s;box-shadow:0 18px 30px -14px rgba(20,14,40,.6)}
+.vinyl #disc{transform:translateX(128px);opacity:1;transition:transform .8s var(--ease),opacity 0s}
+#plate{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,.16),transparent 12% 38%,rgba(255,255,255,.12) 50%,transparent 62% 88%,rgba(255,255,255,.16)),repeating-radial-gradient(circle,#0d0d0f 0 1.4px,#1d1d21 1.9px 2.6px);animation:spin 1.8s linear infinite paused}
+.playing #plate{animation-play-state:running}
+#label{position:absolute;inset:81px;border-radius:50%;background:radial-gradient(circle,#0d0d0f 3px,transparent 3.6px),linear-gradient(90deg,transparent 14px,rgba(0,0,0,.28) 14px 26px,transparent 26px) 0 24px/100% 2px no-repeat,var(--label)}
+@keyframes spin{to{transform:rotate(1turn)}}
+#arm{position:absolute;left:412px;top:32px;opacity:0;transform:rotate(-8deg);transition:transform .9s var(--ease),opacity .5s;pointer-events:none;z-index:3}
+.vinyl #arm{opacity:1}.playing #arm{transform:rotate(27deg)}
+#arm svg{position:absolute;left:-12px;top:-12px;overflow:visible}
+
+#title{position:absolute;left:28px;bottom:95px;width:320px;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s var(--ease);pointer-events:none}
+#title p{font:400 9px/1.4 var(--mono)}#tArtist{text-transform:uppercase;letter-spacing:.06em}
+#title h1{font-size:44px;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.04em;margin:8px 0 10px}
+#tMeta{color:var(--soft)}
+#player{position:absolute;right:28px;bottom:95px;width:236px;padding:10px;border-radius:9px;background:rgba(28,16,23,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,243,224,.16);box-shadow:0 16px 30px -18px rgba(40,30,80,.5);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .6s var(--ease),visibility 0s .4s}
+.text #title,.text #player{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.now{display:flex;align-items:center;gap:10px}.now img{width:40px;height:40px;border-radius:3px;object-fit:cover}
+.now div{min-width:0;flex:1;font-size:10px;line-height:1.5}.now p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now p+p{color:var(--soft)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px;flex:none!important}
+.eq i{width:2px;height:100%;background:var(--ink);transform:scaleY(.2);transform-origin:bottom}
+.playing .eq i{animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.4s!important}.eq i:nth-child(3){animation-delay:-.2s!important}.eq i:nth-child(4){animation-delay:-.55s!important}
+@keyframes eq{to{transform:scaleY(1)}}
+.ctl{display:flex;justify-content:center;gap:14px;margin-top:6px}.ctl button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}.ctl button:hover{background:rgba(255,243,224,.14)}
+.ctl svg{width:15px;height:15px;fill:currentColor}#play .pa,.playing #play .pl{display:none}.playing #play .pa{display:block}
+
+.small .toggle{top:18px}.small .go{top:74px}
+.small #title{left:14px;width:58%}.small #title h1{font-size:27px}
+.small #player{right:14px;width:auto;padding:5px 7px}.small .now{display:none}.small .ctl{margin:0;gap:4px}
+/* the Bible: leans in on hover, opens full size on a click or tap */
+#bible{position:absolute;left:687px;top:705px;width:267px;height:192px;transform-origin:50% 90%;transition:transform .5s var(--ease);z-index:4;animation:glow 3.2s ease-in-out infinite}
+#bible img{width:100%;height:100%}
+@media(hover:hover){#bible:hover{transform:scale(1.6)}}
+#bible:focus-visible{transform:scale(1.6)}
+@keyframes glow{50%{filter:drop-shadow(0 0 9px rgba(195,155,255,.85))}}
+#book{margin:auto;width:min(1080px,94vw);height:min(760px,90dvh);border:0;border-radius:14px;padding:12px;overflow:visible;background:#4A2916;color:#2c1c12;box-shadow:0 40px 90px rgba(0,0,0,.6);user-select:text;-webkit-user-select:text}
+#book::backdrop{background:rgba(12,6,18,.72)}
+#book[open]{animation:open .5s var(--ease)}
+@keyframes open{from{transform:translateY(34vh) scale(.24);opacity:.4}}
+#pages{height:100%;overflow:hidden;border-radius:6px;background:#F6E9CF;display:grid;grid-template:100%/1fr 1fr;font:400 18px/1.6 Georgia,"Times New Roman",serif}
+#pages section{padding:38px 44px 48px;overflow:auto;position:relative}#pages section+section{border-left:1px solid #d9c199;box-shadow:inset 22px 0 26px -22px rgba(74,41,22,.45)}
+#pages h2{font-size:26px;text-align:center;margin-bottom:4px}#pages h2+p{text-align:center;font-size:13px;color:#6b4c30;margin-bottom:18px}
+#pages .v{margin-bottom:9px}#pages sup{font:700 11px "DM Sans",sans-serif;color:#6b4c30;margin-right:5px}
+#pages mark{background:#D6B8FF;color:inherit;padding:3px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#pages .note{font:600 14px/1.5 "DM Sans",sans-serif;color:var(--purple);margin:-2px 0 14px}
+/* first visit: the page is still being built */
+#soon{margin:auto;width:min(420px,calc(100vw - 40px));padding:34px 30px 30px;border:0;border-radius:20px;background:#F6E9CF;color:#2c1c12;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#soon::backdrop{background:rgba(12,6,18,.72)}
+#soon h2{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.03em}#soon p{margin:12px 0 24px;font-size:17px;line-height:1.5}
+#soon button{min-height:50px;padding:0 34px;border-radius:12px;background:var(--purple);color:#fff;font-size:17px;font-weight:700}#soon button:hover{background:#3A1078}
+#shut{position:absolute;right:-10px;top:-14px;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;font-size:22px;line-height:1}
+@media(max-width:760px){#pages{display:block;overflow:auto;position:relative}#pages section{padding:30px 22px;overflow:visible;position:static}#pages section+section{border-left:0;border-top:1px solid #d9c199;box-shadow:none}}
+/* the candle, and what happens if you touch it (egg.js) */
+[hidden]{display:none!important}
+#tumble{position:absolute;inset:0;z-index:5;pointer-events:none}
+#tumble.behind{clip-path:path(evenodd,"M-400 -400H2000V1300H-400ZM507 839.5a314 86 0 1 0 628 0a314 86 0 1 0 -628 0Z")} /* the far side of the table */
+#cast{position:absolute;left:604px;top:817px;width:32px;height:11px;border-radius:50%;background:rgba(15,6,2,.6);filter:blur(3px)}
+#candle{pointer-events:auto;position:absolute;left:598px;top:757px;width:44px;height:68px;transform-origin:50% 70%;z-index:5}
+#candle::before{content:"";position:absolute;left:-38px;top:-46px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,80,.5),transparent 66%);pointer-events:none}
+#wax{position:absolute;left:11.500px;bottom:0;width:21px;height:42px;border-radius:3px 3px 10px 10px/3px 3px 4px 4px;overflow:hidden;background:linear-gradient(#FFE9BE,#D2B182)}
+#wax::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(80,42,16,.5),rgba(255,250,230,.25) 38% 52%,rgba(80,42,16,.55))}
+#drips{position:absolute;inset:0;background:radial-gradient(5px 17px at 9px 0,#FFF6DC 88%,transparent),radial-gradient(4px 28px at 25px 0,#FFF1D0 90%,transparent),radial-gradient(3px 12px at 38px 0,#FFF6DC 88%,transparent),radial-gradient(4px 22px at 54px 0,#FFF1D0 90%,transparent),linear-gradient(90deg,transparent 30px,rgba(150,100,50,.3) 31px 33px,transparent 34px);background-size:66px 100%}
+#flame{position:absolute;left:16px;bottom:41px;width:12px;height:25px;transform-origin:50% 100%}
+#flame::before{content:"";position:absolute;inset:0;border-radius:50% 50% 46% 46%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 76%,#fff 12%,#FFE08A 42%,#FF9A3C 74%,rgba(255,110,40,.2));transform-origin:50% 100%;animation:flick 1.300s ease-in-out infinite alternate}
+#candle:hover #flame::before{animation-duration:.3s}
+@keyframes flick{0%{transform:scale(.92,.95) rotate(-3deg)}40%{transform:scale(1,1.080) rotate(2deg)}70%{transform:scale(.88,1) rotate(-1deg)}to{transform:scale(1.040,1.120) rotate(3deg)}}
+#fire{position:absolute;inset:0;width:1600px;height:893px;z-index:3;pointer-events:none}
+#debris{position:absolute;inset:0;z-index:6;pointer-events:none}
+#debris>*{position:absolute;width:120px;height:120px;border-radius:4px;object-fit:cover}
+#debris i{border-radius:50%;background:radial-gradient(circle,#0d0d0f 3px,var(--label) 3.600px 21px,transparent 22px),conic-gradient(from 20deg,rgba(255,255,255,.28),transparent 12% 38%,rgba(255,255,255,.2) 50%,transparent 62% 88%,rgba(255,255,255,.28)),#121214}
+#ruin{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:13vh 20px 0;text-align:center;font-weight:600;font-size:clamp(16px,1.500vw,22px);line-height:1.500;text-shadow:0 2px 14px #000;background:radial-gradient(ellipse at 50% 32%,rgba(10,4,16,.6),transparent 62%);animation:rise .9s var(--ease)}
+#again{font-weight:800;font-size:clamp(62px,13vw,210px);line-height:1;letter-spacing:-.05em;text-transform:uppercase;padding:.08em .1em .12em;background:linear-gradient(#FFF6D8,#FFC34D 34%,#FF6A2B 60%,#D42C8A 80%,#7A35F0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 34px rgba(255,110,50,.55));transition:transform .4s var(--ease)}
+#again:hover{transform:scale(1.040)}
+@keyframes rise{from{opacity:0;transform:scale(1.250)}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="view"><div id="stage">
+  <img id="room" alt="A living room at night: the moon through a window, purple light on a plaster wall, records on a wood ledge and a candle on the table">
+  <div id="wall">
+    <div class="toggle" role="group" aria-label="View"><button id="vWall" aria-pressed="true">Wall</button><button id="vShelf" aria-pressed="false">Shelf</button></div>
+    <a class="go" href="decode.html"><img src="logo.svg" alt="">Decode your own song</a>
+    <div id="strip" role="group" aria-label="Albums"><div id="row"></div><div id="cap" aria-live="polite"><b></b><span></span><i></i></div></div>
+    <p id="hint">Pull a record from the shelf</p>
+    <div id="title" aria-live="polite"><p id="tArtist"></p><h1 id="tName"></h1><p id="tMeta"></p></div>
+  </div>
+  <div id="shelf"><div id="shade"></div></div>
+  <div id="rec">
+    <button id="disc" aria-label="Play record" disabled><div id="plate"><div id="label"></div></div></button>
+    <button id="sleeve" aria-label="Put the record back"><img id="sleeveImg" alt=""></button>
+    <div id="arm" aria-hidden="true"><svg width="24" height="140" viewBox="0 0 24 140"><path d="M12 12v112" stroke="#D9B98A" stroke-width="2.4"/><circle cx="12" cy="12" r="11" fill="#D9B98A"/><circle cx="12" cy="12" r="4" fill="#1c1017" opacity=".6"/><rect x="8" y="118" width="8" height="18" rx="1.500" fill="#D9B98A" transform="rotate(20 12 122)"/></svg></div>
+  </div>
+  <div id="wall2" style="position:absolute;pointer-events:none"><div id="player" style="pointer-events:auto" role="group" aria-label="Player">
+    <div class="now"><img id="pImg" alt=""><div><p id="pName"></p><p id="pTrack"></p></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="ctl"><button id="prev" aria-label="Previous record"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button><button id="play" aria-label="Play"><svg class="pl" viewBox="0 0 16 16"><path d="M3 1.500v13L14 8z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg></button><button id="next" aria-label="Next record"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button></div>
+  </div></div>
+  <div id="tip"><b></b><span></span></div>
+  <canvas id="fire" width="1120" height="625" hidden aria-hidden="true"></canvas><div id="debris" aria-hidden="true"></div>
+  <div id="tumble"><i id="cast"></i><button id="candle" aria-label="A lit candle. Better not touch it."><i id="wax"><i id="drips"></i></i><i id="flame"></i></button></div>
+  <button id="bible" aria-label="Open the Bible to 1 Samuel 16 and Proverbs 4" aria-haspopup="dialog"><img src="bible.webp" alt=""></button>
+</div></main>
+<div id="ruin" role="alertdialog" aria-labelledby="again" aria-describedby="gone" hidden><p>Well. That escalated.</p><button id="again">Try again</button><p id="gone">44 records, gone.<br>The Bible didn’t get a scratch.</p></div>
+<dialog id="book" aria-label="The Bible, 1 Samuel 16 and Proverbs 4"><div id="pages"></div><button id="shut" aria-label="Close the Bible">&times;</button></dialog>
+<dialog id="soon" aria-labelledby="soonT" aria-describedby="soonP"><h2 id="soonT">Not finished yet</h2><p id="soonP">I'm still building Song Decoder, and the albums here are made up for now. Come in and look around.</p><form method="dialog"><button>Got it</button></form></dialog>
+<script type="module">
+import { ROOM, ART, SHELF, light, tone } from './wall.data.js';
+import { candle } from './egg.js';
+const $ = id => document.getElementById(id), stage = $('stage');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PITCH = 18.3, FOOT = 669;
+$('room').src = ROOM;
+
+/* ---- layout: everything lives on a 1600 x 893 canvas that covers the window ---- */
+let S = 1, W = {}, small = false, first = 0, shown = 44, shelfX = 420, focus = 5, cur = -1, k = 1, gx = 0, gy = 0;
+const height = i => 101 + (i * 37 + 11) % 11, lean = i => ((i * 53 + 7) % 35 - 17) / 20;
+const spines = SHELF.map((a, i) => {
+  const b = document.createElement('button'), t = document.createElement('span'), s = document.createElement('small'), g = document.createElement('span');
+  b.className = 'spine'; b.setAttribute('aria-label', `${a.title} by ${a.artist}`);
+  b.style.cssText = `height:${height(i)}px;background-color:${a.color};color:${light(a.color) ? '#17181c' : '#f6f3ec'};--lean:${lean(i)}deg`;
+  t.className = 't'; t.textContent = a.title; s.textContent = a.artist; t.append(s); g.className = 'g'; b.append(t, g);
+  b.onclick = () => { tip(-1); pull(i); };
+  b.onpointerenter = () => tip(i); b.onfocus = () => b.matches(':focus-visible') && tip(i);
+  b.onpointerleave = b.onblur = () => tip(-1);
+  $('shelf').append(b); return b;
+});
+const spineX = i => shelfX + (i - first) * PITCH;
+function placeShelf() {
+  spines.forEach((b, i) => { b.hidden = i < first || i >= first + shown; b.style.left = spineX(i) + 'px'; });
+  $('shade').style.left = shelfX - 4 + 'px'; $('shade').style.width = shown * PITCH + 8 + 'px';
+}
+function layout() {
+  const vw = $('view').clientWidth, vh = $('view').clientHeight; S = Math.max(vw / 1600, vh / 893);
+  const L = (vw - 1600 * S) / 2, T = (vh - 893 * S) / 2;
+  stage.style.transform = `translate(${L}px,${T}px) scale(${S})`;
+  const x0 = Math.max(240, -L / S + 8), x1 = Math.min(1265, (vw - L) / S - 8), y0 = Math.max(62, -T / S + 8);
+  W = { x: x0, y: y0, w: x1 - x0, cx: (x0 + x1) / 2 }; small = W.w < 700; stage.classList.toggle('small', small);
+  for (const id of ['wall', 'wall2']) Object.assign($(id).style, { left: x0 + 'px', top: y0 + 'px', width: W.w + 'px', height: 640 - y0 + 'px' });
+  const a = Math.max(420, x0), b = Math.min(1226, x1);
+  shown = Math.min(44, Math.floor((b - a) / PITCH + .01)); shelfX = shown === 44 ? 420 : a + (b - a - shown * PITCH) / 2;
+  first = clamp(first, 0, 44 - shown); if (cur >= 0) reveal(cur);
+  placeShelf();
+  // sleeve + disc + arm need 438 px side by side; narrow walls shrink the group and centre it
+  k = small ? Math.min(1, (W.w - 8) / 438) : 1; gx = small ? W.cx - 219 * k : W.cx - 160; gy = y0 + 143;
+  $('rec').style.transform = `translate(${gx}px,${gy}px) scale(${k})`;
+  slide(); fit();
+}
+const reveal = i => { if (i < first || i >= first + shown) first = clamp(i - (shown >> 1), 0, 44 - shown); };
+function tip(i) {
+  $('tip').classList.toggle('on', i >= 0 && i !== cur); if (i < 0) return;
+  $('tip').firstChild.textContent = SHELF[i].title; $('tip').lastChild.textContent = SHELF[i].artist;
+  const half = $('tip').offsetWidth / 2;
+  $('tip').style.left = clamp(spineX(i) + 8.7, W.x + half, W.x + W.w - half) + 'px'; $('tip').style.top = FOOT - height(i) - 20 + 'px';
+}
+
+/* ---- cover row ---- */
+const covers = ART.map((a, i) => {
+  const b = document.createElement('button'), m = document.createElement('img');
+  b.className = 'cover'; b.setAttribute('aria-label', `${a.title} by ${a.artist}`); m.src = a.cover; m.alt = ''; b.append(m);
+  b.onclick = () => { if (moved) return; i === focus ? pull(SHELF.indexOf(a)) : setFocus(i); };
+  b.onfocus = () => { if (b.matches(':focus-visible') && i !== focus) setFocus(i); };
+  $('row').append(b); return b;
+});
+const slide = (dx = 0) => { $('row').style.transform = `translateX(${W.w / 2 - (focus * 129 + 82) + dx}px)`; };
+function setFocus(i) {
+  focus = clamp(i, 0, 11); covers.forEach((c, j) => c.classList.toggle('on', j === focus));
+  const [b, s, y] = $('cap').children, a = ART[focus]; b.textContent = a.artist; s.textContent = a.title; y.textContent = a.year; slide();
+}
+let grab = null, moved = false;
+$('strip').onpointerdown = e => { if (e.button) return; grab = e.clientX; moved = false; };
+addEventListener('pointermove', e => {
+  if (grab === null) return; const dx = (e.clientX - grab) / S;
+  if (Math.abs(dx) > 5) moved = true;
+  if (moved) { $('strip').classList.add('drag'); slide(dx); }
+});
+const drop = e => {
+  if (grab === null) return; const dx = (e.clientX - grab) / S; grab = null; $('strip').classList.remove('drag');
+  if (moved) setFocus(focus - Math.round(dx / 129));
+};
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+// one step per gesture: the wheel has to go quiet before it counts again
+let quiet; $('strip').addEventListener('wheel', e => {
+  e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (!quiet && d) setFocus(focus + Math.sign(d));
+  clearTimeout(quiet); quiet = setTimeout(() => { quiet = 0; }, 140);
+}, { passive: false });
+
+/* ---- pulling a record ---- */
+let run = 0, fold;
+function box(i, lift = 0) { return { x: (spineX(i) - gx) / k, y: (FOOT - height(i) - lift - gy) / k, sx: 17.4 / 260 / k, sy: height(i) / 260 / k }; }
+function unfold(i, back) {
+  const b = box(i, back ? 34 : 0), at = (x, y, sx, sy, l) => ({ transform: `translate(${x}px,${y}px) scale(${sx},${sy})`, filter: `brightness(${l})` });
+  const frames = [at(b.x, b.y, b.sx, b.sy, .7), { ...at(b.x * .55 + 50, b.y * .22, .26, .84, .88), offset: .45 }, at(0, 0, 1, 1, 1)];
+  fold?.cancel();
+  fold = $('sleeve').animate(frames, { duration: still.matches ? 0 : back ? 520 : 820, easing: 'cubic-bezier(.3,.7,.2,1)', direction: back ? 'reverse' : 'normal', fill: 'both' });
+  return fold.finished.catch(() => {});
+}
+function fit() { // long one-word titles shrink rather than run under the sleeve
+  if (cur < 0) return; const h = $('tName'); h.style.fontSize = '';
+  const over = h.scrollWidth / $('title').clientWidth; if (over > 1) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) / over + 'px';
+}
+async function pull(i) {
+  if (i === cur) return;
+  const me = ++run, a = SHELF[i]; stop();
+  spines[cur]?.classList.remove('up'); cur = i; reveal(i); placeShelf();
+  stage.classList.remove('vinyl', 'text'); stage.classList.add('out'); $('disc').disabled = true; $('disc').style.transition = 'none';
+  $('vWall').setAttribute('aria-pressed', false); $('vShelf').setAttribute('aria-pressed', true);
+  spines[i].classList.add('up'); $('sleeveImg').src = a.cover; $('pImg').src = a.cover; $('label').style.setProperty('--label', tone(a.color));
+  $('rec').classList.add('live');
+  const art = ART.indexOf(a); if (art >= 0) setFocus(art);
+  await unfold(i); if (me !== run) return;
+  $('disc').style.transition = ''; $('disc').disabled = false; $('disc').offsetWidth;
+  $('tArtist').textContent = a.artist; $('tName').textContent = a.title; $('tMeta').textContent = `${a.grade} · LP · ${a.year}`;
+  $('pName').textContent = `${a.title} · ${a.artist}`; $('pTrack').textContent = a.track; fit();
+  stage.classList.add('vinyl', 'text'); $('disc').focus({ preventScroll: true });
+}
+async function putBack() {
+  if (cur < 0) return;
+  const me = ++run, i = cur; stop(); stage.classList.remove('vinyl', 'text'); $('disc').disabled = true;
+  $('vWall').setAttribute('aria-pressed', true); $('vShelf').setAttribute('aria-pressed', false);
+  await wait(220); if (me !== run) return;
+  await unfold(i, true); if (me !== run) return;
+  $('rec').classList.remove('live'); spines[i].classList.remove('up'); cur = -1; stage.classList.remove('out');
+  if (document.activeElement === document.body) spines[i].focus({ preventScroll: true });
+}
+const step = d => pull(first + (cur - first + d + shown) % shown);
+$('sleeve').onclick = $('vWall').onclick = putBack;
+$('vShelf').onclick = () => { if (cur < 0) pull(SHELF.indexOf(ART[focus])); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('disc').onclick = $('play').onclick = toggle;
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || $('book').open || $('soon').open || $('view').inert) return;
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (d) { e.preventDefault(); cur >= 0 ? step(d) : setFocus(focus + d); }
+  else if (e.key === 'Escape') putBack();
+  else if (e.key === ' ' && cur >= 0 && !e.target.closest('button,a')) { e.preventDefault(); toggle(); } // a focused button handles its own Space
+});
+
+/* ---- sound: crackle, a three-note pad and a plucked arpeggio, all generated ---- */
+let ac, live = null;
+const audio = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+function toggle() { if (live) stop(); else if (stage.classList.contains('vinyl')) start(cur); }
+function stop() {
+  stage.classList.remove('playing'); $('disc').setAttribute('aria-label', 'Play record'); $('play').setAttribute('aria-label', 'Play');
+  if (!live) return; const { out, nodes, timer } = live, t = ac.currentTime; live = null; clearInterval(timer);
+  out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + .25);
+  setTimeout(() => { nodes.forEach(n => n.stop()); out.disconnect(); }, 300);
+}
+function start(i) {
+  audio();
+  const out = ac.createGain(), t0 = ac.currentTime, nodes = [];
+  out.gain.setValueAtTime(0, t0); out.gain.linearRampToValueAtTime(.8, t0 + 1.2); out.connect(ac.destination);
+  const buf = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = buf.getChannelData(0);
+  for (let n = 0; n < d.length; n++) d[n] = (Math.random() * 2 - 1) * (Math.random() < .0004 ? .9 : .012);
+  const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), cg = ac.createGain();
+  src.buffer = buf; src.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = .5; cg.gain.value = .22;
+  src.connect(bp).connect(cg).connect(out); src.start(); nodes.push(src);
+  const root = 110 * 2 ** (i * 5 % 12 / 12), scale = [0, 3, 5, 7, 10, 12], note = s => root * 2 ** (s / 12);
+  for (const s of [0, 7, 15]) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = note(s); g.gain.value = .045; o.connect(g).connect(out); o.start(); nodes.push(o); }
+  const beat = 60 / (76 + i * 7 % 40) / 2, jump = [1, 5, 2, 4, 3][i % 5]; let n = 0, next = t0 + .3;
+  const plan = () => { while (next < ac.currentTime + .4) {
+    if ((n * 3 + i) % 8 !== 0) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = note(12 + scale[(n * jump + i + (n >> 3)) % 6]);
+      g.gain.setValueAtTime(0, next); g.gain.linearRampToValueAtTime(.13, next + .008); g.gain.exponentialRampToValueAtTime(.0005, next + .7); o.connect(g).connect(out); o.start(next); o.stop(next + .75); }
+    n++; next += beat; } };
+  live = { out, nodes, timer: setInterval(plan, 100) }; plan();
+  stage.classList.add('playing'); $('disc').setAttribute('aria-label', 'Pause record'); $('play').setAttribute('aria-label', 'Pause');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+/* ---- the Bible: verses.txt holds the King James text, one verse a line; verse 23 is marked on both pages ---- */
+const verses = fetch('verses.txt').then(r => { if (!r.ok) throw r.status; return r.text(); }).then(t => {
+  for (const [book, ch] of [['1 Samuel', 16], ['Proverbs', 4]]) {
+    const s = document.createElement('section'); s.tabIndex = 0; s.innerHTML = `<h2>${book} ${ch}</h2><p>King James Version</p>`;
+    for (const line of t.trim().split('\n')) {
+      const [, b, v, words] = line.match(/^(.+?) \d+:(\d+) (.+)$/); if (b !== book) continue;
+      const p = document.createElement('p'), n = document.createElement('sup'), w = document.createElement(v === '23' ? 'mark' : 'span');
+      p.className = 'v'; n.textContent = v; w.textContent = words; p.append(n, w); s.append(p);
+    }
+    if (book === 'Proverbs') s.querySelector('mark').parentNode.insertAdjacentHTML('afterend', '<p class="note">Note: “keep” here means guard.</p>');
+    $('pages').append(s);
+  }
+}).catch(() => { $('pages').textContent = 'The page did not load. Refresh and open the Bible again.'; });
+$('bible').onclick = async () => {
+  $('book').showModal(); await verses;
+  for (const m of [...$('pages').querySelectorAll('mark')].reverse()) m.offsetParent.scrollTop = m.offsetTop - m.offsetParent.clientHeight / 2; // phones share one scroll: end on the first
+};
+$('shut').onclick = () => $('book').close();
+$('book').onclick = e => { if (e.target === $('book')) $('book').close(); };
+
+// once per visit, so coming back from the decoder page doesn't show it again
+if (!sessionStorage.soon) { $('soon').showModal(); $('soon').onclose = () => { sessionStorage.soon = 1; }; }
+
+candle({ $, spines, covers, still, audio, stop });
+layout(); setFocus(5); addEventListener('resize', layout); document.fonts.ready.then(fit);
+</script>
+</body>
+</html>

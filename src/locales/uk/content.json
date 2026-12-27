@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Музика",
       "tagline": "Почуйте, що насправді каже ваша музика.",
-      "badge": "Скоро"
+      "badge": "У роботі",
+      "action": "Перейти до Song Decoder"
     },
     "mr-popular": {
       "category": "Ігри",
-      "tagline": "Ігри, про створення яких я мрію з дитинства.",
-      "badge": "Скоро"
+      "tagline": "Ігри, які я так і не доробив у дитинстві.",
+      "action": "Перейти до Mr. Popular"
     }
   },
   "proof": {

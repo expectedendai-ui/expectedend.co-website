@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Orin",
       "tagline": "Gbọ́ ohun tí orin rẹ ń sọ ní tòótọ́.",
-      "badge": "Ó ń bọ̀ láìpẹ́"
+      "badge": "A ń ṣiṣẹ́ lórí rẹ̀",
+      "action": "Ṣàbẹ̀wò sí Song Decoder"
     },
     "mr-popular": {
       "category": "Eré",
-      "tagline": "Àwọn eré tí mo ti ń fẹ́ ṣe láti ìgbà èwe mi.",
-      "badge": "Ó ń bọ̀ láìpẹ́"
+      "tagline": "Àwọn eré tí mi ò parí ṣíṣe rí nígbà tí mo wà ní ọmọdé.",
+      "action": "Ṣàbẹ̀wò sí Mr. Popular"
     }
   },
   "proof": {

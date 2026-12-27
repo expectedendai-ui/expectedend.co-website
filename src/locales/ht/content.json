@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Mizik",
       "tagline": "Tande sa mizik ou ap di tout bon.",
-      "badge": "Ap vini byento"
+      "badge": "N ap travay sou li",
+      "action": "Vizite Song Decoder"
     },
     "mr-popular": {
       "category": "Jwèt",
-      "tagline": "Jwèt mwen te toujou vle kreye depi m timoun.",
-      "badge": "Ap vini byento"
+      "tagline": "Jwèt mwen pa t janm fin kreye lè m te timoun.",
+      "action": "Vizite Mr. Popular"
     }
   },
   "proof": {

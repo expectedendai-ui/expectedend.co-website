@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mr. Popular: Big Wave</title>
+<meta name="description" content="Ride a jet ski up a giant wave, by day, at sunrise or under a purple night.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2f4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b2f4a'/%3E%3Cpath d='M5 22c5 0 6-13 14-13 5 0 7 4 6 7-2-2-6-2-6 2 0 3 4 4 8 4z' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/style.css">
+<script>
+// if the 3D can't start (old device, blocked file), show the words instead of a blank blue screen
+for (const n of ['error', 'unhandledrejection']) addEventListener(n, () => { const c = document.documentElement.classList; if (!c.contains('ready')) c.add('ready', 'failed'); }, true);
+</script>
+<script type="importmap">{"imports":{"three":"../shared/three/three.module.min.js","three/addons/":"../shared/three/"}}</script>
+</head>
+<body>
+<canvas id="sea" tabindex="-1" aria-label="Mr. Popular on a jet ski racing along a giant breaking wave"></canvas>
+<div id="ui">
+  <header id="nav">
+    <div class="mark">Mr. Popular</div>
+    <nav aria-label="Main"><ul class="links">
+      <li><a href="../">Games</a></li>
+      <li><button aria-controls="spots" aria-expanded="false">Spots</button></li>
+      <li><button aria-controls="time" aria-expanded="false">Time</button></li>
+      <li><button aria-controls="crew" aria-expanded="false">Crew</button></li>
+    </ul></nav>
+  </header>
+  <main id="title">
+    <button id="play">Play <svg viewBox="0 0 22 26" fill="currentColor" aria-hidden="true"><path d="M0 1.2v23.6c0 .9 1 1.5 1.8 1L21.3 14a1.2 1.2 0 0 0 0-2L1.8.2C1-.3 0 .3 0 1.2z"/></svg></button>
+  </main>
+  <div class="panel" id="spots" role="group" aria-label="Spots" inert>
+    <button data-spot="bar" aria-pressed="false">Sand Bar <small>9 m wave</small></button>
+    <button data-spot="reef" aria-pressed="true">Long Reef <small>13 m wave</small></button>
+    <button data-spot="outer" aria-pressed="false">Outer Edge <small>17 m wave</small></button>
+  </div>
+  <div class="panel" id="time" role="group" aria-label="Time of day" inert></div>
+  <div class="panel" id="crew" role="group" aria-label="Crew colors" inert></div>
+</div>
+<button id="back" inert><svg viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 3 9l7 7"/></svg>Back</button>
+<div id="hint" aria-live="polite"><span class="keys"><kbd>←</kbd><kbd>→</kbd> Steer</span><span class="keys"><kbd>↑</kbd> Throttle</span><span class="drag">← Drag to steer →</span></div>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeRig, mixPose, SKI_SCALE } from '../shared/rider.js';
+import { menus } from '../shared/kit.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const SKY = '../shared/pics/sky.webp';
+const COAST = '../shared/pics/coast.webp';
+const RIDER = '../shared/rider.glb';
+const JET_SKI = '../shared/jetski.glb';
+const cutout = u => new T.ImageLoader().loadAsync(u).then(img => { // the coast strip, with its magenta background keyed out
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 290; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, -700); const d = x.getImageData(0, 0, 2048, 290), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const k = Math.min(p[i], p[i + 2]) - p[i + 1], a = Math.min(1, Math.max(0, (k - 15) / 67)); p[i + 3] = 255 * (1 - a * a * (3 - 2 * a)); if (k > 0) { p[i] -= k; p[i + 2] -= k; } }
+  x.putImageData(d, 0, 0); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+});
+
+const waveModule = (() => {
+// A train of waves. Each wave is one closed cross-section that morphs from open face to barrel to whitewater;
+// the sections sit end to end, `SPAN` wave heights apart, and the rider drives through one after the other.
+// The same numbers drive the GPU mesh and the CPU ride physics.
+
+// 19 matching points per pose, from the back of the wave over the lip to the flat water in front (x, y in wave heights)
+const POSES = [
+  [[-6.25,0],[-3.7,.04],[-2.6,.2],[-1.5,.58],[-.8,.86],[-.35,.97],[-.2,.99],[-.09,.985],[0,.965],[.05,.93],[.1,.88],[.17,.79],[.28,.63],[.46,.41],[.76,.19],[1.2,.04],[1.95,-.02],[3.1,0],[6.25,0]],
+  [[-6.25,0],[-3.7,.04],[-2.4,.2],[-1.35,.6],[-.68,.89],[-.22,1],[0,1.01],[.2,.96],[.38,.84],[.27,.86],[.1,.85],[0,.76],[-.02,.58],[.1,.33],[.4,.1],[.9,-.03],[1.75,-.02],[3.1,0],[6.25,0]],
+  [[-6.25,0],[-3.7,.04],[-2.3,.19],[-1.3,.57],[-.66,.86],[-.16,.99],[.26,.96],[.72,.7],[1,.05],[.88,.26],[.62,.62],[.22,.82],[-.12,.68],[-.16,.37],[.08,.08],[.5,-.04],[1.4,-.02],[3.1,0],[6.25,0]],
+  [[-6.25,0],[-3.7,.03],[-2.3,.15],[-1.35,.4],[-.75,.6],[-.2,.69],[.3,.62],[.76,.42],[1.08,.08],[.98,.1],[.82,.14],[.55,.16],[.3,.12],[.34,.03],[.55,-.04],[.95,-.05],[1.6,-.02],[3.1,0],[6.25,0]],
+  [[-6.25,0],[-3.7,.02],[-2.3,.07],[-1.35,.15],[-.75,.21],[-.2,.24],[.3,.22],[.76,.15],[1.1,.02],[1.02,.03],[.9,.04],[.7,.04],[.5,.02],[.55,-.02],[.75,-.05],[1.05,-.05],[1.65,-.02],[3.1,0],[6.25,0]],
+];
+const NP = 128, NR = 64, LAST = 18;
+const SPAN = 12.5, ARC = 14;
+const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+const at = (arr, i) => arr[Math.max(0, Math.min(arr.length - 1, i))];
+const DATA = new Float32Array(NP * NR * 4);
+for (let r = 0; r < NR; r++) {
+  const s = r / (NR - 1) * 4, i = Math.min(3, s | 0), f = s - i;
+  const pts = POSES[0].map((_, k) => [0, 1].map(c => cr(at(POSES, i - 1)[k][c], POSES[i][k][c], at(POSES, i + 1)[k][c], at(POSES, i + 2)[k][c], f)));
+  const row = [];
+  for (let n = 0; n < NP; n++) {
+    const u = n / (NP - 1) * LAST, k = Math.min(LAST - 1, u | 0), g = u - k;
+    row.push([0, 1].map(c => cr(at(pts, k - 1)[c], pts[k][c], pts[k + 1][c], at(pts, k + 2)[c], g)));
+  }
+  // arc length, zero at the trough, growing up the face and over the crest
+  const arc = [0]; for (let n = 1; n < NP; n++) arc[n] = arc[n - 1] + Math.hypot(row[n][0] - row[n - 1][0], row[n][1] - row[n - 1][1]);
+  const z = arc[Math.round(15 / LAST * (NP - 1))];
+  // both ends are stretched to one common length, so the water pattern runs on from one wave into the next
+  const F = -4.7, e0 = F - (z - arc[NP - 1]), e1 = F + ARC - z;
+  row.forEach((q, n) => { const u = n / (NP - 1) * LAST; DATA.set([q[0], q[1], z - arc[n] + e0 * ss(15, 18, u) + e1 * (1 - ss(0, 4, u)), 0], (r * NP + n) * 4); });
+}
+const profileTexture = new T.DataTexture(DATA, NP, NR, T.RGBAFormat, T.FloatType);
+profileTexture.minFilter = profileTexture.magFilter = T.NearestFilter; profileTexture.needsUpdate = true;
+
+// the waves around the rider: index 0 is the one being ridden, 1-3 are still coming, -1 has passed
+// g height, gs steepness, side/cap where and how far it breaks, sh/shs shoulder and its side, ph shape
+const TILES = [-1, 0, 1, 2, 3].map(j => ({ j, x: 0, arc: 0, g: 1, gs: 1, side: 1, cap: 4, sh: 0, shs: 1, ph: 0, u: { uWa: { value: new T.Vector4(1, 1, 1, 4) }, uWb: { value: new T.Vector4(0, 1, 0, 0) }, uX: { value: 0 }, uArc: { value: 0 } } }));
+const tile = j => TILES[Math.max(-1, Math.min(3, j)) + 1];
+const stageAt = (w, zr, rz, t) => { const a = -zr * w.side + wobble(zr + rz, t); return Math.min(w.cap, .4 * ss(-70, 5, a) + .6 * ss(2, 34, a) + ss(22, 60, a) + ss(56, 96, a) + ss(84, 128, a)) * w.gs; };
+const ampAt = (w, zr, rz) => { const q = zr + rz; return w.g * (1 - w.sh * ss(15, 210, -zr * w.shs)) * (1 + .13 * Math.sin(q * .01840777 + w.ph * 2.3) + .07 * Math.sin(q * .0368155 + w.ph) + .045 * Math.sin(q * .0859029 - w.ph * 1.3)) * (1 - .5 * ss(400, 1500, Math.abs(zr))); };
+const wobble = (z, t) => 2.6 * Math.sin(z * .0368155 + t * .5) + 1.4 * Math.sin(z * .0859029 - t * .8);
+
+const TW = Math.PI * 2 / 1024;
+const swell = (x, z, t) => .5 * Math.sin((x * 7 + z * 16) * TW + t * .9) + .34 * Math.sin((x * 26 - z * 19) * TW + t * 1.4) + .16 * Math.sin((x * 58 + z * 44) * TW + t * 2.1) + .5 * Math.sin((x * 21 + z * 13) * TW + t * 1.1) + .4 * Math.sin((x * -17 + z * 31) * TW - t * 1.2);
+
+function prof(p, stage, out) { // p 0..1
+  const n = Math.max(0, Math.min(NP - 1.001, p * (NP - 1))), r = Math.max(0, Math.min(NR - 1.001, stage / 4 * (NR - 1)));
+  const n0 = n | 0, r0 = r | 0, fn = n - n0, fr = r - r0, a = (r0 * NP + n0) * 4, b = a + NP * 4;
+  for (let c = 0; c < 3; c++) out[c] = (DATA[a + c] * (1 - fn) + DATA[a + 4 + c] * fn) * (1 - fr) + (DATA[b + c] * (1 - fn) + DATA[b + 4 + c] * fn) * fr;
+  return out;
+}
+
+const WAVE_GLSL = /* glsl */`
+uniform highp sampler2D tP; uniform float uH,uZ,uT,uC,uX,uArc; uniform vec4 uWa,uWb;
+vec3 prof(float p,float st){float n=clamp(p*127.,0.,126.999),r=clamp(st/4.*63.,0.,62.999);ivec2 i=ivec2(n,r);vec2 f=vec2(n,r)-vec2(i);
+ return mix(mix(texelFetch(tP,i,0).xyz,texelFetch(tP,i+ivec2(1,0),0).xyz,f.x),mix(texelFetch(tP,i+ivec2(0,1),0).xyz,texelFetch(tP,i+ivec2(1,1),0).xyz,f.x),f.y);}
+float wob(float z){return 2.6*sin(z*.0368155+uT*.5)+1.4*sin(z*.0859029-uT*.8);}
+float stageAt(float zr){float a=-zr*uWa.z+wob(zr+uZ);return min(uWa.w,.4*smoothstep(-70.,5.,a)+.6*smoothstep(2.,34.,a)+smoothstep(22.,60.,a)+smoothstep(56.,96.,a)+smoothstep(84.,128.,a))*uWa.y;}
+float ampAt(float zr){float q=zr+uZ;return uWa.x*(1.-uWb.x*smoothstep(15.,210.,-zr*uWb.y))*(1.+.13*sin(q*.01840777+uWb.z*2.3)+.07*sin(q*.0368155+uWb.z)+.045*sin(q*.0859029-uWb.z*1.3))*(1.-.5*smoothstep(400.,1500.,abs(zr)));}
+const float TW=6.28318530718/1024.;
+float swell(float x,float z){return .5*sin((x*7.+z*16.)*TW+uT*.9)+.34*sin((x*26.-z*19.)*TW+uT*1.4)+.16*sin((x*58.+z*44.)*TW+uT*2.1)+.5*sin((x*21.+z*13.)*TW+uT*1.1)+.4*sin((x*-17.+z*31.)*TW-uT*1.2);}
+`;
+
+// tileable noise: RG slope, B height, A foam cells
+function noiseTexture(renderer) {
+  const N = 512, R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const h = new Float32Array(N * N), foam = new Float32Array(N * N);
+  let amp = .5;
+  for (let o = 4; o <= 128; o *= 2, amp *= .53) {
+    const g = new Float32Array(o * o).map(() => R() * 2 - 1);
+    for (let y = 0; y < N; y++) { const fy = y / N * o, y0 = fy | 0, v = fy - y0, vv = v * v * (3 - 2 * v), ya = y0 * o, yb = ((y0 + 1) % o) * o;
+      for (let x = 0; x < N; x++) { const fx = x / N * o, x0 = fx | 0, u = fx - x0, uu = u * u * (3 - 2 * u), x1 = (x0 + 1) % o;
+        h[y * N + x] += amp * ((g[ya + x0] * (1 - uu) + g[ya + x1] * uu) * (1 - vv) + (g[yb + x0] * (1 - uu) + g[yb + x1] * uu) * vv); } }
+  }
+  for (const [c, w] of [[14, .62], [31, .38]]) {
+    const px = new Float32Array(c * c).map(R), py = new Float32Array(c * c).map(R);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const wx = h[((y + 90) % N) * N + x] * .5, wy = h[y * N + (x + 170) % N] * .5;
+      const fx = x / N * c + wx + c, fy = y / N * c + wy + c, cx = fx | 0, cy = fy | 0; let a = 9, b = 9;
+      for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const k = ((cy + j) % c) * c + (cx + i) % c, dx = cx + i + px[k] - fx, dy = cy + j + py[k] - fy, d = dx * dx + dy * dy; if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+      foam[y * N + x] += w * (1 - Math.min(1, (Math.sqrt(b) - Math.sqrt(a)) * 2.6));
+    }
+  }
+  const d = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x, sx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], sy = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x];
+    d.set([128 + Math.max(-127, Math.min(127, sx * 900)), 128 + Math.max(-127, Math.min(127, sy * 900)), Math.max(0, Math.min(255, 128 + h[i] * 190)), Math.max(0, Math.min(255, foam[i] * 255))], i * 4);
+  }
+  const t = new T.DataTexture(d, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
+}
+
+function oceanGeometry(near, lite, ahead, behind) { // columns run over the wave, rows along the crest
+  const ps = [], zs = [], nf = near ? (lite ? 84 : 116) : 40, nz = near ? (lite ? 64 : 96) : 30;
+  for (let i = 0; i <= nf; i++) { const t = i / nf; ps.push([t < .12 ? t / .12 * .16 : t < .84 ? .16 + (t - .12) / .72 * .7 : .86 + (t - .84) / .16 * .14, 0]); } // denser on lip and face
+  const ext = [6, 14, 26, 44, 70, 110, 180, 300, 520, 900, 1600, 3200, 6000];
+  const cols = [...(ahead ? ext.map(e => [0, -e]).reverse() : [[0, -2.5]]), ...ps, ...(behind ? ext.map(e => [1, e]) : [[1, 2.5]])];
+  for (let i = -nz; i <= nz; i++) { const t = i / nz; zs.push(-150 * t * (.5 + .5 * t * t)); }
+  const out = [190, 250, 340, 480, 700, 1100, 1900, 3400, 6000]; zs.unshift(...[...out].reverse()); zs.push(...out.map(z => -z));
+  const pos = new Float32Array(cols.length * zs.length * 3), idx = []; let k = 0;
+  for (const z of zs) for (const [p, e] of cols) { pos[k++] = p; pos[k++] = e; pos[k++] = z; }
+  const w = cols.length; for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < w - 1; i++) { const a = j * w + i; idx.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); return g;
+}
+return { prof, stageAt, ampAt, swell, TILES, tile, SPAN, ARC, WAVE_GLSL, profileTexture, noiseTexture, oceanGeometry };
+})();
+
+
+const sceneModule = (() => {
+const { WAVE_GLSL, profileTexture, noiseTexture, oceanGeometry, TILES } = waveModule;
+// Everything that is drawn: ocean, sky, coast, spray, wake, lens drops.
+
+const SUN = new T.Vector3(-.86, .5, -.1).normalize();
+const U = { // shared by every water shader
+  tP: { value: profileTexture }, tN: { value: null }, tSky: { value: null }, uH: { value: 11 }, uZ: { value: 0 }, uT: { value: 0 }, uC: { value: 0 },
+  uSun: { value: SUN }, uShadow: { value: new T.Vector4(0, 0, 0, 0) }, uShadowDir: { value: new T.Vector2(0, -1) }, uCam: { value: new T.Vector3() },
+  uDawn: { value: 0 }, uNight: { value: 0 }, uSunC: { value: new T.Color(1, .82, .55) }, uFoam: { value: new T.Color(1, 1, 1) }, uWat: { value: new T.Color(1, 1, 1) },
+};
+
+const SKY_GLSL = /* glsl */`
+uniform sampler2D tSky; uniform vec3 uSun,uSunC,uFoam,uWat; uniform float uDawn,uNight;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 grade(vec3 c,vec3 d,float el,float blur){float L=dot(c,vec3(.3,.55,.15));
+ vec3 g=mix(mix(vec3(1.,.47,.12),vec3(.92,.22,.2),smoothstep(0.,.15,el)),vec3(.15,.12,.42),smoothstep(.1,.6,el));c=mix(c,g*(.3+1.5*L),uDawn);
+ g=mix(mix(vec3(.5,.1,.46),vec3(.2,.045,.4),smoothstep(0.,.15,el)),vec3(.022,.012,.11),smoothstep(.1,.6,el));c=mix(c,g*(.22+1.3*L),uNight);
+ if(uNight>.01&&blur<.5&&d.y>.03){vec2 s=d.xz/(1.+d.y)*170.,i=floor(s);float r=hs(i);c+=vec3(.85,.8,1.)*step(.98,r)*smoothstep(.42,.04,length(fract(s)-.5))*uNight*(1.-smoothstep(.25,.5,L))*(.6+.4*sin(uT*2.+r*900.));}return c;}
+vec3 skyAt(vec3 d,float blur){float az=atan(d.x,-d.z),el=asin(clamp(d.y,0.,1.));vec2 q=vec2(abs(mod(.16+.86*az+uT*.0012+1.,2.)-1.),clamp(.05+el/.5,.05,.985));
+ vec3 c=textureLod(tSky,q,blur).rgb;c=mix(c,vec3(.02,.125,.36),smoothstep(.2,1.1,el)*.75);c=mix(c,c*vec3(.72,.86,1.04),.6*(1.-smoothstep(0.,.3,el)));
+ c=grade(c,d,el,blur);
+ float s=max(dot(d,uSun),0.);c+=uSunC*(pow(s,1400.)*2.4+pow(s,260.)*.34+pow(s,40.)*.26+pow(s,6.)*.2);return c;}
+`;
+
+function makeOcean(lite) {
+  const mat = w => new T.ShaderMaterial({
+    uniforms: { ...U, ...w.u }, side: T.DoubleSide,
+    vertexShader: `${WAVE_GLSL}
+uniform sampler2D tN; varying vec3 vP,vN,vT;varying vec4 vS;varying vec3 vI;
+vec3 surf(float p,float e,float z,float st,out vec3 q){q=prof(p,st);vec3 r=vec3(q.x*uH+e+uX,q.y*uH*ampAt(z),z);
+ float flatK=1.-smoothstep(.0,.3,q.y);r.y+=swell(r.x+uC,z+uZ)*(.25+.75*flatK);return r;}
+void main(){float p=position.x,e=position.y,z=position.z,st=stageAt(z);vec3 q,q2;vec3 a=surf(p,e,z,st,q);
+ float dp=.004;float s=p>.5?-1.:1.;vec3 tx=e!=0.?vec3(1.,(swell(a.x+uC+1.,z+uZ)-swell(a.x+uC,z+uZ)),0.):(surf(p+dp*s,0.,z,st,q2)-a)*s;
+ vec3 tz=surf(p,e,z+.5,stageAt(z+.5),q2)-a;vec3 n=normalize(cross(tz,tx));
+ float i=p*18.;float ww=smoothstep(2.1,2.8,st)*(1.-smoothstep(3.4,4.,st))*smoothstep(1.,4.,i)*(1.-smoothstep(14.,16.5,i));
+ ww*=1.-.85*smoothstep(6.4,7.4,i)*(1.-smoothstep(9.,10.,i));
+ float cr=smoothstep(3.2,6.2,i)*(1.-smoothstep(9.,11.5,i))*(1.-smoothstep(2.2,2.9,st));if(cr>0.){float h=textureLod(tN,vec2(z+uZ,uT*2.6+uWb.z*9.)/32.,1.).b+textureLod(tN,vec2((z+uZ)/8.,uT*.05),1.).b*.6-.8;cr*=uWa.x;a.y+=h*cr*1.15;a.x+=h*cr*.9;}
+ if(ww>0.){float h=textureLod(tN,vec2(z+uZ,q.z*uH-uT*4.5)/32.,1.).b+textureLod(tN,vec2(z+uZ+uT*3.,q.z*uH)/8.,1.).b*.5;a+=vec3(.35,.94,0.)*(h-.5)*2.2*ww;}
+ vP=a;vN=n;vT=normalize(tx);vS=vec4(z+uZ,q.z*uH-e+uArc,q.y*min(1.,.02+ampAt(z)*1.04),st);vI=vec3(i,e,q.z);
+ gl_Position=projectionMatrix*viewMatrix*vec4(a,1.);}`,
+    fragmentShader: `uniform sampler2D tN;uniform float uH,uZ,uT,uC;uniform vec4 uWa;uniform vec4 uShadow;uniform vec2 uShadowDir;
+varying vec3 vP,vN,vT;varying vec4 vS;varying vec3 vI;${SKY_GLSL}
+void main(){
+ vec2 q=vS.xy;float y=vS.z,st=vS.w,i=vI.x;vec3 V=cameraPosition-vP;float D=length(V);V/=D;
+ float front=smoothstep(7.4,8.6,i),steep=front*smoothstep(.02,.22,y);
+ // ripples: round on the flat, drawn into long streaks up the face
+ vec4 a=texture2D(tN,q/32.+vec2(uT*.006,0.)),b=texture2D(tN,q.yx/8.+vec2(0.,uT*.02)),c=texture2D(tN,q/2.+uT*.03),f1=texture2D(tN,vec2(q.x/8.,q.y/32.)),f2=texture2D(tN,vec2(q.x/4.+.3,q.y/16.));
+ vec2 fl=(a.rg-.5)*1.1+(b.gr-.5)*.95+(c.rg-.5)*.55*(1.-smoothstep(12.,60.,D)),fc=(f1.rg-.5)*vec2(1.15,.4)+(f2.rg-.5)*vec2(.8,.25)+(b.gr-.5)*.22;
+ vec2 sl=mix(fl,fc,steep);sl*=(1.-.72*smoothstep(40.,500.,D))*(1.-.6*steep*smoothstep(18.,100.,D));
+ vec3 gN=normalize(vN);vec3 X=normalize(vT),Z=normalize(cross(X,gN));vec3 N=normalize(gN+X*sl.y*.8*(front>.5?-1.:-1.)-Z*sl.x*.8);
+ if(dot(N,V)<0.)N=normalize(N-2.*dot(N,V)*V*.52);
+ float nv=max(dot(N,V),0.),fr=.02+.98*pow(1.-nv,5.);
+ // body colour: deep at the foot, turquoise where the sun shines through the thin upper wall
+ float n1=a.b*.55+f1.b*.45,pocket=smoothstep(.5,1.7,st)*(1.-smoothstep(2.4,3.,st));
+ vec3 deep=vec3(.0022,.021,.056),mid=vec3(.004,.088,.135),lit=vec3(.008,.27,.27),bright=vec3(.07,.58,.45);
+ float up=smoothstep(-.05,.62,y+(n1-.5)*.55);
+ vec3 col=mix(deep,mid,mix(.42+.5*(fl.x+fl.y),up,steep));
+ float thin=front*smoothstep(.24,.92,y+(n1-.5)*.6);
+ float through=pow(max(dot(-V,normalize(uSun+vec3(0.,-.25,0.))),0.),2.);
+ col=mix(col,lit,thin*(.62+.38*through));col=mix(col,bright,front*smoothstep(.62,1.02,y+(n1-.5)*.75)*(.35+.65*through)*(.6+.4*pocket));
+ col*=1.-.5*steep*(1.-smoothstep(0.,.42,y))*smoothstep(.2,1.,st);col*=1.+steep*clamp((fc.x*1.5+fc.y*1.2)*1.7+(f1.b-.5)*1.5+(f2.b-.5)*.8,-.6,.9)*(1.-.86*smoothstep(14.,95.,D));col*=1.-.42*steep*smoothstep(35.,130.,D);
+ float sunN=max(dot(N,uSun),0.);col+=mid*sunN*.9*(1.-steep)+vec3(.0,.03,.04)*sunN;
+ col*=uWat;col+=uNight*vec3(.05,.2,.34)*thin*thin*(.4+.6*n1); // at night the thin upper wall glows
+ // reflection and glitter
+ vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 sk=skyAt(normalize(R+vec3(0.,.22,0.)),5.);vec3 inside=mix(vec3(.004,.05,.085),vec3(.03,.3,.3),y);
+ sk=mix(sk,inside,steep*smoothstep(.35,-.3,R.x)*.85);col=mix(col,sk,clamp(fr*.72,0.,.62));
+ vec3 Hh=normalize(uSun+V);float gl=pow(max(dot(N,Hh),0.),mix(260.,90.,steep));col+=uSunC*1.05*gl*(.85-.45*steep);
+ // foam
+ vec2 gx=dFdx(q),gy=dFdy(q);
+ float lip=smoothstep(5.,7.,i)*(1.-smoothstep(8.4,10.9+a.b*1.6,i)),spill=(smoothstep(.02,.55,st)*.95+.05)*(1.-.92*smoothstep(2.7,3.5,st));
+ float veil=smoothstep(7.6,8.6,i)*(1.-smoothstep(9.2,13.8,i))*smoothstep(.1,.9,st);
+ float ww=smoothstep(1.95,2.7,st)*(1.-smoothstep(2.8,3.5,st)*.93)*smoothstep(1.5,5.,i)*(1.-smoothstep(16.,17.,i));
+ float hit=smoothstep(1.35,2.,st)*(1.-smoothstep(2.7,3.4,st))*smoothstep(14.8,15.7,i)*(1.-smoothstep(16.6,17.7,i));
+ float core=smoothstep(2.3,2.8,st)*(1.-smoothstep(3.75,3.98,st))*smoothstep(8.6,10.,i)*(1.-smoothstep(15.8,17.,i));
+ float streak=(1.-.7*smoothstep(25.,110.,D))*steep*(.6-.2*smoothstep(.55,.95,y))*smoothstep(.36,.66,texture2D(tN,vec2(q.x/32.,q.y/64.)).b+.05),patches=(1.-steep)*smoothstep(.53,.8,texture2D(tN,q/128.).b*.6+a.b*.4)*.62;
+ float cover=max(max(lip*spill*1.15*smoothstep(.35,.95,uWa.x),veil*.74),max(max(ww,core)*1.5,max(hit*1.2,max(streak,patches))));
+ if(cover>.02){ // foam is only worked out where there is some
+ float fA=textureGrad(tN,vec2(q.x/16.,q.y/32.),gx/vec2(16.,32.),gy/vec2(16.,32.)).a,fB=textureGrad(tN,vec2(q.x/8.+.37,q.y/16.),gx/vec2(8.,16.),gy/vec2(8.,16.)).a,fC=textureGrad(tN,q/8.,gx/8.,gy/8.).a,fD=textureGrad(tN,q/4.+.2,gx/4.,gy/4.).a;
+ float cells=fA*.5+fB*.5,fine=fC*.5+fD*.5;
+ vec4 g4=textureGrad(tN,vec2(q.x/4.+.6,q.y/32.),gx/vec2(4.,32.),gy/vec2(4.,32.));cells=mix(cells,g4.b*.7+f1.b*.45-.1,.68*steep);
+ float grain=mix(mix(cells,fine,.35),cells*.4+fine*.6,1.-steep);
+ float foam=smoothstep(1.02-cover*.95,1.3-cover*.8,grain+.12*(b.b-.5));foam*=smoothstep(0.02,.2,cover);
+ foam=clamp(foam,0.,1.)*mix(1.,.4,streak>cover-.01?1.:0.);
+ float dl=.42+.72*max(dot(normalize(mix(gN,N,.9)),uSun),0.);dl=mix(dl,.62+.3*through,steep*.8);
+ vec3 fcol=mix(vec3(.42,.6,.7),vec3(1.05,.97,.86),clamp(dl,0.,1.))*(.62+.42*fine+.2*b.b);
+ col=mix(col,fcol*uFoam*.92,foam*.94);}
+ // craft shadow
+ vec2 sd=vP.xz-uShadow.xy;float al=dot(sd,uShadowDir),ac=dot(sd,vec2(-uShadowDir.y,uShadowDir.x));float r=uShadow.z;
+ col*=1.-uShadow.w*(1.-smoothstep(.45,1.15,length(vec2(al/(1.5*r),ac/(.75*r)))))*smoothstep(7.,9.,i);
+ // distance
+ if(D>120.){vec3 far=mix(vec3(.03,.16,.29)*uWat,skyAt(normalize(vec3(-V.x,.012,-V.z)),4.),.38);col=mix(col,far,smoothstep(120.,2600.,D)*.86);}
+ gl_FragColor=vec4(col,1.);}`,
+  });
+  const near = oceanGeometry(true, lite), far = oceanGeometry(false, lite), geo = { '-1': oceanGeometry(false, lite, false, true), 0: near, 1: oceanGeometry(true, true), 2: far, 3: oceanGeometry(false, lite, true) };
+  const all = new T.Group(); for (const w of TILES) { const o = new T.Mesh(geo[w.j], mat(w)); o.frustumCulled = false; o.renderOrder = (w.j < 0 ? 4 : w.j) * .01; all.add(o); } return all;
+}
+
+function makeSky() {
+  const m = new T.ShaderMaterial({ uniforms: U, side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w*.999999;}', fragmentShader: `uniform float uT;varying vec3 d;${SKY_GLSL}void main(){gl_FragColor=vec4(skyAt(normalize(d),0.),1.);}` });
+  const o = new T.Mesh(new T.SphereGeometry(100, 32, 16), m); o.frustumCulled = false; o.renderOrder = 1; return o; // after the water, so hidden sky costs nothing
+}
+
+function makeCoast(map, centre, flip) {
+  const g = new T.PlaneGeometry(1250, 177, 24, 1), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const a = centre + flip * p.getX(i) / 1500; p.setXYZ(i, Math.sin(a) * 1500, p.getY(i) + 88 - 13, -Math.cos(a) * 1500); }
+  const m = new T.MeshBasicMaterial({ map, transparent: true, side: T.DoubleSide, toneMapped: false, color: new T.Color(.72, .78, .84) });
+  const o = new T.Mesh(g, m); o.renderOrder = -5; o.frustumCulled = false; return o;
+}
+
+function spriteAtlas() { // left: droplets, right: soft puff
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); let s = 11; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 260; i++) { const a = R() * 6.283, d = Math.pow(R(), .8) * 112, r = .6 + Math.pow(R(), 5) * 5.5 * (1 - d / 150); x.fillStyle = `rgba(255,255,255,${.35 + R() * .6})`; x.beginPath(); x.arc(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, r, 0, 7); x.fill(); }
+  for (let i = 0; i < 90; i++) { const a = R() * 6.283, d = Math.pow(R(), .7) * 58, r = 12 + R() * 44, px = 384 + Math.cos(a) * d, py = 128 + Math.sin(a) * d, g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.11)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(256, 0, 256, 256); }
+  const t = new T.CanvasTexture(c); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; return t;
+}
+const QUAD = () => { const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
+const SPRAY_FRAG = `uniform sampler2D tS;varying vec2 vU;varying vec4 vC;uniform vec3 uFoam;void main(){float a=texture2D(tS,vU).a*vC.a;if(a<.004)discard;gl_FragColor=vec4(vC.rgb*uFoam*a,a);}`;
+const SPRAY_OPTS = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
+let atlas;
+
+// Spray thrown by the craft: simulated on the CPU
+function makeSpray(max) {
+  atlas ||= spriteAtlas(); const g = QUAD(), P = new Float32Array(max * 3), W = new Float32Array(max * 3), D = new Float32Array(max * 4);
+  const aP = new T.InstancedBufferAttribute(P, 3), aW = new T.InstancedBufferAttribute(W, 3), aD = new T.InstancedBufferAttribute(D, 4);[aP, aW, aD].forEach(a => a.setUsage(T.DynamicDrawUsage));
+  g.setAttribute('iP', aP); g.setAttribute('iV', aW); g.setAttribute('iD', aD);
+  const m = new T.ShaderMaterial({ ...SPRAY_OPTS, uniforms: { uFoam: U.uFoam, tS: { value: atlas } }, fragmentShader: SPRAY_FRAG, vertexShader: `attribute vec3 iP,iV;attribute vec4 iD;varying vec2 vU;varying vec4 vC;
+void main(){vec4 c=viewMatrix*vec4(iP,1.);vec3 v=mat3(viewMatrix)*iV;float puff=step(.5,iD.z),sp=length(v.xy);float an=iD.w*6.283;vec2 ax=mix(sp>.01?v.xy/sp:vec2(1.,0.),vec2(cos(an),sin(an)),puff);
+ float st=mix(1.+min(sp*.07,1.5),1.,puff),s=iD.y;vec2 k=ax*position.x*s*st+vec2(-ax.y,ax.x)*position.y*s;c.xy+=k;gl_Position=projectionMatrix*c;vec4 nz=projectionMatrix*vec4(0.,0.,min(c.z+s*(.4+1.7*puff),-.4),1.);gl_Position.z=nz.z/nz.w*gl_Position.w;
+ vU=vec2((position.x*.5+.5)*.5+.5*puff,position.y*.5+.5);float a=iD.x;vC=vec4(mix(vec3(.8,.92,.98),vec3(1.2,1.1,.96),clamp(.55+iV.y*.03+iD.w*.35,0.,1.)),a*mix(.95,.1,puff)*smoothstep(2.2,5.5,-c.z));}` });
+  const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 6; const list = []; let n = 0;
+  for (let i = 0; i < max; i++) list.push({ l: 0 });
+  return {
+    mesh: o,
+    add(x, y, z, vx, vy, vz, size, life, puff) { const q = list[n = (n + 1) % max]; q.x = x; q.y = y; q.z = z; q.vx = vx; q.vy = vy; q.vz = vz; q.s = size; q.l = q.L = life; q.p = puff ? 1 : 0; q.r = Math.random(); },
+    shift(dx) { for (const q of list) q.x += dx; },
+    update(dt, dz, vx) { // dz: how far the rider's frame moved, vx: the rider's speed towards the waves
+      let k = 0; for (const q of list) { if (q.l <= 0) continue; q.l -= dt; if (q.l <= 0) continue; const dr = Math.exp(-dt * (q.p ? 2.2 : .7)); q.vx *= dr; q.vz *= dr; q.vy = q.vy * dr - (q.p ? 1.6 : 15) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt - dz; const t = 1 - q.l / q.L;
+        P[k * 3] = q.x; P[k * 3 + 1] = q.y; P[k * 3 + 2] = q.z; W[k * 3] = q.vx - vx * .25; W[k * 3 + 1] = q.vy; W[k * 3 + 2] = q.vz - dz / Math.max(dt, .001) * .25;
+        D[k * 4] = Math.min(1, t * 14) * Math.pow(1 - t, q.p ? 1.3 : .8); D[k * 4 + 1] = q.s * (1 + t * (q.p ? 2.2 : 1.3)); D[k * 4 + 2] = q.p; D[k * 4 + 3] = q.r; k++; }
+      g.instanceCount = k; aP.needsUpdate = aW.needsUpdate = aD.needsUpdate = true;
+    },
+  };
+}
+
+// Spray off the crest, the throwing lip and the foam ball: computed on the GPU
+function makeCrest(count, w) {
+  atlas ||= spriteAtlas(); const g = QUAD(), S = new Float32Array(count * 4); for (let i = 0; i < S.length; i++) S[i] = Math.random(); g.setAttribute('iS', new T.InstancedBufferAttribute(S, 4)); g.instanceCount = count;
+  const m = new T.ShaderMaterial({ ...SPRAY_OPTS, uniforms: { ...U, ...w.u, tS: { value: atlas } }, fragmentShader: SPRAY_FRAG, vertexShader: `${WAVE_GLSL}attribute vec4 iS;varying vec2 vU;varying vec4 vC;
+float h(float n){return fract(sin(n*91.17)*43758.5453);}
+void main(){float L=.9+iS.y*1.3,ph=uT/L+iS.x*7.,k=floor(ph),t=fract(ph);float r1=h(k+iS.x*131.),r2=h(k*1.7+iS.y*77.),r3=h(k*2.3+iS.z*53.);
+ float age=t*L;float z=(70.-mod(r1*170.+iS.w*13.,170.))*uWa.z;
+ float st=stageAt(z);bool ball=iS.z>.6&&st>1.55;float puff=step(.52,iS.w);
+ float p=ball?mix(5.,8.4,sqrt(r2))/18.:mix(5.6,8.,r2*r2)/18.;vec3 q=prof(p,st);vec3 P=vec3(q.x*uH+uX,q.y*uH*ampAt(z),z);if(ball)P.x+=r3*1.5;
+ vec3 v=ball?vec3(mix(-1.,9.,r2),mix(3.,13.,r3*r3),mix(-4.,4.,r1)):vec3(mix(-7.,-1.,r3)+3.*step(.8,r2),mix(1.5,6.5,r2),mix(1.,6.,r3));
+ float dr=(1.-exp(-1.4*age))/1.4;P+=v*dr;P.y-=mix(5.5,1.,puff)*age*age*(ball?1.3:.6);
+ float amt=ball?.85:(.25+.75*smoothstep(.1,.8,st))*(1.-smoothstep(3.,3.8,st)*.8);amt*=step(r3,.25+amt)*smoothstep(.45,.8,uWa.x);
+ float s=(ball?mix(.7,2.,r1):mix(.4,1.35,r1))*mix(1.,1.45,puff)*(1.+t*1.6)*uH/11.;
+ vec4 c=viewMatrix*vec4(P,1.);float an=iS.w*40.+k;c.xy+=mat2(cos(an),sin(an),-sin(an),cos(an))*position.xy*s;gl_Position=projectionMatrix*c;vec4 nz=projectionMatrix*vec4(0.,0.,min(c.z+s*.8*puff,-.4),1.);gl_Position.z=nz.z/nz.w*gl_Position.w;
+ vU=vec2((position.x*.5+.5)*.5+.5*puff,position.y*.5+.5);float near=smoothstep(3.,9.,-c.z);
+ vC=vec4(mix(vec3(.95,1.03,1.08),vec3(1.25,1.16,1.02),r2*.6+.4),min(1.,t*9.)*pow(1.-t,1.2)*amt*mix(.9,.25,puff)*near);}` });
+  const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 5; return o;
+}
+
+// White trail the hull leaves on the water
+function makeWake(rows, cols) {
+  const g = new T.BufferGeometry(), P = new Float32Array(rows * cols * 3), A = new Float32Array(rows * cols * 4), idx = [];
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) { const a = j * cols + i; idx.push(a, a + 1, a + cols, a + 1, a + cols + 1, a + cols); }
+  const p = new T.BufferAttribute(P, 3), a = new T.BufferAttribute(A, 4);[p, a].forEach(b => b.setUsage(T.DynamicDrawUsage)); g.setAttribute('position', p); g.setAttribute('a', a); g.setIndex(idx);
+  const m = new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -8,
+    vertexShader: 'attribute vec4 a;varying vec4 v;void main(){v=a;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform sampler2D tN;uniform vec3 uFoam;varying vec4 v;void main(){vec2 q=v.xy;float e=abs(v.z),n=texture2D(tN,q/8.).a*.5+texture2D(tN,q/4.+.3).a*.5,b=texture2D(tN,q/2.).b;
+ n=mix(n,b*1.1,.45);float edge=exp(-pow((e-.66)/.22,2.))*.7+exp(-pow(e/.36,2.))*.85;float k=v.w*edge,d=texture2D(tN,q*1.5).a;n=mix(n,d,.3);float f=smoothstep(.84-k*.95,1.36-k*.6,n+.3*(b-.5));float a=f*min(1.,v.w*1.3)*(1.-smoothstep(.86,1.,e));gl_FragColor=vec4(mix(vec3(.62,.78,.84),vec3(1.,.96,.88),b)*uFoam,a*.9);}` });
+  const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 2; return { mesh: o, P, A, rows, cols, done() { p.needsUpdate = a.needsUpdate = true; } };
+}
+
+function makePost() {
+  const drops = Array.from({ length: 16 }, () => new T.Vector4(0, 0, .01, 0));
+  const u = { tD: { value: null }, uA: { value: 1.6 }, uPx: { value: new T.Vector2(1, 1) }, uDrops: { value: drops }, uFlood: { value: 0 } };
+  const m = new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform sampler2D tD;uniform float uA,uFlood;uniform vec2 uPx;uniform vec4 uDrops[16];varying vec2 v;
+void main(){vec2 o=vec2(0.);float sh=0.;for(int i=0;i<16;i++){vec4 d=uDrops[i];if(d.w<.01)continue;vec2 q=(v-d.xy)*vec2(uA,1.);q.y*=q.y>0.?.62:1.;float l=length(q)/d.z;if(l<1.){float k=1.-l*l;o-=q/vec2(uA,1.)*k*1.5*d.w;sh+=(smoothstep(1.,.75,l)*(.16*q.y/d.z-.03))*d.w;}}
+ vec2 p=v+o;vec3 c=texture2D(tD,p).rgb;
+ const vec3 K=vec3(.3,.59,.11);float m=sqrt(dot(c,K)),n1=sqrt(dot(texture2D(tD,p+vec2(-.5,-.5)*uPx).rgb,K)),n2=sqrt(dot(texture2D(tD,p+vec2(.5,-.5)*uPx).rgb,K)),n3=sqrt(dot(texture2D(tD,p+vec2(-.5,.5)*uPx).rgb,K)),n4=sqrt(dot(texture2D(tD,p+vec2(.5,.5)*uPx).rgb,K));
+ float lo=min(m,min(min(n1,n2),min(n3,n4))),hi=max(m,max(max(n1,n2),max(n3,n4)));if(hi-lo>max(.045,hi*.11)){vec2 dr=vec2(-((n1+n2)-(n3+n4)),(n1+n3)-(n2+n4));dr=clamp(dr/(min(abs(dr.x),abs(dr.y))+.015),-6.,6.)*uPx;
+ vec3 q1=.5*(texture2D(tD,p-dr*.1667).rgb+texture2D(tD,p+dr*.1667).rgb),q2=.5*q1+.25*(texture2D(tD,p-dr*.5).rgb+texture2D(tD,p+dr*.5).rgb);float l2=sqrt(dot(q2,K));c=l2<lo||l2>hi?q1:q2;}c*=1.+sh*1.4;c=mix(c,vec3(.86,.92,.95),uFlood*.6);
+ c=max(c,0.);vec3 h=max(c-.72,0.);c=min(c,.72)+.28*(1.-exp(-h/.3));
+ c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c=mix(c,c*c*(3.-2.*c),.22);gl_FragColor=vec4(c,1.);}` });
+  const s = new T.Scene(), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; s.add(q);
+  return { scene: s, cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), u, drops };
+}
+const loadNoise = r => { U.tN.value = noiseTexture(r); };
+return { U, SUN, makeOcean, makeSky, makeCoast, makeSpray, makeCrest, makeWake, makePost, loadNoise };
+})();
+
+(() => {
+const { prof, stageAt, ampAt, swell, TILES, tile, SPAN, ARC } = waveModule;
+const { U, SUN, makeOcean, makeSky, makeCoast, makeSpray, makeCrest, makeWake, makePost, loadNoise } = sceneModule;
+
+const $ = s => document.querySelector(s), root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, lite = touch || Math.min(innerWidth, innerHeight) < 600;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
+
+/* ---------- renderer ---------- */
+const canvas = $('#sea'), R = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = true;
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(58, 1, .3, 9000), post = makePost();
+const target = new T.WebGLRenderTarget(4, 4, { colorSpace: T.SRGBColorSpace }); post.u.tD.value = target.texture;
+let budget = 1.3e6, ratio = 1, W = 1, HH = 1, portrait = false;
+function resize() {
+  W = innerWidth; HH = innerHeight; portrait = W / HH < .9; ratio = Math.max(.6, Math.min(devicePixelRatio || 1, 2, Math.sqrt(budget / (W * HH)))); R.setPixelRatio(ratio); R.setSize(W, HH, false); target.setSize(Math.round(W * ratio), Math.round(HH * ratio));
+  cam.aspect = W / HH; cam.fov = portrait ? 66 : W / HH > 2 ? 50 : 57; cam.updateProjectionMatrix(); post.u.uA.value = W / HH; post.u.uPx.value.set(1 / target.width, 1 / target.height);
+}
+addEventListener('resize', () => { resize(); if (reduced && !playing) draw(); });
+
+/* ---------- world ---------- */
+loadNoise(R);
+const spray = makeSpray(lite ? 900 : 2400), wake = makeWake(90, 5), craft = new T.Group();
+scene.add(makeSky(), makeOcean(lite), wake.mesh, makeCrest(lite ? 450 : 1100, tile(0)), makeCrest(lite ? 450 : 1100, tile(1)), spray.mesh, craft);
+const sunL = new T.DirectionalLight('#ffe2b8', 3.6); sunL.position.copy(SUN).multiplyScalar(10); const fill = new T.DirectionalLight('#ffeeda', 2.1); fill.position.set(3, 4, 6);
+const hemi = new T.HemisphereLight('#a9d2f5', '#1a6a78', 2.3); scene.add(sunL, fill, hemi);
+const MOODS = {
+  day: { dawn: 0, night: 0, sun: [-.86, .5, -.1], sunC: [1, .82, .55], foam: [1, 1, 1], wat: [1, 1, 1], coast: [.72, .78, .84], key: '#ffe2b8', keyI: 3.6, fill: '#ffeeda', fillI: 2.1, sky: '#a9d2f5', gnd: '#1a6a78', hemi: 2.3, env: .55 },
+  sunrise: { dawn: 1, night: 0, sun: [-.93, .2, -.3], sunC: [1.5, .62, .2], foam: [1.08, .8, .72], wat: [1.7, .8, .82], coast: [.8, .42, .42], key: '#ff9d4d', keyI: 4, fill: '#ffb9a0', fillI: 2, sky: '#ffb3a6', gnd: '#5a4a86', hemi: 2, env: .5 },
+  night: { dawn: 0, night: 1, sun: [-.8, .42, -.42], sunC: [.55, .45, 1], foam: [.66, .56, 1.02], wat: [1.7, .34, .95], coast: [.2, .1, .36], key: '#a78bff', keyI: 2.7, fill: '#ff8ae0', fillI: 1.25, sky: '#8a6cff', gnd: '#2a2a80', hemi: 1.9, env: .28 },
+};
+let mood = MOODS.day; const tc = new T.Color(), tv = V();
+function light(dt) { // melts from one time of day to the next
+  const k = 1 - Math.exp(-dt * 1.6), mv = (a, b) => a + (b - a) * k, rgb = (c, a) => c.lerp(tc.setRGB(...a), k), hex = (c, h) => c.lerp(tc.set(h), k);
+  U.uDawn.value = mv(U.uDawn.value, mood.dawn); U.uNight.value = mv(U.uNight.value, mood.night); SUN.lerp(tv.set(...mood.sun).normalize(), k).normalize(); sunL.position.copy(SUN).multiplyScalar(10);
+  rgb(U.uSunC.value, mood.sunC); rgb(U.uFoam.value, mood.foam); rgb(U.uWat.value, mood.wat); for (const c of coasts) rgb(c.material.color, mood.coast);
+  hex(sunL.color, mood.key); hex(fill.color, mood.fill); hex(hemi.color, mood.sky); hex(hemi.groundColor, mood.gnd); sunL.intensity = mv(sunL.intensity, mood.keyI); fill.intensity = mv(fill.intensity, mood.fillI); hemi.intensity = mv(hemi.intensity, mood.hemi); scene.environmentIntensity = mv(scene.environmentIntensity, mood.env);
+}
+const coasts = [], suit = { value: new T.Color() }, hull = { value: new T.Color() };
+const recolour = (m, tint) => { // the yellow panels take the colour of the chosen crew member
+  m.onBeforeCompile = s => { s.uniforms.uTint = tint; s.fragmentShader = 'uniform vec3 uTint;\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ {vec3 c=diffuseColor.rgb;float k=smoothstep(.1,.32,(min(c.r,c.g)-c.b)/max(c.r,.02))*smoothstep(.1,.25,c.r);diffuseColor.rgb=mix(c,uTint*c.r*1.05,k);}`); };
+};
+
+/* ---------- ride physics (metres, seconds) ----------
+   x runs across the waves (they come from -x), z along the crests. The view travels with the rider in z; in x the
+   ridden wave stands still and the rider drives through it, so passing a wave moves everything back by one span. */
+const SPOTS = { reef: 13, bar: 9, outer: 17 };
+let H = 13, Hgoal = 13, playing = false, time = 0, rz = 0, flow = 0, sea = 0, arc0 = 0, count = -1;
+const FIX = 1 / 120, CUR = 7.5, HALF = Math.PI / 2;
+// Eight different rides. Headings: 0 along the crest to the right, 1.57 straight at the wave, 3.14 along it to the left.
+// run + weave (size, speed): the way in · plan: [seconds, heading] turns on the face · up: heading over the top
+// size: wave height · pop: jump height · spin (turns), flip, roll, whip: what happens in the air · side, cap, sh, shs: how the wave breaks
+// low: camera beside the wall instead of behind (view: its angle before and on the face) · far: camera distance
+const RIDES = [
+  { run: .82, weave: .3, beat: 3.4, plan: [[.42, .16]], up: 1.45, size: 1, pop: 1, gas: .75, spin: 1, side: 1, cap: 4, sh: 0, shs: 1, low: 1, view: [.56, .74], far: 0 },
+  { run: 1.5, weave: .9, beat: 2.7, plan: [], up: 1.3, size: 1, pop: 1.1, gas: .8, flip: 1, side: -1, cap: .75, sh: .3, shs: -1, low: 0, far: 1.2 },
+  { run: .8, weave: .35, beat: 2.2, plan: [[.4, .35], [.55, -.42], [.5, .5], [.4, -.25]], up: 1.3, size: 1.08, pop: .95, gas: .95, spin: -1, side: 1, cap: 4, sh: 0, shs: -1, low: .8, view: [.5, .6], far: 1.8 },
+  { run: 1.35, weave: .5, beat: 3.6, plan: [], up: 1.57, size: 1.16, pop: 1.25, gas: 1, whip: 1.25, side: -1, cap: .8, sh: .35, shs: 1, low: 0, far: 3.4 },
+  { run: .9, weave: .6, beat: 3, plan: [[.7, .1]], up: 1.15, size: .95, pop: 1.05, gas: .75, roll: 1, side: 1, cap: .7, sh: .5, shs: 1, low: .5, view: [.8, .95], far: -1 },
+  { run: 1.05, weave: .6, beat: 2.4, plan: [[.35, 1.2], [.75, -.48], [.3, .2]], up: 1.45, size: 1.1, pop: 1.2, gas: .85, spin: 2, side: 1, cap: 4, sh: .1, shs: -1, low: .7, view: [.62, .7], far: .6 },
+  { run: 1.4, weave: .9, beat: 3.3, plan: [], up: 1.05, size: .72, pop: .8, gas: .7, whip: -.8, side: -1, cap: .6, sh: .2, shs: 1, low: 0, far: -1.6 },
+  { run: 1.1, weave: .6, beat: 2.6, plan: [[.5, .15], [.8, 2.95], [.25, 2.3]], up: 1.8, size: 1.04, pop: 1, gas: .8, spin: 1, side: -1, cap: .85, sh: .15, shs: -1, low: .35, view: [.95, 1.25], far: 1 },
+];
+const orders = new Map(), order = c => { // the order of the rides in round c: nothing comes back within three waves
+  if (orders.has(c)) return orders.get(c); const last = c > 0 ? order(c - 1).slice(-3) : []; let o, k = 0;
+  do { o = RIDES.map((_, i) => i).sort((i, j) => hash(c * 31 + k * 5.7 + i * 7.3) - hash(c * 31 + k * 5.7 + j * 7.3)); k++; } while (o.slice(0, 3).some(i => last.includes(i)) && k < 60);
+  if (c === 0) { o.splice(o.indexOf(0), 1); o.unshift(0); } orders.set(c, o); return o;
+};
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, made = new Map();
+function ride(n) { // the nth wave: rides are shuffled in every round, neighbours never match, and the direction swaps from side to side
+  if (made.has(n)) return made.get(n); const N = RIDES.length, c = Math.floor(n / N), i = n - c * N, o = order(c);
+  const r = { ...RIDES[o[i]] }, j = n === 0 ? 0 : 1; r.id = o[i]; r.ph = n === 0 ? 0 : hash(n + .5) * 26; r.weave *= 1 + j * .3 * (hash(n + 9) - .5); r.beat *= 1 + j * .3 * (hash(n + 4) - .5); r.size *= 1 + j * .12 * (hash(n + 2) - .5);
+  r.m = 1; if (Math.abs(n) % 2) { const f = q => Math.PI - q; r.m = -1; r.run = f(r.run); r.up = f(r.up); r.plan = r.plan.map(([t, q]) => [t, f(q)]); r.side *= -1; r.shs *= -1; r.spin = -(r.spin || 0); r.roll = -(r.roll || 0); r.whip = -(r.whip || 0); }
+  made.set(n, r); if (made.size > 40) made.delete(made.keys().next().value); return r;
+}
+const wave = j => ride(count + j);
+const S = { flip: 0, roll: 0, trick: RIDES[0], ex: 0, side: 0, sv: 0, dip: 0, dv: 0, mid: 0, psi: 1.5, v: 26, x: 60, y: 0, air: false, vx: 0, vy: 0, tAir: 0, tRun: 0, spin: 0, spinV: 0, rate: 0, land: 9, w: V(), q: new T.Quaternion(), q0: new T.Quaternion(), p: .97, pose: { ride: 1, climb: 0, tuck: 0, extend: 0, land: 0 } };
+const inp = { left: 0, right: 0, gas: 0, drag: 0, dragging: false };
+const o3 = [0, 0, 0];
+function setWaves() { // every wave rises as it comes closer and sinks once it has passed
+  const L = SPAN * H; for (const w of TILES) {
+    const s = wave(w.j), d = (S.x + w.j * L) * 13 / H; w.x = -w.j * L; w.arc = arc0 + w.j * ARC * H; w.g = (.36 + .64 * (1 - ss(45, 215, d))) * (1 - .55 * ss(20, 135, -d)) * s.size; w.gs = 1 - ss(70, 190, d);
+    w.side = s.side; w.cap = s.cap; w.sh = s.sh; w.shs = s.shs; w.ph = s.ph;
+    w.u.uWa.value.set(w.g, w.gs, w.side, w.cap); w.u.uWb.value.set(w.sh, w.shs, w.ph, 0); w.u.uX.value = w.x; w.u.uArc.value = (((w.arc - flow) % 1024) + 1024) % 1024;
+  }
+}
+function surf(j, p, zr, out) { // a point on wave j
+  if (p < 0) { p += 1; j++; } else if (p > 1) { p -= 1; j--; } const w = tile(j), st = stageAt(w, zr, rz, time); prof(p, st, o3); const fl = 1 - ss(0, .3, o3[1]);
+  out.x = o3[0] * H + w.x; out.y = o3[1] * H * ampAt(w, zr, rz) + swell(out.x + sea, zr + rz, time) * (.25 + .75 * fl); out.arc = o3[2] * H + w.arc; out.p = p; out.j = j; return out;
+}
+const G1 = {}, G2 = {};
+function slope(j, p, zr) { const e = .004; surf(j, p, zr, G1); surf(j, p - e, zr, G2); return Math.hypot(G2.x - G1.x, G2.y - G1.y) / e; } // metres per unit of p
+function ground(x, zr) { // water height under a point
+  const L = SPAN * H, j = Math.max(-1, Math.min(3, Math.round(-x / L))), w = tile(j), st = stageAt(w, zr, rz, time), u = (x - w.x) / H; prof(.36, st, o3); let lo = 0, hi = .36; if (u > o3[0]) { lo = .56; hi = 1; }
+  for (let i = 0; i < 15; i++) { const m = (lo + hi) / 2; prof(m, st, o3); if (o3[0] < u) lo = m; else hi = m; } surf(j, hi, zr, G1); return G1;
+}
+const qr0 = new T.Quaternion(), A = {}, B = {}, m4 = new T.Matrix4(), hd = V(), nn = V(), xx = V(), qt = new T.Quaternion(), qr = new T.Quaternion(), ax = V(), eu = new T.Euler();
+function waterFrame() { // orientation of a hull at S.p with heading S.psi
+  surf(0, S.p, 0, A); surf(0, S.p - .006, 0, B); let tx = B.x - A.x, ty = B.y - A.y; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+  nn.set(ty, -tx, 0); hd.set(Math.sin(S.psi) * tx, Math.sin(S.psi) * ty, -Math.cos(S.psi)); xx.crossVectors(nn, hd); m4.makeBasis(xx, nn, hd); qt.setFromRotationMatrix(m4);
+  qr.setFromEuler(new T.Euler(-.09, 0, -S.rate * .3, 'YXZ')); return qt.multiply(qr);
+}
+function nextWave() { // one wave further: the next one becomes the ridden one
+  const L = SPAN * H; count++; S.x += L; sea -= L; arc0 += ARC * H; C.x += L; C.lx += L; spray.shift(L); for (const h of hist) h.j--; setWaves();
+}
+const autopilot = () => { // the measured cycle: run at the wave, carve, climb, over the top, spin, land behind it
+  if (S.air) return 0; const back = S.p < .45, w = wave(back ? 1 : 0), h = back ? 0 : S.y / H; if (back) S.mid = 0; else if (h > (w.low === 1 ? .2 : .13) || S.mid) S.mid += FIX;
+  let goal = w.run + w.m * w.weave * Math.sin(S.tRun * w.beat) * ss(.05, .4, S.tRun) * (back ? 1 : .45 + .55 * ss(.8, .93, S.p));
+  if (S.mid) { goal = w.up; let t = S.mid; for (const [d, q] of w.plan) { if (t < d) { goal = q; break; } t -= d; } }
+  return clamp((goal - S.psi) * 4.2, -1, 1);
+};
+const EV = []; // launch / landing events for spray and lens
+let eT = 0, eZ = 0, eX = 0;
+function step(dt, visible = true) { // spray, wake and lens only need updating on steps that are drawn
+  time += dt; flow += CUR * dt; sea += CUR * dt; const H0 = H; H = damp(H, Hgoal, 1.6, dt); if (H !== H0) { const f = H / H0; S.x *= f; C.x *= f; C.lx *= f; } const k = Math.sqrt(H / 13);
+  setWaves();
+  let steer = playing ? clamp(inp.left - inp.right - inp.drag, -1, 1) : autopilot(); const gas = playing ? Math.max(inp.gas, inp.dragging || touch ? 1 : 0) : wave(S.p < .45 && !S.air ? 1 : 0).gas;
+  S.rate = damp(S.rate, S.air ? 0 : steer * 2.5, 9, dt);
+  S.v = damp(S.v, (22.5 + 10 * gas) * (.6 + .4 * k), 1.6, dt);
+  let vz = -S.v * Math.cos(S.psi); const x0 = S.x;
+  if (!S.air) {
+    S.tRun += dt; S.land += dt; S.psi = clamp(S.psi + S.rate * dt, playing ? .6 : -.5, playing ? 2.54 : 3.64); if (playing && !steer) S.psi = damp(S.psi, HALF, .8, dt); // left alone, it turns back to the waves
+    const climb = S.v * Math.sin(S.psi), y0 = S.y; S.p -= (climb + CUR) * dt / slope(0, S.p, 0); const top = S.p < .566 && S.p > .4;
+    surf(0, S.p, 0, A); S.vx = damp(S.vx, (A.x - x0) / dt, 24, dt); S.vy = damp(S.vy, (A.y - y0) / dt, 24, dt); S.x = A.x; S.y = A.y;
+    qr0.copy(S.q); S.q.slerp(waterFrame(), 1 - Math.exp(-11 * dt)); qr0.invert().premultiply(S.q); const sg = qr0.w < 0 ? -2 : 2; S.w.set(qr0.x, qr0.y, qr0.z).multiplyScalar(sg / dt);
+    if (top) { S.air = true; S.tAir = 0; S.mid = 0; S.spin = S.flip = S.roll = 0; S.spinV = 0; S.q0.copy(S.q); { const push = Math.max(climb, (playing ? 15 : 20) * k), up = (6.5 + 4 * ss(4, 17, push)) * k * (playing ? 1 : wave(0).pop); S.trick = wave(0); S.go = -(push * .92 + CUR); S.ex = Math.max(0, S.vy - up); S.vy = up; } EV.push('launch'); }
+    else if (S.p < 0) { S.p += 1; nextWave(); }
+  } else {
+    S.tAir += dt; const t = S.tAir; S.vx = damp(S.vx, S.go, 6, dt); S.vy -= 18 * dt; S.ex *= Math.exp(-9 * dt); S.x += S.vx * dt; S.y += (S.vy + S.ex) * dt; // the climbing speed fades over the first moment of the jump
+    if (playing) { S.spinV = damp(S.spinV, steer * 5.2, 7, dt); S.spin += S.spinV * dt; } else { const w = S.trick, T0 = 1.5 * w.pop * k; S.spin = Math.PI * 2 * (w.spin || 0) * ss(.1, T0, t) + (w.whip || 0) * Math.sin(Math.PI * ss(.1, T0, t)); S.flip = -Math.PI * 2 * (w.flip || 0) * ss(.12, T0, t); S.roll = Math.PI * 2 * (w.roll || 0) * ss(.12, T0, t); S.psi = damp(S.psi, wave(1).run, 1.3, dt); }
+    m4.makeBasis(xx.set(-Math.cos(S.psi), 0, Math.sin(S.psi)), nn.set(0, 1, 0), hd.set(-Math.sin(S.psi), 0, -Math.cos(S.psi))); qt.setFromRotationMatrix(m4); qr.setFromEuler(new T.Euler(-.22 + .3 * ss(.9, 1.7, t), .1, .5 * Math.sin(Math.PI * clamp(t / 1.6)), 'YXZ')); qt.multiply(qr);
+    const wl = S.w.length(); S.q.copy(S.q0); if (wl > .01) { qr.setFromAxisAngle(ax.copy(S.w).divideScalar(wl), Math.min(wl, 5) * (1 - Math.exp(-9 * t)) / 9); S.q.premultiply(qr); } S.q.slerp(qt, ss(0, 1.3, t)); qr.setFromEuler(eu.set(S.flip, S.spin, S.roll, 'YXZ')); S.q.multiply(qr);
+    if (S.x < -SPAN / 2 * H) nextWave();
+    const g = ground(S.x, 0), h = g.y; if (t > .3 && S.vy < 0 && S.y <= h) { S.p = g.p; S.dv = S.vy * .8; S.dip = S.y - h - S.vy * dt; S.y = h; S.vy = S.ex = 0; S.air = false; S.tRun = 0; S.land = 0; S.rate = 0; EV.push('land'); }
+  }
+  S.dv += (-150 * S.dip - 21 * S.dv) * dt; S.dip += S.dv * dt; // the hull sinks in on landing and bobs back up
+  const dz = vz * dt; rz += dz; S.vz = vz;
+  // body
+  const g = { ride: 1, climb: 0, tuck: 0, extend: 0, land: 0 }; if (S.air) { const t = S.tAir; g.tuck = ss(0, .3, t) * (1 - ss(1, 1.45, t)); g.extend = ss(1, 1.45, t); g.ride = 1 - g.tuck - g.extend; } else { g.climb = S.p > .45 ? ss(.1, .6, S.y / H) : 0; g.ride = 1 - g.climb; const l = 1 - ss(.08, .6, S.land); g.land = 1.6 * l; }
+  for (const n in g) S.pose[n] = damp(S.pose[n], g[n], 13, dt);
+  camera(dt); eT += dt; eZ += dz; if (visible) { emit(eT, eZ); trail(eT, eZ); lens(eT); eT = eZ = 0; }
+}
+
+/* ---------- spray and wake ---------- */
+const w3 = V(), v3 = V(), rnd = (a, b) => a + Math.random() * (b - a); let owed = 0;
+function local(x, y, z) { return w3.set(x, y, z).applyQuaternion(S.q).add(craft.position); }
+function emit(dt, dz) {
+  craft.position.set(S.x + S.side, S.y + S.dip + .32, 0); craft.quaternion.copy(S.q);
+  const q = lite ? .5 : 1;
+  for (const e of EV.splice(0)) {
+    const n = (e === 'land' ? 190 : 80) * q; for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), r = rnd(2, e === 'land' ? 11 : 6), pf = i % 3 === 0; spray.add(S.x + Math.cos(a) * .7, S.y + rnd(0, .5), Math.sin(a) * 1.1, Math.cos(a) * r + S.vx * (e === 'land' ? .72 : .3), rnd(2, e === 'land' ? 10.5 : 9), Math.sin(a) * r + S.vz * .75, pf ? rnd(.6, 1.3) : rnd(.3, .8), rnd(.5, 1.25), pf); }
+    flood = Math.max(flood, e === 'land' ? .14 : .3); wet(e === 'land' ? 5 : 7);
+  }
+  if (S.air) { if (S.tAir < .5) { owed += dt * 160 * q; } } else owed += dt * (380 + 300 * Math.abs(S.rate) / 2.5) * q;
+  while (owed > 1) {
+    owed--; const side = Math.random() < .5 + .36 * Math.sign(S.rate || .3) * Math.min(1, Math.abs(S.rate) + .4) ? 1 : -1, pf = Math.random() < .26; const e = local(side * rnd(.1, .45), rnd(-.45, -.1), rnd(-1.25, -.95)), ex = e.x, ey = e.y, ez = e.z;
+    v3.set(side * rnd(1.2, 6.5), rnd(1.6, 5.2), rnd(-7, -2)).applyQuaternion(S.q); spray.add(ex + rnd(0, 1) * S.vx * dt, ey, ez + rnd(0, 1) * dz, v3.x + S.vx * .5, v3.y, v3.z + S.vz * .5, pf ? rnd(.35, .85) : rnd(.28, .8), rnd(.4, 1.15), pf);
+  }
+  spray.update(dt, dz, S.vx);
+}
+const hist = []; let gap = 0, tick = 0;
+function trail(dt, dz) {
+  tick++; for (let i = 0; i < hist.length; i++) { const h = hist[i]; h.z -= dz; if (!h.m || (i + tick) % 2) h.m = slope(h.j, h.p, h.z); h.p -= CUR * dt / h.m; if (h.p < 0) { h.p += 1; h.j++; } h.t += dt; } gap += S.v * dt;
+  if (!S.air) { if (gap > .55 || !hist.length || hist[0].cut) { hist.unshift({ j: 0, p: S.p, z: 0, t: 0, s: Math.sin(S.psi), c: Math.cos(S.psi), cut: false }); gap = 0; } } else if (hist[0] && !hist[0].cut) hist[0].cut = true;
+  while (hist.length > wake.rows || (hist.length && hist[hist.length - 1].t > 4)) hist.pop();
+  const { P, A: At, rows, cols } = wake; let f = 0;
+  for (let j = 0; j < rows; j++) {
+    const h = hist[Math.min(j, hist.length - 1)]; for (let i = 0; i < cols; i++) {
+      const k = j * cols + i, u = i / (cols - 1) * 2 - 1; if (!h) { P[k * 3 + 1] = -99; continue; }
+      const w = (.45 + 1.05 * Math.sqrt(h.t)) * u, z = h.z + h.s * w; surf(h.j, h.p - h.c * w / (h.m ||= slope(h.j, h.p, h.z)), z, A); P[k * 3] = A.x; P[k * 3 + 1] = A.y + .07; P[k * 3 + 2] = z;
+      f = h.cut || hist[j + 1]?.cut || hist[j - 1]?.cut || j >= hist.length - 1 || (A.p < .56 && A.p > .36) ? 0 : Math.pow(1 - h.t / 4, 1.7) * Math.min(1, j / 2 + .4); const n = k * 4; At[n] = z + ((rz % 1024) + 1024) % 1024; At[n + 1] = A.arc - flow; At[n + 2] = u; At[n + 3] = f;
+    }
+  }
+  wake.done();
+}
+
+/* ---------- camera ---------- */
+const C = { lx: 60, ly: 0, x: 70, y: 4, z: 4, vy: 0, yaw: 1.5, sx: .4, sy: .6, roll: 0, d: 8.6 }, look = V(), qa = new T.Quaternion(), X = V(1, 0, 0), Y = V(0, 1, 0);
+function camera(dt) { // follows behind the rider's heading: low in front of the wave, up and over with the jump
+  const face = !S.air && S.p > .45, hi = face ? S.y / H : 0, low = playing ? 0 : wave(face ? 0 : S.air || S.p < .45 ? 1 : 0).low * (S.air ? 0 : 1), t = S.tAir;
+  // on its own the ride swings across the picture: the camera turns later and less than the rider
+  C.d = damp(C.d, (portrait ? 11 : 8.6) + (S.v - 26) * .12 + (playing ? 0 : wave(face || (S.air && S.p > .45 && t < .6) ? 0 : 1).far * (portrait ? .5 : 1)), 1.6, dt); const lw = face ? wave(0) : wave(1), side = a => lw.m < 0 ? Math.PI - a : a; C.yaw = damp(C.yaw, low ? side(lw.view[face && S.mid ? 1 : 0]) : playing ? S.psi : S.psi * .7 + HALF * .3, S.air ? 1.8 : playing ? 2.7 : 1.7, dt); C.low = damp(C.low || 0, low, 2.4, dt);
+  C.x = S.x + S.side + Math.sin(C.yaw) * C.d; C.z = Math.cos(C.yaw) * C.d;
+  const g = ground(C.x, C.z).y; let gy = S.air ? S.y + .9 + 1.9 * ss(.8, 1.75, t) : S.y * (1 - .16 * ss(.1, .6, hi)) + 3.5 - 1.5 * C.low; gy = Math.max(gy, g + 1.5, ground(C.x - 5, C.z).y + 1);
+  const w = S.air && t < .5 ? 11 : 7; C.vy += (w * w * (gy - C.y) - 2 * w * C.vy) * dt; C.y += C.vy * dt; const under = g + .9 - C.y; if (under > 0) C.vy += under * 260 * dt; if (under > .8) C.y += (under - .8) * (1 - Math.exp(-24 * dt));
+  let sy = S.air ? .48 + .12 * ss(1.1, 1.8, t) : face ? .66 + .08 * ss(.02, .16, hi) - .14 * ss(.3, .85, hi) - .13 * C.low : .64, sx = playing || portrait ? .5 : W / HH < 1.2 ? .4 : .38;
+  if (portrait && !playing) sy = .1 + sy * .6; sx += Math.tanh(1.5 * (C.yaw - S.psi)) * (playing ? .1 : portrait ? .24 : .32) * (1 - .75 * C.low); if (!playing && !portrait) sy = Math.min(sy, .69 - .16 * ss(.36, .5, Math.max(sx, C.sx))); C.sy = damp(C.sy, sy, 3.8, dt); C.sx = damp(C.sx, sx, 2.7, dt); C.roll = damp(C.roll, S.air ? .02 : (S.psi - C.yaw) * -.16 - S.rate * .025, 3, dt);
+  C.lx = damp(C.lx, S.x + S.side + S.vx * .045, 22, dt); C.ly = damp(C.ly, S.y + S.dip + (S.vy + S.ex + S.dv) * .045, 22, dt); aim();
+}
+function aim() {
+  cam.position.set(C.x, C.y, C.z); cam.up.set(0, 1, 0); look.set(C.lx, C.ly + .85, 0); cam.lookAt(look); const t = Math.tan(cam.fov * Math.PI / 360);
+  qa.setFromAxisAngle(Y, Math.atan((C.sx * 2 - 1) * t * cam.aspect)); cam.quaternion.premultiply(qa); qa.setFromAxisAngle(X, -Math.atan((1 - C.sy * 2) * t)); cam.quaternion.multiply(qa); cam.rotateZ(C.roll);
+}
+
+/* ---------- water on the lens ---------- */
+let flood = 0; const drops = post.drops.map(d => ({ d, v: 0, l: 0 }));
+function wet(n) { for (const q of drops) { if (n <= 0) break; if (q.l > .3) continue; let x = rnd(.03, .97); if (Math.abs(x - C.sx) < .17) x = x > C.sx ? Math.min(.97, x + .2) : Math.max(.03, x - .2); q.d.set(x, rnd(.45, .98), rnd(.007, .016) * (portrait ? .7 : 1), 0); q.v = rnd(.004, .05); q.l = rnd(1.4, 3.2); n--; } }
+function lens(dt) { flood = damp(flood, 0, 4.2, dt); post.u.uFlood.value = flood; for (const q of drops) { q.l -= dt; q.d.y -= q.v * dt; q.d.w = damp(q.d.w, q.l > .6 ? .8 : 0, 6, dt); } if (Math.random() < dt * .5) wet(1); }
+
+/* ---------- drawing ---------- */
+let rig, booted = false;
+function draw() {
+  if (reduced) light(99);
+  const wrap = x => ((x % 1024) + 1024) % 1024; U.uH.value = H; U.uZ.value = wrap(rz); U.uT.value = time; U.uC.value = wrap(sea);
+  const alt = Math.max(0, S.y - (S.air ? ground(S.x, 0).y : S.y)), sh = S.air ? clamp(1 - alt / 22) : 1; hd.set(0, 0, 1).applyQuaternion(S.q); const l = Math.hypot(hd.x, hd.z) || 1;
+  U.uShadow.value.set(S.x + (S.air ? alt * .25 : .25), alt * .15, .85 + alt * .07, .62 * sh); U.uShadowDir.value.set(hd.x / l, hd.z / l);
+  if (rig) rig.pose(mixPose(S.pose, { roll: clamp(S.rate * .07, -.18, .18), yaw: clamp(S.rate * .05, -.13, .13), look: clamp(S.rate * .16 + (S.air ? .2 : 0), -.45, .45) }));
+  R.setRenderTarget(target); R.render(scene, cam); R.setRenderTarget(null); R.render(post.scene, post.cam);
+}
+let last = 0, slow = 0, acc = 0;
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return;
+  if (reduced && !playing) return; acc += dt; const n = Math.min(6, Math.round(acc / FIX)); if (n) { const h = acc / n; for (let i = 0; i < n; i++) step(h, i === n - 1); acc = 0; } light(dt); draw();
+  slow = dt > .024 ? slow + 1 : Math.max(0, slow - .4); if (slow > 30 && budget > 5e5 && ratio > .6) { budget *= .75; slow = 0; resize(); }
+}
+
+/* ---------- interface ---------- */
+const hint = $('#hint');
+function play(on) {
+  playing = on; root.classList.toggle('playing', on); panel(null); Object.assign(inp, { left: 0, right: 0, gas: 0, drag: 0, dragging: false }); $('#title').inert = on; $('#nav').inert = on; $('#back').inert = !on; hint.classList.toggle('on', on);
+  if (on) { canvas.focus({ preventScroll: true }); } else { S.tRun = 0; $('#play').focus({ preventScroll: true }); if (reduced) draw(); }
+}
+const { panel, pick } = menus({ play: () => play(true), back: () => play(false), time: k => { mood = MOODS[k]; if (booted && reduced) draw(); }, crew: c => { suit.value.set(c[0]); hull.value.set(c[1]); if (booted && reduced) draw(); } });
+for (const b of document.querySelectorAll('#spots button')) b.onclick = () => { pick('#spots', b); Hgoal = SPOTS[b.dataset.spot]; if (reduced) { H = Hgoal; draw(); } };
+canvas.addEventListener('pointerdown', e => { if (!playing) return panel(null); inp.dragging = true; inp.x0 = e.clientX; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (inp.dragging) { inp.drag = clamp((e.clientX - inp.x0) / Math.min(110, W * .22), -1, 1); if (Math.abs(inp.drag) > .3) hint.classList.remove('on'); } });
+for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { inp.dragging = false; inp.drag = 0; });
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'gas', KeyW: 'gas' };
+addEventListener('keydown', e => { if (e.code === 'Escape') return playing ? play(false) : panel(null); if (!playing || !KEYS[e.code]) return; e.preventDefault(); inp[KEYS[e.code]] = 1; if (KEYS[e.code] !== 'gas') hint.classList.remove('on'); });
+addEventListener('keyup', e => { if (KEYS[e.code]) inp[KEYS[e.code]] = 0; }); addEventListener('blur', () => { inp.left = inp.right = inp.gas = 0; });
+if (touch) root.classList.add('touch');
+
+/* ---------- start ---------- */
+const tex = (u, wrap) => new T.TextureLoader().loadAsync(u).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; });
+const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+async function boot() {
+  const [sky, coast, a, k] = await Promise.all([tex(SKY), cutout(COAST), L.loadAsync(RIDER), L.loadAsync(JET_SKI)]);
+  U.tSky.value = sky; coasts.push(makeCoast(coast, .02, 1), makeCoast(coast, -3.02, -1)); scene.add(...coasts); k.scene.scale.setScalar(SKI_SCALE); craft.add(a.scene, k.scene); rig = makeRig(a.scene);
+  for (const [o, r, c] of [[a.scene, .82, suit], [k.scene, .3, hull]]) o.traverse(m => { if (m.isMesh) { m.material.roughness = r; m.material.metalness = 0; m.material.metalnessMap = null; m.material.roughnessMap = null; recolour(m.material, c); m.frustumCulled = false; } });
+  const pm = new T.PMREMGenerator(R), es = new T.Scene(); es.add(makeSky()); scene.environment = pm.fromScene(es, .03).texture; scene.environmentIntensity = .55; light(99);
+  resize(); opening(); draw(); calibrate(); draw(); booted = true; root.classList.add('ready'); requestAnimationFrame(t => { last = t; frame(t); });
+}
+function calibrate() { // a few hidden test frames decide how sharp the picture can be on this device
+  const gl = R.getContext(), px = new Uint8Array(4), t = []; for (let i = 0; i < 7; i++) { const a = performance.now(); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - a); }
+  const m = t.sort((a, b) => a - b)[2]; budget = m < 5 ? 3.6e6 : m < 9 ? 2.2e6 : m < 13 ? 8.6e5 : m < 20 ? 7e5 : 5e5; resize();
+}
+function opening() { // settle the ride, then stop at the mockup's moment: carving up the first wave of the set
+  time = rz = flow = sea = arc0 = 0; count = -1; Object.assign(S, { x: .3 * SPAN * H, p: .93, air: false, psi: 1.5, tRun: 0, mid: 0 }); hist.length = 0;
+  for (let i = 0; i < 3000; i++) { step(FIX, i > 200); if (!S.air && count === 0 && S.p > .5 && S.y / H > .24) break; } flood = 0;
+}
+boot();
+})();
+</script>
+</body>
+</html>
