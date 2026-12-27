@@ -23,6 +23,16 @@
       "category": "Cửa hàng · Đang thực hiện",
       "action": "Vào cửa hàng",
       "tagline": "Đồ nghề cho Ban Uống Nước."
+    },
+    "song-decoder": {
+      "category": "Âm nhạc",
+      "tagline": "Lắng nghe điều âm nhạc của bạn thực sự muốn nói.",
+      "badge": "Sắp ra mắt"
+    },
+    "mr-popular": {
+      "category": "Trò chơi",
+      "tagline": "Những trò chơi tôi luôn muốn tạo ra từ thuở nhỏ.",
+      "badge": "Sắp ra mắt"
     }
   },
   "proof": {

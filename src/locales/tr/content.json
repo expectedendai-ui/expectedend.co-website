@@ -23,6 +23,16 @@
       "category": "Mağaza · Hazırlanıyor",
       "action": "Mağazaya gir",
       "tagline": "Hidrasyon Departmanı için ekipman."
+    },
+    "song-decoder": {
+      "category": "Müzik",
+      "tagline": "Müziğinin aslında ne söylediğini duy.",
+      "badge": "Çok yakında"
+    },
+    "mr-popular": {
+      "category": "Oyunlar",
+      "tagline": "Çocukluğumdan beri yapmak istediğim oyunlar.",
+      "badge": "Çok yakında"
     }
   },
   "proof": {

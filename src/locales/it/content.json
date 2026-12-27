@@ -23,6 +23,16 @@
       "category": "Negozio · In lavorazione",
       "action": "Entra nel negozio",
       "tagline": "L’equipaggiamento ufficiale del Reparto Idratazione."
+    },
+    "song-decoder": {
+      "category": "Musica",
+      "tagline": "Ascolta cosa dice davvero la tua musica.",
+      "badge": "In arrivo"
+    },
+    "mr-popular": {
+      "category": "Giochi",
+      "tagline": "I giochi che sognavo di creare fin dall'infanzia.",
+      "badge": "In arrivo"
     }
   },
   "proof": {

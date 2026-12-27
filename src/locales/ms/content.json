@@ -23,6 +23,16 @@
       "category": "Kedai · Sedang diusahakan",
       "action": "Masuk kedai",
       "tagline": "Kelengkapan untuk Jabatan Penghidratan."
+    },
+    "song-decoder": {
+      "category": "Muzik",
+      "tagline": "Dengar apa yang sebenarnya dikatakan oleh muzik anda.",
+      "badge": "Akan datang"
+    },
+    "mr-popular": {
+      "category": "Permainan",
+      "tagline": "Permainan yang sentiasa ingin saya cipta sejak kecil.",
+      "badge": "Akan datang"
     }
   },
   "proof": {

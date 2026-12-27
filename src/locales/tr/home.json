@@ -6,14 +6,13 @@
       "languages": "DİL",
       "years": "YILDIR ÇEVRİMİÇİ ÜRETİM, YÜZEYDEN DERIN WEB'E"
     },
-    "eyebrow": "<em>Umutlu bir geleceğe</em> açılan kapı",
     "title": "Amaçla, <break/>özenle <break/>inşa edildi.",
     "intro": "Expected End; insanları heyecan verici ve kolay yollarla Tanrı'ya yaklaştıran özenli yazılımlar, verimlilik araçları, dijital deneyimler ve topluluklar yaratır!",
     "cta": "Çalışmaları görün",
     "lensHint": "Kodu okumak için imleci hareket ettirin"
   },
   "projects": {
-    "eyebrow": "01 / Projeler",
+    "eyebrow": "01 / Kişisel projeler",
     "visit": "Ziyaret edin: {{name}}",
     "android": "Android çok yakında",
     "bio": "Biyografi",

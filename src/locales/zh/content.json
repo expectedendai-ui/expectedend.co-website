@@ -23,6 +23,16 @@
       "category": "商店 · 正在打造中",
       "action": "进入商店",
       "tagline": "补水部专属装备。"
+    },
+    "song-decoder": {
+      "category": "音乐",
+      "tagline": "听听你的音乐真正在说什么。",
+      "badge": "即将推出"
+    },
+    "mr-popular": {
+      "category": "游戏",
+      "tagline": "我从小就一直想做的游戏。",
+      "badge": "即将推出"
     }
   },
   "proof": {

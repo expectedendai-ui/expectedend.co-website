@@ -23,6 +23,16 @@
       "category": "ストア · 開発中",
       "action": "ストアへ",
       "tagline": "水分補給部のためのギア。"
+    },
+    "song-decoder": {
+      "category": "音楽",
+      "tagline": "あなたの音楽が本当に伝えていることを聴こう。",
+      "badge": "近日公開"
+    },
+    "mr-popular": {
+      "category": "ゲーム",
+      "tagline": "子どもの頃からずっと作りたかったゲーム。",
+      "badge": "近日公開"
     }
   },
   "proof": {

@@ -23,6 +23,16 @@
       "category": "Store · In de maak",
       "action": "Naar de store",
       "tagline": "Uitrusting voor de afdeling Hydratatie."
+    },
+    "song-decoder": {
+      "category": "Muziek",
+      "tagline": "Hoor wat je muziek echt zegt.",
+      "badge": "Binnenkort"
+    },
+    "mr-popular": {
+      "category": "Games",
+      "tagline": "Games die ik als kind altijd al wilde maken.",
+      "badge": "Binnenkort"
     }
   },
   "proof": {

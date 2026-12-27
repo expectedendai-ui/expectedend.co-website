@@ -6,14 +6,13 @@
       "languages": "BAHASA",
       "years": "TAHUN BERKARYA ONLINE, DARI PERMUKAAN HINGGA DEEP WEB"
     },
-    "eyebrow": "Gerbang menuju <em>hari depan yang penuh harapan</em>",
     "title": "Tujuan, <break/>dibangun <break/>dengan indah.",
     "intro": "Expected End menciptakan perangkat lunak yang dipikirkan matang, alat produktivitas, pengalaman digital, dan komunitas yang membawa orang lebih dekat kepada Tuhan dengan cara yang seru dan mudah!",
     "cta": "Lihat karya kami",
     "lensHint": "Gerakkan kursor untuk membaca kodenya"
   },
   "projects": {
-    "eyebrow": "01 / Proyek",
+    "eyebrow": "01 / Proyek pribadi",
     "visit": "Kunjungi {{name}}",
     "android": "Android segera hadir",
     "bio": "Bio",

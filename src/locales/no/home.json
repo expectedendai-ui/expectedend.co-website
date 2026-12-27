@@ -6,14 +6,13 @@
       "languages": "SPRÅK",
       "years": "ÅR MED BYGGING PÅ NETT, FRA OVERFLATEN TIL DET DYPE NETTET"
     },
-    "eyebrow": "Din vei til <em>fremtid og håp</em>",
     "title": "Mening, <break/>vakkert <break/>bygget.",
     "intro": "Expected End lager gjennomtenkt programvare, produktivitetsverktøy, digitale opplevelser og fellesskap som bringer mennesker nærmere Gud på spennende og enkle måter!",
     "cta": "Se arbeidet",
     "lensHint": "Beveg markøren for å lese koden"
   },
   "projects": {
-    "eyebrow": "01 / Prosjekter",
+    "eyebrow": "01 / Personlige prosjekter",
     "visit": "Besøk {{name}}",
     "android": "Android kommer snart",
     "bio": "Bio",

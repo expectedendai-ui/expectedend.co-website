@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ArrowDownIcon, ArrowUpRightIcon } from "./action-icons";
 import { BioDialog } from "./bio-dialog";
 import { ContactDialog } from "./contact-dialog";
-import { MYBIBLELENS_APP_STORE_URL, PROJECTS, SERVICES, WATER_CHECK_APP_STORE_URL } from "./content";
+import { MYBIBLELENS_APP_STORE_URL, PROJECTS, SERVICES, UPCOMING_PROJECTS, WATER_CHECK_APP_STORE_URL } from "./content";
 import { useContentText } from "./content-i18n";
 import cyber from "./cyber.module.css";
 import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
@@ -23,7 +23,7 @@ const HERO_STATS = [
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const { t } = useTranslation("home");
-  const { project: projectText, service: serviceText } = useContentText();
+  const { project: projectText, upcoming: upcomingText, service: serviceText } = useContentText();
   const [bioOpener, setBioOpener] = React.useState<HTMLButtonElement | null>(null);
   const [activeService, setActiveService] = React.useState<{ reason: string; opener: HTMLButtonElement } | null>(null);
   const [previewIndex, setPreviewIndex] = React.useState(0);
@@ -37,11 +37,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <main className={cyber.page} ref={mainRef}>
       <CyberHero variant="home" labelledBy="hero-title" photoAlt={t("hero.photoAlt")} stats={heroStats} lens>
-        <p className={`${cyber.heroEyebrow} ${cyber.rise}`} style={{ animationDelay: ".15s" }}>
-          <Trans t={t} i18nKey="hero.eyebrow" components={{ em: <em /> }} />
-        </p>
         <h1 id="hero-title" className={`${cyber.heroTitle} ${cyber.rise}`} style={{ animationDelay: ".3s" }}>
-          <span className={cyber.heroBrand}>ExpectedEnd </span>
           <Trans t={t} i18nKey="hero.title" components={{ break: <br /> }} />
         </h1>
         <p className={`${cyber.heroText} ${cyber.rise}`} style={{ animationDelay: ".5s" }}>
@@ -158,6 +154,31 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </article>
               ))}
+            {UPCOMING_PROJECTS.map(upcomingText).map((project, index) => (
+              <article
+                className={styles.card}
+                key={project.name}
+                data-reveal
+                data-tone={project.artVariant}
+                style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
+              >
+                <div className={styles.stage} {...tilt}>
+                  <span className={styles.stageTag} aria-hidden="true">
+                    EE / {String(index + 3).padStart(3, "0")}
+                  </span>
+                  <img className={styles.icon} src={project.image} alt="" width="148" height="148" loading="lazy" decoding="async" />
+                  <span className={styles.stageGlow} aria-hidden="true" />
+                </div>
+                <div className={styles.body}>
+                  <div className={styles.meta}>
+                    <span className={styles.chip}>{project.badge}</span>
+                  </div>
+                  <h3 className={styles.name}>{project.name}</h3>
+                  <p className={styles.category}>{project.category}</p>
+                  <p className={styles.tagline}>{project.tagline}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

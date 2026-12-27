@@ -6,14 +6,13 @@
       "languages": "JAZYKŮ",
       "years": "LET TVORBY NA WEBU, OD POVRCHU AŽ PO DEEP WEB"
     },
-    "eyebrow": "Tvoje brána k <em>naději a budoucnosti</em>",
     "title": "Smysl, <break/>krásně <break/>postavený.",
     "intro": "Expected End vytváří promyšlený software, nástroje pro produktivitu, digitální zážitky a komunity, které lidi zábavně a jednoduše přibližují Bohu!",
     "cta": "Prohlédnout práci",
     "lensHint": "Pohni kurzorem a přečti si kód"
   },
   "projects": {
-    "eyebrow": "01 / Projekty",
+    "eyebrow": "01 / Osobní projekty",
     "visit": "Navštívit {{name}}",
     "android": "Android už brzy",
     "bio": "Bio",

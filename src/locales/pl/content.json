@@ -23,6 +23,16 @@
       "category": "Sklep · W przygotowaniu",
       "action": "Wejdź do sklepu",
       "tagline": "Sprzęt dla Działu Nawodnienia."
+    },
+    "song-decoder": {
+      "category": "Muzyka",
+      "tagline": "Usłysz, co naprawdę mówi twoja muzyka.",
+      "badge": "Już wkrótce"
+    },
+    "mr-popular": {
+      "category": "Gry",
+      "tagline": "Gry, o których marzę od dzieciństwa.",
+      "badge": "Już wkrótce"
     }
   },
   "proof": {

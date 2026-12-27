@@ -23,6 +23,16 @@
       "category": "Store · In the works",
       "action": "Enter store",
       "tagline": "Gear for the Hydration Dept."
+    },
+    "song-decoder": {
+      "category": "Music",
+      "tagline": "Hear what your music is really saying.",
+      "badge": "Coming soon"
+    },
+    "mr-popular": {
+      "category": "Games",
+      "tagline": "Games I always wanted to create as a kid.",
+      "badge": "Coming soon"
     }
   },
   "proof": {

@@ -23,6 +23,16 @@
       "category": "Toko · Sedang dikerjakan",
       "action": "Masuk toko",
       "tagline": "Perlengkapan untuk Departemen Hidrasi."
+    },
+    "song-decoder": {
+      "category": "Musik",
+      "tagline": "Dengarkan apa yang sebenarnya dikatakan musikmu.",
+      "badge": "Segera hadir"
+    },
+    "mr-popular": {
+      "category": "Permainan",
+      "tagline": "Permainan yang selalu ingin kubuat sejak kecil.",
+      "badge": "Segera hadir"
     }
   },
   "proof": {

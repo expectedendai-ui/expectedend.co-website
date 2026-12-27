@@ -6,14 +6,13 @@
       "languages": "NGÔN NGỮ",
       "years": "NĂM SÁNG TẠO TRỰC TUYẾN, TỪ BỀ MẶT ĐẾN DEEP WEB"
     },
-    "eyebrow": "Cánh cửa dẫn đến <em>tương lai đầy trông cậy</em> của bạn",
     "title": "Mục đích,<break/>kiến tạo<break/>thật đẹp.",
     "intro": "Expected End tạo ra phần mềm chu đáo, công cụ năng suất, trải nghiệm số và cộng đồng, giúp mọi người đến gần Đức Chúa Trời hơn theo những cách thú vị và dễ dàng!",
     "cta": "Xem các dự án",
     "lensHint": "Di chuyển con trỏ để đọc mã"
   },
   "projects": {
-    "eyebrow": "01 / Dự án",
+    "eyebrow": "01 / Dự án cá nhân",
     "visit": "Truy cập {{name}}",
     "android": "Android sắp ra mắt",
     "bio": "Tiểu sử",

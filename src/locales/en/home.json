@@ -6,14 +6,13 @@
       "languages": "LANGUAGES",
       "years": "YEARS BUILDING ONLINE, FROM SURFACE LEVEL TO DEEP WEB"
     },
-    "eyebrow": "Gateway to your <em>expected end</em>",
     "title": "Purpose, <break/>built <break/>beautifully.",
     "intro": "Expected End creates thoughtful software, productivity tools, digital experiences, and communities that bring people closer to God in exciting and easy ways!",
     "cta": "See the work",
     "lensHint": "Move your cursor to read the code"
   },
   "projects": {
-    "eyebrow": "01 / Projects",
+    "eyebrow": "01 / Personal projects",
     "visit": "Visit {{name}}",
     "android": "Android coming soon",
     "bio": "Bio",

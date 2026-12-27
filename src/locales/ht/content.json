@@ -23,6 +23,16 @@
       "category": "Boutik · N ap travay sou li",
       "action": "Antre nan boutik la",
       "tagline": "Ekipman ofisyèl Depatman Idratasyon an."
+    },
+    "song-decoder": {
+      "category": "Mizik",
+      "tagline": "Tande sa mizik ou ap di tout bon.",
+      "badge": "Ap vini byento"
+    },
+    "mr-popular": {
+      "category": "Jwèt",
+      "tagline": "Jwèt mwen te toujou vle kreye depi m timoun.",
+      "badge": "Ap vini byento"
     }
   },
   "proof": {

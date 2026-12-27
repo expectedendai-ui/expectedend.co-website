@@ -6,14 +6,13 @@
       "languages": "JAZYKOV",
       "years": "ROKOV TVORBY ONLINE, OD POVRCHU AŽ PO DEEP WEB"
     },
-    "eyebrow": "Brána k vášmu <em>očakávanému koncu</em>",
     "title": "Zmysel, <break/>postavený <break/>nádherne.",
     "intro": "Expected End tvorí premyslený softvér, nástroje na produktivitu, digitálne zážitky a komunity, ktoré približujú ľudí k Bohu zábavne a jednoducho!",
     "cta": "Pozrieť si prácu",
     "lensHint": "Pohnite kurzorom a prečítajte si kód"
   },
   "projects": {
-    "eyebrow": "01 / Projekty",
+    "eyebrow": "01 / Osobné projekty",
     "visit": "Navštíviť {{name}}",
     "android": "Android čoskoro",
     "bio": "Bio",

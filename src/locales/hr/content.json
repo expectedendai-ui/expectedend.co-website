@@ -23,6 +23,16 @@
       "category": "Trgovina · U izradi",
       "action": "Uđite u trgovinu",
       "tagline": "Oprema za Odjel hidratacije."
+    },
+    "song-decoder": {
+      "category": "Glazba",
+      "tagline": "Čuj što tvoja glazba zaista govori.",
+      "badge": "Uskoro"
+    },
+    "mr-popular": {
+      "category": "Igre",
+      "tagline": "Igre o kojima sanjam od djetinjstva.",
+      "badge": "Uskoro"
     }
   },
   "proof": {

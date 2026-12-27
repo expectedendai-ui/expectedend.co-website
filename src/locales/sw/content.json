@@ -23,6 +23,16 @@
       "category": "Duka · Inaandaliwa",
       "action": "Ingia dukani",
       "tagline": "Vifaa vya Idara ya Maji."
+    },
+    "song-decoder": {
+      "category": "Muziki",
+      "tagline": "Sikia kile muziki wako unachosema kwa kweli.",
+      "badge": "Inakuja hivi karibuni"
+    },
+    "mr-popular": {
+      "category": "Michezo",
+      "tagline": "Michezo niliyotaka kuunda tangu utotoni.",
+      "badge": "Inakuja hivi karibuni"
     }
   },
   "proof": {

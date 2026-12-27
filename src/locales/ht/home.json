@@ -6,14 +6,13 @@
       "languages": "LANG",
       "years": "ANE AP KREYE SOU ENTÈNÈT, DEPI SIFAS LA RIVE NAN DEEP WEB"
     },
-    "eyebrow": "Pòtay pou <em>avni w ap espere a</em>",
     "title": "Objektif, <break/>bati <break/>ak bèlte.",
     "intro": "Expected End kreye lojisyèl byen panse, zouti pwodiktivite, eksperyans dijital ak kominote ki pwoche moun bò kote Bondye nan fason ki enteresan e ki fasil!",
     "cta": "Gade travay la",
     "lensHint": "Deplase kurseur ou pou li kòd la"
   },
   "projects": {
-    "eyebrow": "01 / Pwojè",
+    "eyebrow": "01 / Pwojè pèsonèl",
     "visit": "Vizite {{name}}",
     "android": "Android ap vini byento",
     "bio": "Bio",

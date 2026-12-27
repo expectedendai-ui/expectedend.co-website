@@ -23,6 +23,16 @@
       "category": "Tindahan · Ginagawa pa",
       "action": "Pumasok sa tindahan",
       "tagline": "Gamit para sa Departamento ng Hydration."
+    },
+    "song-decoder": {
+      "category": "Musika",
+      "tagline": "Pakinggan kung ano talaga ang sinasabi ng musika mo.",
+      "badge": "Malapit na"
+    },
+    "mr-popular": {
+      "category": "Mga laro",
+      "tagline": "Mga larong gusto ko nang gawin mula pagkabata.",
+      "badge": "Malapit na"
     }
   },
   "proof": {

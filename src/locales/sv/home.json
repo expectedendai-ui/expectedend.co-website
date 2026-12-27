@@ -6,14 +6,13 @@
       "languages": "SPRÅK",
       "years": "ÅR AV SKAPANDE ONLINE, FRÅN YTAN TILL DJUPA WEBBEN"
     },
-    "eyebrow": "Din väg till <em>en framtid och ett hopp</em>",
     "title": "Syfte, <break/>vackert <break/>byggt.",
     "intro": "Expected End skapar genomtänkt mjukvara, produktivitetsverktyg, digitala upplevelser och gemenskaper som för människor närmare Gud på spännande och enkla sätt!",
     "cta": "Se arbetet",
     "lensHint": "Flytta markören för att läsa koden"
   },
   "projects": {
-    "eyebrow": "01 / Projekt",
+    "eyebrow": "01 / Personliga projekt",
     "visit": "Besök {{name}}",
     "android": "Android kommer snart",
     "bio": "Bio",

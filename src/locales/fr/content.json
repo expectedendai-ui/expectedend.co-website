@@ -23,6 +23,16 @@
       "category": "Boutique · En préparation",
       "action": "Entrer dans la boutique",
       "tagline": "L’équipement officiel du Service Hydratation."
+    },
+    "song-decoder": {
+      "category": "Musique",
+      "tagline": "Écoutez ce que votre musique dit vraiment.",
+      "badge": "Bientôt"
+    },
+    "mr-popular": {
+      "category": "Jeux",
+      "tagline": "Des jeux que je rêvais de créer dans mon enfance.",
+      "badge": "Bientôt"
     }
   },
   "proof": {

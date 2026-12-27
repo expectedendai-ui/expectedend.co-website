@@ -6,14 +6,13 @@
       "languages": "PINULONGAN",
       "years": "KA TUIG SA PAGHIMO ONLINE, GIKAN SA IBABAW HANGTOD SA DEEP WEB"
     },
-    "eyebrow": "Pultahan paingon sa <em>kaugmaon nga imong gilauman</em>",
     "title": "Katuyoan, <break/>gitukod <break/>nga matahom.",
     "intro": "Ang Expected End naghimo og maampingong software, productivity tool, digital experience, ug mga komunidad nga nagdala sa mga tawo nga mas duol sa Dios sa makapahinam ug sayon nga mga paagi!",
     "cta": "Tan-awa ang mga buhat",
     "lensHint": "Ilihok ang cursor aron mabasa ang code"
   },
   "projects": {
-    "eyebrow": "01 / Mga Proyekto",
+    "eyebrow": "01 / Personal nga mga proyekto",
     "visit": "Bisitaha ang {{name}}",
     "android": "Hapit na sa Android",
     "bio": "Bio",
