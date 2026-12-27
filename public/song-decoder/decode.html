@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song Decoder | Expected End</title>
+<meta name="description" content="Paste a song's words and see what it keeps telling you. Free, private, no account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-variable-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--ink:#241041;--purple:#5B21B6;--deep:#3A1078;--lilac:#EFE6FF;--mist:#D9C6FF;--orchid:#B794FF;--dial:#FFE9A8;--needle:#C4245C;--soft:#5d4a7d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--lilac)}
+h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;font-weight:750;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem)}
+p{text-wrap:pretty}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(64px,9vw,112px)}
+:focus-visible{outline:3px solid var(--dial);outline-offset:3px;border-radius:6px}
+.light :focus-visible{outline-color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:12px;font:700 1rem/1.2 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--purple);color:#fff;transition:background .15s,transform .1s}
+.btn:hover{background:var(--deep)}.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--dial);color:var(--ink)}.btn.sun:hover{background:#fff3cb}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.line:hover{background:rgba(155,107,255,.16)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.top{background:var(--purple);color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;gap:28px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:12px;font:750 1.2rem Bricolage,sans-serif;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px}
+nav a:not(.brand){text-decoration:none;font-weight:600;padding-block:10px}nav a:not(.brand):hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(40px,6vw,80px) clamp(64px,8vw,104px)}
+h1{font-size:clamp(2.6rem,1.4rem + 5vw,5rem)}
+.hero>div:first-child>p{font-size:1.2rem;max-width:33em;margin:24px 0 32px;color:#f0e7ff}
+
+/* the stranger demo: same words, with and without the beat */
+.demo{background:var(--ink);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.demo-words{display:flex;flex-direction:column;justify-content:center;gap:2px;font:700 clamp(1.4rem,1.1rem + 1.2vw,1.9rem)/1.25 Bricolage,sans-serif}
+.demo-words span{display:block;opacity:.96;transform-origin:left}
+.demo[data-on=true] .demo-words span{color:var(--orchid)}
+.demo-words .hit{transform:scale(1.07);color:var(--dial)!important}
+.demo-note{color:var(--mist);margin:14px 0 18px;min-height:3.2em}
+.fine{font-size:.9rem;opacity:.85;margin-top:14px}
+
+/* tool */
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:40px;align-items:start}
+.tabs{display:inline-flex;padding:4px;border-radius:14px;background:var(--mist);margin-top:28px}
+.tabs button{border:0;background:none;font:700 1rem "DM Sans",sans-serif;color:var(--ink);padding:0 20px;min-height:44px;border-radius:10px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid #b9a0e6;border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{resize:vertical;min-height:250px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--orchid);outline-offset:0;border-color:var(--purple)}
+::placeholder{color:#7b699a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:18px}
+.hint{color:var(--soft);font-size:.95rem;margin-top:6px}
+.tap{display:flex;align-items:center;gap:16px}
+[hidden]{display:none!important}
+.result{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(20px,3vw,34px)}
+.meter{display:block;width:100%;height:auto;border-radius:14px}
+#needle{transform-origin:200px 196px;transform:rotate(0deg);transition:transform 1s cubic-bezier(.3,1.35,.5,1)}
+.result h3{font-size:1.75rem;margin:24px 0 8px}
+.result h4{font:700 1rem "DM Sans",sans-serif;margin:24px 0 8px;color:var(--orchid)}
+.result ul{list-style:none;padding:0}
+.result li{padding:10px 0;border-top:1px solid #4a3270;display:flex;justify-content:space-between;gap:18px;overflow-wrap:anywhere}
+.result li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.result li small{display:block;color:var(--mist);font-size:.95rem}
+.ask{font:650 1.25rem/1.35 Bricolage,sans-serif;margin-top:26px;color:var(--dial)}
+.result .row{margin-top:24px}
+
+.know{background:var(--mist)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px);margin-top:44px}
+.facts h3{font-size:1.4rem;margin-bottom:12px}
+.facts a{font-weight:600;font-size:.95rem}
+.facts p+p{margin-top:12px}
+.plain{max-width:44em;margin-top:52px;padding-top:28px;border-top:2px solid var(--orchid)}
+
+.file{background:var(--purple);color:#fff}
+.file .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px)}
+.file .row{margin-top:28px}
+.steps{padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:1px solid #8353d6}
+.steps li:before{content:counter(s);font:750 1.7rem/1.2 Bricolage,sans-serif;color:var(--dial)}
+.steps strong{display:block;font-size:1.15rem}
+
+.why{max-width:760px}
+.why p{font-size:1.2rem;margin-top:22px}
+blockquote{margin:44px 0 0;font:650 clamp(1.5rem,1.2rem + 1.4vw,2.1rem)/1.25 Bricolage,sans-serif;color:var(--purple)}
+cite{display:block;font:600 1rem "DM Sans",sans-serif;color:var(--soft);margin-top:12px}
+footer{background:var(--ink);color:var(--mist);padding:32px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:820px){.hero,.tool,.facts,.file .grid{grid-template-columns:1fr}nav a.hide{display:none}}
+@media(max-width:460px){.two{grid-template-columns:1fr;gap:0}.two>div{margin-bottom:18px}.two.f{margin-bottom:0}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.demo-words .hit{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="logo.svg" alt="">Song Decoder</a>
+    <a class="hide" href="./">Record wall</a>
+    <a class="hide" href="#decode">Decode a song</a>
+    <a class="hide" href="#file">Use it with your AI</a>
+    <a href="https://expectedend.co/">Expected End</a>
+  </nav>
+  <div class="wrap hero" id="top">
+    <div>
+      <h1>Would you let a stranger say that in your ear?</h1>
+      <p>If someone followed you around all day talking down to you, you'd walk away. Put the same words over a good beat and we sing along. Song Decoder helps you hear what the words are saying.</p>
+      <div class="row"><a class="btn sun" href="#decode">Decode a song</a><a class="btn line" href="#file">Get the file for your AI</a></div>
+    </div>
+    <div class="demo" id="demo" data-on="false">
+      <div class="demo-words" id="words"><span>You're not enough.</span><span>You'll never be enough.</span><span>Nobody's coming for you.</span><span>You're not enough.</span></div>
+      <p class="demo-note" id="demoNote" aria-live="polite">Read it out loud first. Then add the beat.</p>
+      <button class="btn sun" id="beat" aria-pressed="false">Add the beat</button>
+      <p class="fine">We made these lines up. The beat plays sound.</p>
+    </div>
+  </div>
+</header>
+
+<main class="light">
+<section id="decode">
+  <div class="wrap">
+    <h2>Decode a song</h2>
+    <div class="tabs" role="group" aria-label="What are you checking?"><button id="tabSong" aria-pressed="true">One song</button><button id="tabList" aria-pressed="false">A playlist</button></div>
+    <div class="tool" id="songTool">
+      <form id="form">
+        <div class="two f"><div><label for="title">Song</label><input id="title" autocomplete="off"></div><div><label for="artist">Artist</label><input id="artist" autocomplete="off"></div></div>
+        <div class="f"><button class="btn line" type="button" id="find">Find the lyrics</button><p class="hint" id="findHint">Opens a web search in a new tab. Copy the words, then come back.</p></div>
+        <div class="f"><label for="lyrics">Lyrics</label><textarea id="lyrics" placeholder="Paste the words here" aria-describedby="priv"></textarea><p class="hint" id="priv">What you paste stays on your device. We never see it.</p></div>
+        <div class="f tap"><button class="btn line" type="button" id="tap">Tap the beat</button><span id="bpm" class="hint" aria-live="polite">Optional. Tap along to find the speed.</span></div>
+        <div class="row"><button class="btn" type="submit">Decode it</button><button class="btn line" type="button" id="example">Try an example</button></div>
+        <p class="hint" id="formMsg" role="status"></p>
+      </form>
+      <div class="result" id="result" tabindex="-1">
+        <svg class="meter" viewBox="0 0 400 220" role="img" aria-labelledby="mt"><title id="mt">Scale from heals to trance</title>
+          <rect width="400" height="220" fill="#FFE9A8"/><g id="ticks" stroke="#241041" stroke-width="2.5"></g>
+          <path id="arcA" fill="none" stroke="#5B21B6" stroke-width="9"/><path id="arcB" fill="none" stroke="#B794FF" stroke-width="9"/><path id="arcC" fill="none" stroke="#C4245C" stroke-width="9"/>
+          <g fill="#241041" font-family="Bricolage,sans-serif" font-weight="750" font-size="17"><text x="22" y="206">Heals</text><text x="378" y="206" text-anchor="end">Trance</text></g>
+          <g id="needle"><path d="M200 196V58" stroke="#241041" stroke-width="4" stroke-linecap="round"/></g><circle cx="200" cy="196" r="11" fill="#241041"/></svg>
+        <h3 id="rTitle">Your song goes here</h3>
+        <p id="rText">Paste some lyrics and the needle shows which way the words pull: toward healing, or into a trance.</p>
+        <div id="rMore" hidden>
+          <div id="rMantra"><h4>What it repeats</h4><ul id="mantras"></ul></div>
+          <div id="rThemes"><h4>What it talks about</h4><ul id="themes"></ul></div>
+          <p id="rBeat" style="margin-top:22px"></p>
+          <p class="ask" id="rAsk"></p>
+          <div class="row"><button class="btn sun" id="copySong">Copy it all for my AI</button></div>
+          <p class="fine" id="copyMsg" role="status">This scale only counts words. It can miss jokes, stories and slang. Your AI can explain the meaning.</p>
+        </div>
+      </div>
+    </div>
+    <form class="tool" id="listTool" hidden>
+      <div>
+        <div class="f"><label for="list">Your playlist</label><textarea id="list" placeholder="One song per line: title, artist"></textarea></div>
+        <div class="f"><label for="purpose">What is it for?</label><select id="purpose"><option>Hype</option><option>Calm down</option><option>Focus</option><option>Gym</option><option>Pray</option><option>Sleep</option><option>Heal</option><option>Clean the house</option><option>Drive</option></select></div>
+        <button class="btn" type="submit">Copy it for my AI</button><p class="hint" id="listMsg" role="status"></p>
+      </div>
+      <div class="result"><h3 style="margin-top:0">Playlists need your AI</h3><p>A playlist is too many lyrics to paste by hand. This button copies your list and the Song Decoder instructions together. Paste it into ChatGPT, Gemini, Claude or any other AI.</p><p style="margin-top:14px">You'll get a score for every song, the ones that fight your mood, and a better order.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="know">
+  <div class="wrap">
+    <h2>What music does to you</h2>
+    <div class="facts">
+      <div><h3>It rewards you</h3><p>Your brain releases dopamine, a feel-good chemical, at the best part of a song, and even while you wait for it.</p><p><a href="https://doi.org/10.1038/nn.2726" rel="noopener">Nature Neuroscience, 2011</a></p></div>
+      <div><h3>The words count</h3><p>In a set of experiments, students who heard violent lyrics had more aggressive thoughts and feelings right after than students who heard similar songs without them.</p><p><a href="https://doi.org/10.1037/0022-3514.84.5.960" rel="noopener">Journal of Personality and Social Psychology, 2003</a></p></div>
+      <div><h3>It changes how we treat people</h3><p>Another study found that sexually aggressive lyrics led to more aggressive thoughts and behavior toward the opposite sex.</p><p><a href="https://doi.org/10.1177/0146167206288670" rel="noopener">Personality and Social Psychology Bulletin, 2006</a></p></div>
+    </div>
+    <div class="plain"><h3 style="font-size:1.6rem">Is secular music bad?</h3><p style="margin-top:12px">Secular just means it isn't about faith. A song about your grandmother's kitchen is secular. So the label can't tell you much. Ask what the song is teaching you, and whether you'd say those words over your own life.</p></div>
+  </div>
+</section>
+
+<section class="file" id="file">
+  <div class="wrap grid">
+    <div><h2>Take it to your own AI</h2><p style="margin-top:20px">Song Decoder is also a free text file. It teaches any AI to break down a song: what it says, what it repeats, how it may shape your mood, and how it reads through a Christian lens.</p>
+    <div class="row"><a class="btn sun" href="Song-Decoder.md" download>Download the file</a><button class="btn line" id="copyFile">Copy the text</button></div><p class="fine" id="fileMsg" role="status"></p></div>
+    <ol class="steps">
+      <li><span><strong>Get the file</strong>Download it, or copy the text if you're on your phone.</span></li>
+      <li><span><strong>Give it to your AI</strong>Start a new chat and paste it in, or attach the file.</span></li>
+      <li><span><strong>Send a song or playlist</strong>Paste the lyrics too when you can. AI sometimes makes lyrics up.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section><div class="wrap why">
+  <h2>Why I made this</h2>
+  <p>Would you listen to someone speak negativity into your ears all day? No. But we let music do it, because we don't see it.</p>
+  <p>I started putting my own songs and playlists into an AI to find out what they were really telling me. I want you to be able to do the same, and then choose for yourself.</p>
+  <p>Denzel Rigaud</p>
+  <blockquote>Keep thy heart with all diligence; for out of it are the issues of life.<cite>Proverbs 4:23, KJV</cite></blockquote>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Song Decoder, a project by Expected End</span><a href="https://expectedend.co/denzel-rigaud">Read Denzel's story</a></div></footer>
+
+<script type="module">
+import { decode } from './decoder.js';
+const $ = id => document.getElementById(id);
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+
+// meter: 1 (heals) sits at -60 degrees, 10 (trance) at +60
+const angle = n => (n - 5.5) / 4.5 * 60;
+const pt = (deg, r) => { const a = deg * Math.PI / 180; return [200 + r * Math.sin(a), 196 - r * Math.cos(a)].map(v => v.toFixed(1)).join(' '); };
+const arc = (a, b) => `M${pt(angle(a), 150)}A150 150 0 0 1 ${pt(angle(b), 150)}`;
+$('arcA').setAttribute('d', arc(1, 4.5)); $('arcB').setAttribute('d', arc(4.5, 7.5)); $('arcC').setAttribute('d', arc(7.5, 10));
+for (let n = 1; n <= 10; n++) {
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  l.setAttribute('d', `M${pt(angle(n), 158)}L${pt(angle(n), 170)}`); $('ticks').append(l);
+}
+
+let ctx;
+const audio = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+function thump(t, freq, len, gain, type = 'sine') {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (type === 'sine') o.frequency.exponentialRampToValueAtTime(45, t + len);
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
+}
+let timer, step = 0;
+const spans = [...$('words').children];
+function setBeat(on) {
+  clearInterval(timer); spans.forEach(s => s.classList.remove('hit'));
+  $('demo').dataset.on = on; $('beat').setAttribute('aria-pressed', on);
+  $('beat').textContent = on ? 'Take the beat away' : 'Add the beat';
+  $('demoNote').textContent = on ? 'Same words. Does it feel different now?' : 'Now read it again with no music. Would you let a friend say this to you?';
+  if (!on) return;
+  audio().resume(); step = 0;
+  const bass = [55, 55, 65.4, 49];
+  const tick = () => {
+    const t = ctx.currentTime + .02, b = step % 8;
+    if (b % 2 === 0) { thump(t, 150, .28, .6); spans.forEach((s, i) => s.classList.toggle('hit', i === b / 2)); }
+    else thump(t, 5200, .04, .03, 'square');
+    if (b % 4 !== 0) thump(t, bass[Math.floor(step / 8) % 4], .22, .16, 'triangle');
+    step++;
+  };
+  tick(); timer = setInterval(tick, 270);
+}
+$('beat').onclick = () => setBeat($('demo').dataset.on !== 'true');
+document.addEventListener('visibilitychange', () => { if (document.hidden && $('demo').dataset.on === 'true') setBeat(false); });
+
+$('find').onclick = () => {
+  const q = [$('title').value, $('artist').value].map(s => s.trim()).filter(Boolean).join(' ');
+  if (!q) { $('findHint').textContent = 'Type the song name first.'; $('title').focus(); return; }
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q + ' lyrics'), '_blank', 'noopener');
+};
+
+let taps = [], bpm = 0;
+$('tap').onclick = () => {
+  const now = performance.now();
+  if (taps.length && now - taps.at(-1) > 2500) taps = [];
+  taps.push(now); taps = taps.slice(-9);
+  if (taps.length < 4) { $('bpm').textContent = 'Keep tapping'; return; }
+  bpm = Math.round(60000 * (taps.length - 1) / (taps.at(-1) - taps[0]));
+  $('bpm').textContent = `About ${bpm} beats a minute`;
+};
+const beatText = b => !b ? '' : `The beat: about ${b} a minute. ` + (b < 80 ? 'Slow songs like this tend to settle your body down.' : b < 120 ? 'That is a steady, easy pace to get lost in.' : 'Fast songs like this tend to pump you up.');
+
+const SAY = {
+  heals: ['This one leans toward healing', 'Most of the words we know in this song build you up.'],
+  mixed: ['This one is mixed', 'It pulls both ways. Look at what it repeats, because that is the part that stays with you.'],
+  trance: ['This one leans toward a trance', 'Most of the words we know in this song are heavy. If you play it, play it on purpose.'],
+  unsure: ['The words alone can\u2019t tell us', 'There aren\u2019t enough clear words here to place the needle. Your AI can read it more closely.'],
+};
+function show() {
+  const r = decode($('lyrics').value);
+  if (!r.total) { $('formMsg').textContent = 'Paste some lyrics first.'; $('lyrics').focus(); return; }
+  $('formMsg').textContent = '';
+  $('needle').style.transform = `rotate(${r.enough ? angle(r.score) : 0}deg)`;
+  const name = $('title').value.trim();
+  $('rTitle').textContent = SAY[r.verdict][0] + (r.enough ? `: ${r.score} out of 10` : '');
+  $('mt').textContent = r.enough ? `${r.score} out of 10, where 1 heals and 10 is a deep trance` : 'Not enough words to score';
+  $('rText').textContent = (name ? name + '. ' : '') + SAY[r.verdict][1];
+  $('mantras').replaceChildren(...r.mantras.map(m => { const li = document.createElement('li'); li.append(el('span', m.text), el('b', `${m.n} times`)); return li; }));
+  $('rMantra').hidden = !r.mantras.length;
+  $('themes').replaceChildren(...r.themes.map(t => { const li = document.createElement('li'), s = el('span', t.name); s.append(el('small', t.words.join(', '))); li.append(s, el('b', t.n === 1 ? 'once' : `${t.n} times`)); return li; }));
+  $('rThemes').hidden = !r.themes.length;
+  $('rBeat').textContent = beatText(bpm); $('rBeat').hidden = !bpm;
+  $('rAsk').textContent = r.mantras.length ? 'Would you say its most repeated line over your own life?' : 'Would you say these words over your own life?';
+  $('rMore').hidden = false;
+  $('result').focus({ preventScroll: true });
+  $('result').scrollIntoView();
+}
+$('form').onsubmit = e => { e.preventDefault(); show(); };
+$('example').onclick = () => {
+  $('title').value = 'Same Old Night (made up)'; $('artist').value = '';
+  $('lyrics').value = `[Verse]\nPhone face down and the lights are low\nAll this money and nowhere to go\nI got wasted just to get to sleep\nTold my mother that the hurt ain't deep\n\n[Chorus]\nI'm better off alone\nI'm better off alone\nTurn it up until I'm numb\nI'm better off alone\n\n[Bridge]\nSomewhere there's a little light\nMaybe I'll believe tonight\n\n[Chorus]\nI'm better off alone\nI'm better off alone\nTurn it up until I'm numb\nI'm better off alone`;
+  show();
+};
+
+const file = () => fetch('Song-Decoder.md').then(r => { if (!r.ok) throw r; return r.text(); });
+async function copy(extra, msg, done) {
+  try {
+    const text = file().then(t => t + extra);
+    // Safari only allows copying after a wait when the promise itself is handed over
+    if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(t => new Blob([t], { type: 'text/plain' })) })]);
+    else await navigator.clipboard.writeText(await text);
+    msg.textContent = done;
+  } catch { msg.textContent = 'Your browser blocked the copy. Download the file instead, then paste your song after it.'; }
+}
+const GO = '\n\n---\n\nThe user already sent their music below, so skip the first message rule and decode it now.\n\n';
+$('copyFile').onclick = () => copy('', $('fileMsg'), 'Copied. Paste it into a new chat with your AI.');
+$('copySong').onclick = () => copy(`${GO}Song: ${$('title').value.trim() || 'not given'}\nArtist: ${$('artist').value.trim() || 'not given'}${bpm ? `\nTempo: about ${bpm} BPM` : ''}\nLyrics:\n${$('lyrics').value.trim()}\n`, $('copyMsg'), 'Copied. Paste it into a new chat with your AI.');
+$('listTool').onsubmit = e => {
+  e.preventDefault(); const l = $('list').value.trim();
+  if (!l) { $('listMsg').textContent = 'Add at least one song first.'; $('list').focus(); return; }
+  copy(`${GO}Playlist purpose: ${$('purpose').value}\nPlaylist:\n${l}\n`, $('listMsg'), 'Copied. Paste it into a new chat with your AI.');
+};
+const tab = song => { $('tabSong').setAttribute('aria-pressed', song); $('tabList').setAttribute('aria-pressed', !song); $('songTool').hidden = !song; $('listTool').hidden = song; };
+$('tabSong').onclick = () => tab(true); $('tabList').onclick = () => tab(false);
+</script>
+</body>
+</html>

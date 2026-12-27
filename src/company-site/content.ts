@@ -39,6 +39,32 @@ export const PROJECTS = [
     titleClassName: "",
   },
   {
+    name: "Song Decoder",
+    category: "Music",
+    destination: {
+      href: "/song-decoder/",
+      actionLabel: "Visit Song Decoder",
+    },
+    image: "/brand/song-decoder.webp",
+    tagline: "Hear what your music is really saying.",
+    badge: "In the works",
+    artVariant: "song-decoder",
+    titleClassName: "",
+  },
+  {
+    name: "Mr. Popular",
+    category: "Games",
+    destination: {
+      href: "/mrpopular/",
+      actionLabel: "Visit Mr. Popular",
+    },
+    image: "/brand/mr-popular.webp",
+    tagline: "The games I never finished as a kid.",
+    badge: "",
+    artVariant: "mr-popular",
+    titleClassName: "",
+  },
+  {
     name: "MyBibleLens Store",
     category: "Store · Coming soon",
     destination: {
@@ -63,26 +89,6 @@ export const PROJECTS = [
     badge: "",
     artVariant: "watercheck-store",
     titleClassName: "",
-  },
-] as const;
-
-/** Shown on the home page with no link until they are ready. */
-export const UPCOMING_PROJECTS = [
-  {
-    name: "Song Decoder",
-    category: "Music",
-    image: "/brand/song-decoder.webp",
-    tagline: "Hear what your music is really saying.",
-    badge: "Coming soon",
-    artVariant: "song-decoder",
-  },
-  {
-    name: "Mr. Popular",
-    category: "Games",
-    image: "/brand/mr-popular.webp",
-    tagline: "Games I always wanted to create as a kid.",
-    badge: "Coming soon",
-    artVariant: "mr-popular",
   },
 ] as const;
 

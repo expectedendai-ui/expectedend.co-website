@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "音乐",
       "tagline": "听听你的音乐真正在说什么。",
-      "badge": "即将推出"
+      "badge": "正在打造中",
+      "action": "访问 Song Decoder"
     },
     "mr-popular": {
       "category": "游戏",
-      "tagline": "我从小就一直想做的游戏。",
-      "badge": "即将推出"
+      "tagline": "小时候我一直没做完的游戏。",
+      "action": "访问 Mr. Popular"
     }
   },
   "proof": {

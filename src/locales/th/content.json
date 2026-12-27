@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "ดนตรี",
       "tagline": "ฟังสิ่งที่เพลงของคุณกำลังบอกจริงๆ",
-      "badge": "เร็วๆ นี้"
+      "badge": "กำลังพัฒนา",
+      "action": "ไปที่ Song Decoder"
     },
     "mr-popular": {
       "category": "เกม",
-      "tagline": "เกมที่อยากสร้างมาตั้งแต่เด็ก",
-      "badge": "เร็วๆ นี้"
+      "tagline": "เกมที่ผมสร้างไม่เสร็จตอนเด็ก",
+      "action": "ไปที่ Mr. Popular"
     }
   },
   "proof": {

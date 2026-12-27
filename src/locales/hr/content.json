@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Glazba",
       "tagline": "Čuj što tvoja glazba zaista govori.",
-      "badge": "Uskoro"
+      "badge": "U izradi",
+      "action": "Posjetite Song Decoder"
     },
     "mr-popular": {
       "category": "Igre",
-      "tagline": "Igre o kojima sanjam od djetinjstva.",
-      "badge": "Uskoro"
+      "tagline": "Igre koje kao dijete nikad nisam dovršio.",
+      "action": "Posjetite Mr. Popular"
     }
   },
   "proof": {

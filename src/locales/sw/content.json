@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Muziki",
       "tagline": "Sikia kile muziki wako unachosema kwa kweli.",
-      "badge": "Inakuja hivi karibuni"
+      "badge": "Inaandaliwa",
+      "action": "Tembelea Song Decoder"
     },
     "mr-popular": {
       "category": "Michezo",
-      "tagline": "Michezo niliyotaka kuunda tangu utotoni.",
-      "badge": "Inakuja hivi karibuni"
+      "tagline": "Michezo ambayo sikuwahi kumaliza kuitengeneza nilipokuwa mtoto.",
+      "action": "Tembelea Mr. Popular"
     }
   },
   "proof": {

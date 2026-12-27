@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Egwu",
       "tagline": "Nụrụ ihe egwu gị na-ekwu n'ezie.",
-      "badge": "Ọ na-abịa n'oge na-adịghị anya"
+      "badge": "A na-arụ ya",
+      "action": "Gaa na Song Decoder"
     },
     "mr-popular": {
       "category": "Egwuregwu",
-      "tagline": "Egwuregwu m na-achọ imepụta kemgbe m bụ nwata.",
-      "badge": "Ọ na-abịa n'oge na-adịghị anya"
+      "tagline": "Egwuregwu ndị m na-emechaghị imepụta mgbe m bụ nwata.",
+      "action": "Gaa na Mr. Popular"
     }
   },
   "proof": {

@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Muusig",
       "tagline": "Maqal waxa ay muusiggaagu run ahaantii leeyihiin.",
-      "badge": "Dhowaan"
+      "badge": "Waa la samaynayaa",
+      "action": "Booqo Song Decoder"
     },
     "mr-popular": {
       "category": "Ciyaaro",
-      "tagline": "Ciyaaro aan had iyo jeer jeclaa inaan sameeyo tan iyo carruurnimadii.",
-      "badge": "Dhowaan"
+      "tagline": "Ciyaaraha aanan weligay dhammaystirin samayntooda markii aan yaraa.",
+      "action": "Booqo Mr. Popular"
     }
   },
   "proof": {

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mr. Popular: Snow Day</title>
+<meta name="description" content="Ski down a mountain, hit the jumps and dodge the trees.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2f4a">
+<link rel="icon" href="../shared/icon.svg">
+<link rel="stylesheet" href="../shared/style.css">
+<script>
+// if the 3D can't start, show the words instead of a blank screen
+for (const n of ['error', 'unhandledrejection']) addEventListener(n, () => { const c = document.documentElement.classList; if (!c.contains('ready')) c.add('ready', 'failed'); }, true);
+</script>
+<script type="importmap">{"imports":{"three":"../shared/three/three.module.min.js","three/addons/":"../shared/three/"}}</script>
+</head>
+<body>
+<script type="module">import { run } from '../shared/downhill.js'; run('snow');</script>
+</body>
+</html>

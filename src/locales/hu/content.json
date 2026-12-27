@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Zene",
       "tagline": "Halld meg, mit mond valójában a zenéd.",
-      "badge": "Hamarosan"
+      "badge": "Készülőben",
+      "action": "Song Decoder megtekintése"
     },
     "mr-popular": {
       "category": "Játékok",
-      "tagline": "Játékok, amelyeket gyerekkorom óta szerettem volna megalkotni.",
-      "badge": "Hamarosan"
+      "tagline": "A játékok, amelyeket gyerekként sosem fejeztem be.",
+      "action": "Mr. Popular megtekintése"
     }
   },
   "proof": {

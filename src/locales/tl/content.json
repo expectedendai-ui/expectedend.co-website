@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Musika",
       "tagline": "Pakinggan kung ano talaga ang sinasabi ng musika mo.",
-      "badge": "Malapit na"
+      "badge": "Ginagawa pa",
+      "action": "Bisitahin ang Song Decoder"
     },
     "mr-popular": {
       "category": "Mga laro",
-      "tagline": "Mga larong gusto ko nang gawin mula pagkabata.",
-      "badge": "Malapit na"
+      "tagline": "Ang mga larong hindi ko natapos gawin noong bata ako.",
+      "action": "Bisitahin ang Mr. Popular"
     }
   },
   "proof": {

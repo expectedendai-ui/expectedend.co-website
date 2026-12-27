@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "음악",
       "tagline": "당신의 음악이 진짜 하는 말을 들어보세요.",
-      "badge": "곧 출시"
+      "badge": "준비 중",
+      "action": "Song Decoder 방문하기"
     },
     "mr-popular": {
       "category": "게임",
-      "tagline": "어릴 때부터 늘 만들고 싶었던 게임.",
-      "badge": "곧 출시"
+      "tagline": "어린 시절 끝내 완성하지 못한 게임들.",
+      "action": "Mr. Popular 방문하기"
     }
   },
   "proof": {

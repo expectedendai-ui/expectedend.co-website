@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Müzik",
       "tagline": "Müziğinin aslında ne söylediğini duy.",
-      "badge": "Çok yakında"
+      "badge": "Hazırlanıyor",
+      "action": "Ziyaret edin: Song Decoder"
     },
     "mr-popular": {
       "category": "Oyunlar",
-      "tagline": "Çocukluğumdan beri yapmak istediğim oyunlar.",
-      "badge": "Çok yakında"
+      "tagline": "Çocukken yapmayı hiç bitiremediğim oyunlar.",
+      "action": "Ziyaret edin: Mr. Popular"
     }
   },
   "proof": {

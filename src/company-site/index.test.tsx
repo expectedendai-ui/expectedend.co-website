@@ -50,11 +50,18 @@ describe("Expected End public site", () => {
     expect(screen.getAllByRole("link", { name: "Visit app" })[0]).toHaveAttribute("target", "_blank");
     expect(screen.queryByRole("link", { name: "Enter store" })).not.toBeInTheDocument();
     expect(screen.queryByText("Store · Coming soon")).not.toBeInTheDocument();
-    for (const name of ["Song Decoder", "Mr. Popular"]) {
-      const card = screen.getByRole("heading", { level: 3, name }).closest("article")!;
-      expect(within(card).getByText("Coming soon")).toBeInTheDocument();
-      expect(within(card).queryByRole("link")).not.toBeInTheDocument();
+    for (const [name, href] of [
+      ["Song Decoder", "/song-decoder/"],
+      ["Mr. Popular", "/mrpopular/"],
+    ]) {
+      const links = screen.getAllByRole("link", { name: `Visit ${name}` });
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute("href", href);
+        expect(fireEvent.click(link)).toBe(true); // left to the browser: these are pages of their own
+      }
     }
+    expect(window.location.pathname).toBe("/");
     expect(screen.getByText(/Everything I build under this company points toward the same mission/i)).toBeInTheDocument();
     expect(screen.queryByText("JARVIS")).not.toBeInTheDocument();
     expect(screen.queryByText("THE MENU")).not.toBeInTheDocument();
@@ -105,7 +112,7 @@ describe("Expected End public site", () => {
 
     expect(container.textContent).not.toMatch(/[↗↓]/);
     const actionIcons = container.querySelectorAll("svg[data-action-icon]");
-    expect(actionIcons).toHaveLength(4);
+    expect(actionIcons).toHaveLength(6);
     actionIcons.forEach((icon) => {
       expect(icon).toHaveAttribute("aria-hidden", "true");
       expect(icon).toHaveAttribute("focusable", "false");

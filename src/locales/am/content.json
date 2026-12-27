@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "ሙዚቃ",
       "tagline": "ሙዚቃዎ በእውነት የሚለውን ይስሙ።",
-      "badge": "በቅርቡ ይመጣል"
+      "badge": "በሥራ ላይ ነው",
+      "action": "Song Decoderን ይጎብኙ"
     },
     "mr-popular": {
       "category": "ጨዋታዎች",
-      "tagline": "ከልጅነቴ ጀምሮ ልፈጥራቸው የምመኛቸው ጨዋታዎች።",
-      "badge": "በቅርቡ ይመጣል"
+      "tagline": "በልጅነቴ መሥራት ጀምሬ ያልጨረስኳቸው ጨዋታዎች።",
+      "action": "Mr. Popularን ይጎብኙ"
     }
   },
   "proof": {

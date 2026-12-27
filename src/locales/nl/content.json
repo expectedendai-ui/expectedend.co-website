@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Muziek",
       "tagline": "Hoor wat je muziek echt zegt.",
-      "badge": "Binnenkort"
+      "badge": "In de maak",
+      "action": "Bezoek Song Decoder"
     },
     "mr-popular": {
       "category": "Games",
-      "tagline": "Games die ik als kind altijd al wilde maken.",
-      "badge": "Binnenkort"
+      "tagline": "De games die ik als kind nooit heb afgemaakt.",
+      "action": "Bezoek Mr. Popular"
     }
   },
   "proof": {

@@ -27,12 +27,13 @@
     "song-decoder": {
       "category": "Musik",
       "tagline": "Hör vad din musik egentligen säger.",
-      "badge": "Kommer snart"
+      "badge": "På gång",
+      "action": "Besök Song Decoder"
     },
     "mr-popular": {
       "category": "Spel",
-      "tagline": "Spel jag alltid har velat skapa, ända sedan barndomen.",
-      "badge": "Kommer snart"
+      "tagline": "Spelen jag aldrig gjorde klart som barn.",
+      "action": "Besök Mr. Popular"
     }
   },
   "proof": {
