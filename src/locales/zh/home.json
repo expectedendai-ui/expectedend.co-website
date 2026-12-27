@@ -6,14 +6,13 @@
       "languages": "种语言",
       "years": "年线上创作 从表层网络到深网"
     },
-    "eyebrow": "通往你<em>末后指望</em>的大门",
     "title": "以使命为本，<break/>用心打造，<break/>尽显美好。",
     "intro": "Expected End 打造用心的软件、效率工具、数字体验和社区，用轻松又有趣的方式，让人们更亲近上帝！",
     "cta": "查看作品",
     "lensHint": "移动光标，读出代码"
   },
   "projects": {
-    "eyebrow": "01 / 项目",
+    "eyebrow": "01 / 个人项目",
     "visit": "访问 {{name}}",
     "android": "Android 版即将推出",
     "bio": "简介",

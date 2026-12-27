@@ -6,14 +6,13 @@
       "languages": "NYELV",
       "years": "ÉV ONLINE ALKOTÁS, A FELSZÍNTŐL A MÉLYWEBIG"
     },
-    "eyebrow": "Kapu a <em>remélt jövőjéhez</em>",
     "title": "Cél, <break/>gyönyörűen <break/>megépítve.",
     "intro": "Az Expected End átgondolt szoftvereket, produktivitási eszközöket, digitális élményeket és közösségeket hoz létre, amelyek izgalmas és könnyű módon viszik közelebb az embereket Istenhez!",
     "cta": "A munkák megtekintése",
     "lensHint": "Mozgassa a kurzort, és olvassa a kódot"
   },
   "projects": {
-    "eyebrow": "01 / Projektek",
+    "eyebrow": "01 / Személyes projektek",
     "visit": "{{name}} megtekintése",
     "android": "Hamarosan Androidon",
     "bio": "Életrajz",

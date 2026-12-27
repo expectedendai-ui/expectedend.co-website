@@ -6,14 +6,13 @@
       "languages": "SPRACHEN",
       "years": "JAHRE ONLINE AM BAUEN, VON DER OBERFLÄCHE BIS INS DEEP WEB"
     },
-    "eyebrow": "Dein Tor zu <em>Zukunft und Hoffnung</em>",
     "title": "Sinn, <break/>schön <break/>gebaut.",
     "intro": "Expected End entwickelt durchdachte Software, Produktivitätstools, digitale Erlebnisse und Communities, die Menschen auf spannende und einfache Weise näher zu Gott bringen!",
     "cta": "Die Arbeit ansehen",
     "lensHint": "Bewege den Cursor, um den Code zu lesen"
   },
   "projects": {
-    "eyebrow": "01 / Projekte",
+    "eyebrow": "01 / Persönliche Projekte",
     "visit": "{{name}} besuchen",
     "android": "Android folgt bald",
     "bio": "Bio",

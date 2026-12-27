@@ -6,14 +6,13 @@
       "languages": "JEZIKA",
       "years": "GODINA STVARANJA NA INTERNETU, OD POVRŠINE DO DUBOKOG WEBA"
     },
-    "eyebrow": "Vrata prema <em>budućnosti kojoj se nadate</em>",
     "title": "Svrha, <break/>lijepo <break/>izgrađena.",
     "intro": "Expected End stvara promišljen softver, alate za produktivnost, digitalna iskustva i zajednice koje ljude približavaju Bogu na uzbudljive i jednostavne načine!",
     "cta": "Pogledajte radove",
     "lensHint": "Pomičite pokazivač da biste čitali kod"
   },
   "projects": {
-    "eyebrow": "01 / Projekti",
+    "eyebrow": "01 / Osobni projekti",
     "visit": "Posjetite {{name}}",
     "android": "Android uskoro",
     "bio": "Biografija",

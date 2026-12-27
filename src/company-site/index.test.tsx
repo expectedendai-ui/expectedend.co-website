@@ -13,7 +13,7 @@ describe("Expected End public site", () => {
   it("renders the approved mission and compact project destinations", () => {
     const { container } = render(<CompanySite leaving={false} onOpenArtWorld={vi.fn()} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "ExpectedEnd Purpose, built beautifully." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Purpose, built beautifully." })).toBeInTheDocument();
     expect(container.querySelector("video")).toBeNull();
     const hero = container.querySelector<HTMLElement>("[data-cyber-hero='home']");
     expect(hero).not.toBeNull();
@@ -50,6 +50,11 @@ describe("Expected End public site", () => {
     expect(screen.getAllByRole("link", { name: "Visit app" })[0]).toHaveAttribute("target", "_blank");
     expect(screen.queryByRole("link", { name: "Enter store" })).not.toBeInTheDocument();
     expect(screen.queryByText("Store · Coming soon")).not.toBeInTheDocument();
+    for (const name of ["Song Decoder", "Mr. Popular"]) {
+      const card = screen.getByRole("heading", { level: 3, name }).closest("article")!;
+      expect(within(card).getByText("Coming soon")).toBeInTheDocument();
+      expect(within(card).queryByRole("link")).not.toBeInTheDocument();
+    }
     expect(screen.getByText(/Everything I build under this company points toward the same mission/i)).toBeInTheDocument();
     expect(screen.queryByText("JARVIS")).not.toBeInTheDocument();
     expect(screen.queryByText("THE MENU")).not.toBeInTheDocument();

@@ -23,6 +23,16 @@
       "category": "Bolt · Készülőben",
       "action": "Belépés a boltba",
       "tagline": "Felszerelés a Hidratációs Osztálynak."
+    },
+    "song-decoder": {
+      "category": "Zene",
+      "tagline": "Halld meg, mit mond valójában a zenéd.",
+      "badge": "Hamarosan"
+    },
+    "mr-popular": {
+      "category": "Játékok",
+      "tagline": "Játékok, amelyeket gyerekkorom óta szerettem volna megalkotni.",
+      "badge": "Hamarosan"
     }
   },
   "proof": {

@@ -6,14 +6,13 @@
       "languages": "LANGUES",
       "years": "ANS À CRÉER EN LIGNE, DE LA SURFACE AU WEB PROFOND"
     },
-    "eyebrow": "La porte vers <em>l’avenir que vous espérez</em>",
     "title": "Du sens, <break/>conçu <break/>avec élégance.",
     "intro": "Expected End crée des logiciels réfléchis, des outils de productivité, des expériences numériques et des communautés qui rapprochent les gens de Dieu, de façon simple et enthousiasmante !",
     "cta": "Voir les projets",
     "lensHint": "Déplacez le curseur pour lire le code"
   },
   "projects": {
-    "eyebrow": "01 / Projets",
+    "eyebrow": "01 / Projets personnels",
     "visit": "Visiter {{name}}",
     "android": "Android arrive bientôt",
     "bio": "Bio",

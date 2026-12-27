@@ -6,14 +6,13 @@
       "languages": "LINGUE",
       "years": "ANNI A CREARE ONLINE, DALLA SUPERFICIE AL DEEP WEB"
     },
-    "eyebrow": "La porta verso <em>l’avvenire che speri</em>",
     "title": "Uno scopo, <break/>costruito <break/>con eleganza.",
     "intro": "Expected End crea software curati, strumenti di produttività, esperienze digitali e community che avvicinano le persone a Dio in modi entusiasmanti e semplici!",
     "cta": "Guarda i progetti",
     "lensHint": "Muovi il cursore per leggere il codice"
   },
   "projects": {
-    "eyebrow": "01 / Progetti",
+    "eyebrow": "01 / Progetti personali",
     "visit": "Visita {{name}}",
     "android": "Android in arrivo",
     "bio": "Bio",

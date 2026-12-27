@@ -6,14 +6,13 @@
       "languages": "ASỤSỤ",
       "years": "AFỌ NKE IWU IHE N'ỊNTANETỊ, SITE N'ELU RUO NA DEEP WEB"
     },
-    "eyebrow": "Ọnụ ụzọ gaa na <em>ọdịnihu gị na olileanya</em>",
     "title": "Ebumnuche, <break/>e wuru <break/>n'ịma mma.",
     "intro": "Expected End na-emepụta software e chere echiche nke ọma, ngwaọrụ na-eme ka ọrụ dị ngwa, ahụmịhe dijitalụ, na obodo ndị na-eme ka ndị mmadụ bịaruo Chineke nso n'ụzọ na-atọ ụtọ ma dị mfe!",
     "cta": "Lee ọrụ ahụ",
     "lensHint": "Megharịa cursor gị ka ị gụọ koodu ahụ"
   },
   "projects": {
-    "eyebrow": "01 / Ọrụ",
+    "eyebrow": "01 / Ọrụ nke onwe m",
     "visit": "Gaa na {{name}}",
     "android": "Android na-abịa n'oge na-adịghị anya",
     "bio": "Akụkọ ndụ",

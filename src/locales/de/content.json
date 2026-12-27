@@ -23,6 +23,16 @@
       "category": "Store · In Arbeit",
       "action": "Zum Store",
       "tagline": "Ausrüstung für die Trink-Abteilung."
+    },
+    "song-decoder": {
+      "category": "Musik",
+      "tagline": "Hör, was deine Musik wirklich sagt.",
+      "badge": "Bald erhältlich"
+    },
+    "mr-popular": {
+      "category": "Spiele",
+      "tagline": "Spiele, die ich schon als Kind immer machen wollte.",
+      "badge": "Bald erhältlich"
     }
   },
   "proof": {

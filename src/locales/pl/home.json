@@ -6,14 +6,13 @@
       "languages": "JĘZYKI",
       "years": "LAT TWORZENIA W SIECI, OD POWIERZCHNI PO DEEP WEB"
     },
-    "eyebrow": "Twoja droga ku <em>przyszłości i nadziei</em>",
     "title": "Cel, <break/>pięknie <break/>zbudowany.",
     "intro": "Expected End tworzy przemyślane oprogramowanie, narzędzia do produktywności, cyfrowe doświadczenia i społeczności, które w ciekawy i prosty sposób przybliżają ludzi do Boga!",
     "cta": "Zobacz realizacje",
     "lensHint": "Porusz kursorem, aby przeczytać kod"
   },
   "projects": {
-    "eyebrow": "01 / Projekty",
+    "eyebrow": "01 / Projekty osobiste",
     "visit": "Odwiedź {{name}}",
     "android": "Android już wkrótce",
     "bio": "Bio",

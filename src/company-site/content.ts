@@ -66,6 +66,26 @@ export const PROJECTS = [
   },
 ] as const;
 
+/** Shown on the home page with no link until they are ready. */
+export const UPCOMING_PROJECTS = [
+  {
+    name: "Song Decoder",
+    category: "Music",
+    image: "/brand/song-decoder.webp",
+    tagline: "Hear what your music is really saying.",
+    badge: "Coming soon",
+    artVariant: "song-decoder",
+  },
+  {
+    name: "Mr. Popular",
+    category: "Games",
+    image: "/brand/mr-popular.webp",
+    tagline: "Games I always wanted to create as a kid.",
+    badge: "Coming soon",
+    artVariant: "mr-popular",
+  },
+] as const;
+
 export type ProofIcon =
   | "mybiblelens"
   | "watercheck"

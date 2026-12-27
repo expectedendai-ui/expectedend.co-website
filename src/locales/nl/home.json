@@ -6,14 +6,13 @@
       "languages": "TALEN",
       "years": "JAAR ONLINE BOUWEN, VAN DE OPPERVLAKTE TOT HET DEEP WEB"
     },
-    "eyebrow": "Jouw poort naar <em>toekomst en hoop</em>",
     "title": "Met een doel, <break/>prachtig <break/>gebouwd.",
     "intro": "Expected End maakt doordachte software, productiviteitstools, digitale ervaringen en community's die mensen op een spannende en eenvoudige manier dichter bij God brengen!",
     "cta": "Bekijk het werk",
     "lensHint": "Beweeg je cursor om de code te lezen"
   },
   "projects": {
-    "eyebrow": "01 / Projecten",
+    "eyebrow": "01 / Persoonlijke projecten",
     "visit": "Bezoek {{name}}",
     "android": "Android komt binnenkort",
     "bio": "Bio",

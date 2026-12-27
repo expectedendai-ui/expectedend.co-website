@@ -6,14 +6,13 @@
       "languages": "LIMBI",
       "years": "ANI DE CREAȚIE ONLINE, DE LA SUPRAFAȚĂ PÂNĂ LA DEEP WEB"
     },
-    "eyebrow": "Poarta spre <em>viitorul pe care îl nădăjduiți</em>",
     "title": "Un scop, <break/>construit <break/>cu eleganță.",
     "intro": "Expected End creează software bine gândit, instrumente de productivitate, experiențe digitale și comunități care îi apropie pe oameni de Dumnezeu în moduri captivante și simple!",
     "cta": "Vedeți proiectele",
     "lensHint": "Mișcați cursorul ca să citiți codul"
   },
   "projects": {
-    "eyebrow": "01 / Proiecte",
+    "eyebrow": "01 / Proiecte personale",
     "visit": "Vizitați {{name}}",
     "android": "Android, în curând",
     "bio": "Bio",

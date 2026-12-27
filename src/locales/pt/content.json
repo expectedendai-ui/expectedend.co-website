@@ -23,6 +23,16 @@
       "category": "Loja · Em preparação",
       "action": "Entrar na loja",
       "tagline": "Equipamento oficial do Departamento de Hidratação."
+    },
+    "song-decoder": {
+      "category": "Música",
+      "tagline": "Ouça o que a sua música realmente diz.",
+      "badge": "Em breve"
+    },
+    "mr-popular": {
+      "category": "Jogos",
+      "tagline": "Jogos que eu sempre quis criar desde a infância.",
+      "badge": "Em breve"
     }
   },
   "proof": {

@@ -23,6 +23,16 @@
       "category": "Obchod · Pripravujeme",
       "action": "Vstúpiť do obchodu",
       "tagline": "Výbava pre oddelenie hydratácie."
+    },
+    "song-decoder": {
+      "category": "Hudba",
+      "tagline": "Vypočuj si, čo tvoja hudba naozaj hovorí.",
+      "badge": "Čoskoro"
+    },
+    "mr-popular": {
+      "category": "Hry",
+      "tagline": "Hry, o ktorých snívam od detstva.",
+      "badge": "Čoskoro"
     }
   },
   "proof": {

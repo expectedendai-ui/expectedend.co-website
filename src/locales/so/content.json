@@ -23,6 +23,16 @@
       "category": "Dukaan · Waa la samaynayaa",
       "action": "Gal dukaanka",
       "tagline": "Qalabka Waaxda Biyaha."
+    },
+    "song-decoder": {
+      "category": "Muusig",
+      "tagline": "Maqal waxa ay muusiggaagu run ahaantii leeyihiin.",
+      "badge": "Dhowaan"
+    },
+    "mr-popular": {
+      "category": "Ciyaaro",
+      "tagline": "Ciyaaro aan had iyo jeer jeclaa inaan sameeyo tan iyo carruurnimadii.",
+      "badge": "Dhowaan"
     }
   },
   "proof": {

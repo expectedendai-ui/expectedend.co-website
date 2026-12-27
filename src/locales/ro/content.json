@@ -23,6 +23,16 @@
       "category": "Magazin · În lucru",
       "action": "Intrați în magazin",
       "tagline": "Echipamentul oficial al Departamentului de Hidratare."
+    },
+    "song-decoder": {
+      "category": "Muzică",
+      "tagline": "Ascultă ce spune cu adevărat muzica ta.",
+      "badge": "În curând"
+    },
+    "mr-popular": {
+      "category": "Jocuri",
+      "tagline": "Jocuri pe care am vrut mereu să le creez, încă din copilărie.",
+      "badge": "În curând"
     }
   },
   "proof": {

@@ -6,14 +6,13 @@
       "languages": "IDIOMAS",
       "years": "ANOS CRIANDO ONLINE, DA SUPERFÍCIE À DEEP WEB"
     },
-    "eyebrow": "A porta para o <em>fim que você espera</em>",
     "title": "Propósito, <break/>feito <break/>com arte.",
     "intro": "A Expected End cria softwares bem pensados, ferramentas de produtividade, experiências digitais e comunidades que aproximam as pessoas de Deus de formas empolgantes e fáceis!",
     "cta": "Ver os projetos",
     "lensHint": "Mova o cursor para ler o código"
   },
   "projects": {
-    "eyebrow": "01 / Projetos",
+    "eyebrow": "01 / Projetos pessoais",
     "visit": "Visitar {{name}}",
     "android": "Android em breve",
     "bio": "Bio",

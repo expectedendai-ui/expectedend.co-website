@@ -6,14 +6,13 @@
       "languages": "LUGHA",
       "years": "MIAKA YA KUJENGA MTANDAONI, KUANZIA JUU HADI DEEP WEB"
     },
-    "eyebrow": "Lango la kuelekea <em>mwisho wako unaotarajiwa</em>",
     "title": "Kusudi, <break/>lililojengwa <break/>kwa uzuri.",
     "intro": "Expected End huunda programu zenye kufikiriwa vizuri, zana za tija, uzoefu wa kidijitali, na jumuiya zinazowaleta watu karibu na Mungu kwa njia za kusisimua na rahisi!",
     "cta": "Tazama kazi",
     "lensHint": "Sogeza kishale chako ili kusoma msimbo"
   },
   "projects": {
-    "eyebrow": "01 / Miradi",
+    "eyebrow": "01 / Miradi binafsi",
     "visit": "Tembelea {{name}}",
     "android": "Android inakuja hivi karibuni",
     "bio": "Wasifu",

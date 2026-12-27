@@ -23,6 +23,16 @@
       "category": "Ụlọ ahịa · A na-arụ ya",
       "action": "Banye n'ụlọ ahịa",
       "tagline": "Uwe na ihe maka Ngalaba Ịṅụ Mmiri."
+    },
+    "song-decoder": {
+      "category": "Egwu",
+      "tagline": "Nụrụ ihe egwu gị na-ekwu n'ezie.",
+      "badge": "Ọ na-abịa n'oge na-adịghị anya"
+    },
+    "mr-popular": {
+      "category": "Egwuregwu",
+      "tagline": "Egwuregwu m na-achọ imepụta kemgbe m bụ nwata.",
+      "badge": "Ọ na-abịa n'oge na-adịghị anya"
     }
   },
   "proof": {

@@ -6,14 +6,13 @@
       "languages": "언어",
       "years": "년간 온라인 제작, 표면 웹부터 딥 웹까지"
     },
-    "eyebrow": "당신의 <em>소망의 장래</em>로 향하는 관문",
     "title": "목적을 담아,<break/>아름답게<break/>만듭니다.",
     "intro": "Expected End는 세심한 소프트웨어, 생산성 도구, 디지털 경험, 커뮤니티를 만들어, 사람들이 즐겁고 쉽게 하나님께 더 가까이 갈 수 있도록 도와요!",
     "cta": "작업 보기",
     "lensHint": "커서를 움직여 코드를 읽어 보세요"
   },
   "projects": {
-    "eyebrow": "01 / 프로젝트",
+    "eyebrow": "01 / 개인 프로젝트",
     "visit": "{{name}} 방문하기",
     "android": "Android 곧 출시",
     "bio": "소개",

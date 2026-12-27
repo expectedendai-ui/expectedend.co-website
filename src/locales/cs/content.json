@@ -23,6 +23,16 @@
       "category": "Obchod · Pracujeme na tom",
       "action": "Vstoupit do obchodu",
       "tagline": "Výbava pro Oddělení hydratace."
+    },
+    "song-decoder": {
+      "category": "Hudba",
+      "tagline": "Poslechni si, co tvoje hudba opravdu říká.",
+      "badge": "Už brzy"
+    },
+    "mr-popular": {
+      "category": "Hry",
+      "tagline": "Hry, o kterých sním už od dětství.",
+      "badge": "Už brzy"
     }
   },
   "proof": {
