@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "የክርስትና መተግበሪያ",
-      "action": "መተግበሪያውን ይጎብኙ",
+      "action": "ድረ-ገጹን ይጎብኙ",
       "tagline": "የክርስትና መቅደስ መተግበሪያ።",
       "secondary": "የሕይወት ታሪክ",
-      "badge": "በApp Store ላይ"
+      "badge": "በቅርቡ እንደገና ይጀምራል"
     },
     "watercheck": {
       "category": "የውሃ መጠጣት ማህበረሰብ",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "የእምነት መተግበሪያ · iOS",
-      "status": "በApp Store ላይ"
+      "status": "በቅርቡ እንደገና ይጀምራል"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "የውሃ መጠጣት መተግበሪያ · iOS",
       "status": "በApp Store ላይ"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens ለAndroid",
-      "category": "Google Play",
-      "status": "የተዘጋ ሙከራ"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "ወሰን የሌለው ሸራ",
-      "status": "በሥራ ላይ"
+      "status": "በቅርቡ እንደገና ይጀምራል"
     },
     "journey-plans": {
       "name": "የJourney ዕቅዶች",
       "category": "የንባብ ዕቅዶች + ማኅተሞች",
-      "status": "በሥራ ላይ"
+      "status": "በቅርቡ እንደገና ይጀምራል"
     },
     "water-check-crews": {
       "name": "የWater Check ቡድኖች",

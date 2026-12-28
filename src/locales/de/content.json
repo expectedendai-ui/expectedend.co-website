@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "App für den christlichen Glauben",
-      "action": "App ansehen",
+      "action": "Website ansehen",
       "tagline": "Die Heiligtum-App für den christlichen Glauben.",
       "secondary": "Bio",
-      "badge": "Im App Store"
+      "badge": "Neustart in Kürze"
     },
     "watercheck": {
       "category": "Community fürs Trinken",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Glaubens-App · iOS",
-      "status": "Im App Store"
+      "status": "Neustart in Kürze"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Trink-App · iOS",
       "status": "Im App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens für Android",
-      "category": "Google Play",
-      "status": "Geschlossener Test"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Unendliche Leinwand",
-      "status": "Live"
+      "status": "Neustart in Kürze"
     },
     "journey-plans": {
       "name": "Journey-Pläne",
       "category": "Lesepläne + Siegel",
-      "status": "Live"
+      "status": "Neustart in Kürze"
     },
     "water-check-crews": {
       "name": "Water Check Crews",

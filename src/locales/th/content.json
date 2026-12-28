@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "แอปคริสเตียน",
-      "action": "ไปที่แอป",
+      "action": "ไปที่เว็บไซต์",
       "tagline": "แอปสถานศักดิ์สิทธิ์สำหรับคริสเตียน",
       "secondary": "ประวัติ",
-      "badge": "มีบน App Store"
+      "badge": "กำลังจะเปิดตัวใหม่เร็วๆ นี้"
     },
     "watercheck": {
       "category": "คอมมูนิตี้การดื่มน้ำ",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "แอปความเชื่อ · iOS",
-      "status": "มีบน App Store"
+      "status": "กำลังจะเปิดตัวใหม่เร็วๆ นี้"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "แอปดื่มน้ำ · iOS",
       "status": "มีบน App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens สำหรับ Android",
-      "category": "Google Play",
-      "status": "ทดสอบแบบปิด"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "ผืนผ้าใบไร้ขอบเขต",
-      "status": "ใช้งานได้แล้ว"
+      "status": "กำลังจะเปิดตัวใหม่เร็วๆ นี้"
     },
     "journey-plans": {
       "name": "แผน Journey",
       "category": "แผนการอ่าน + ตรา",
-      "status": "ใช้งานได้แล้ว"
+      "status": "กำลังจะเปิดตัวใหม่เร็วๆ นี้"
     },
     "water-check-crews": {
       "name": "แก๊ง Water Check",

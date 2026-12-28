@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "ခရစ်ယာန် အက်ပ်",
-      "action": "အက်ပ်သို့ သွားရန်",
+      "action": "ဝဘ်ဆိုက်သို့ သွားရန်",
       "tagline": "ခရစ်ယာန်ဘာသာအတွက် သန့်ရှင်းရာ အက်ပ်။",
       "secondary": "ကိုယ်ရေးအကျဉ်း",
-      "badge": "App Store တွင် ရနိုင်ပြီ"
+      "badge": "မကြာမီ ပြန်လည်မိတ်ဆက်မည်"
     },
     "watercheck": {
       "category": "ရေဓာတ် အသိုင်းအဝိုင်း",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "ယုံကြည်ခြင်း အက်ပ် · iOS",
-      "status": "App Store တွင် ရနိုင်ပြီ"
+      "status": "မကြာမီ ပြန်လည်မိတ်ဆက်မည်"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "ရေဓာတ် အက်ပ် · iOS",
       "status": "App Store တွင် ရနိုင်ပြီ"
     },
-    "mybiblelens-for-android": {
-      "name": "Android အတွက် MyBibleLens",
-      "category": "Google Play",
-      "status": "အပိတ် စမ်းသပ်ဆဲ"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "အကန့်အသတ်မရှိ ကင်းဗတ်",
-      "status": "အသုံးပြုနိုင်ပြီ"
+      "status": "မကြာမီ ပြန်လည်မိတ်ဆက်မည်"
     },
     "journey-plans": {
       "name": "Journey အစီအစဉ်များ",
       "category": "ဖတ်ရှုမှု အစီအစဉ်များ + တံဆိပ်များ",
-      "status": "အသုံးပြုနိုင်ပြီ"
+      "status": "မကြာမီ ပြန်လည်မိတ်ဆက်မည်"
     },
     "water-check-crews": {
       "name": "Water Check အဖွဲ့များ",

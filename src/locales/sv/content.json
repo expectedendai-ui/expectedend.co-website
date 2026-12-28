@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "App för kristen tro",
-      "action": "Besök appen",
+      "action": "Besök webbplatsen",
       "tagline": "Fristadsappen för kristen tro.",
       "secondary": "Bio",
-      "badge": "På App Store"
+      "badge": "Relanseras snart"
     },
     "watercheck": {
       "category": "Gemenskap kring vätska",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Trosapp · iOS",
-      "status": "På App Store"
+      "status": "Relanseras snart"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Vätskeapp · iOS",
       "status": "På App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens för Android",
-      "category": "Google Play",
-      "status": "Stängt test"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Oändlig canvas",
-      "status": "Live"
+      "status": "Relanseras snart"
     },
     "journey-plans": {
       "name": "Journey-planer",
       "category": "Läsplaner + sigill",
-      "status": "Live"
+      "status": "Relanseras snart"
     },
     "water-check-crews": {
       "name": "Water Check-gäng",

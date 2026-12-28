@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Hristiyanlık uygulaması",
-      "action": "Uygulamayı ziyaret et",
+      "action": "Web sitesini ziyaret et",
       "tagline": "Hristiyanlık için Sığınak Uygulaması.",
       "secondary": "Biyografi",
-      "badge": "App Store'da"
+      "badge": "Çok yakında yeniden yayında"
     },
     "watercheck": {
       "category": "Hidrasyon topluluğu",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "İnanç uygulaması · iOS",
-      "status": "App Store'da"
+      "status": "Çok yakında yeniden yayında"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hidrasyon uygulaması · iOS",
       "status": "App Store'da"
     },
-    "mybiblelens-for-android": {
-      "name": "Android için MyBibleLens",
-      "category": "Google Play",
-      "status": "Kapalı test"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Sonsuz tuval",
-      "status": "Yayında"
+      "status": "Çok yakında yeniden yayında"
     },
     "journey-plans": {
       "name": "Journey planları",
       "category": "Okuma planları + mühürler",
-      "status": "Yayında"
+      "status": "Çok yakında yeniden yayında"
     },
     "water-check-crews": {
       "name": "Water Check Ekipleri",

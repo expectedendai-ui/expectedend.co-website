@@ -63,7 +63,7 @@ const PERSON_SCHEMA = {
       "@id": "https://expectedend.co/#mybiblelens",
       name: "MyBibleLens",
       url: "https://mybiblelens.us/",
-      sameAs: ["https://www.wikidata.org/wiki/Q141251174", "https://apps.apple.com/us/app/mybiblelens/id6764069602"],
+      sameAs: ["https://www.wikidata.org/wiki/Q141251174"],
     },
     {
       "@type": "SoftwareApplication",

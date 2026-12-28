@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Áàpù Kristẹni",
-      "action": "Ṣàbẹ̀wò sí áàpù",
+      "action": "Ṣàbẹ̀wò sí ojú-òpó wẹ́ẹ̀bù",
       "tagline": "Áàpù Ibi Mímọ́ Kristẹni.",
       "secondary": "Ìtàn ṣókí",
-      "badge": "Lórí App Store"
+      "badge": "Ìtúnbẹ̀rẹ̀ ń bọ̀ láìpẹ́"
     },
     "watercheck": {
       "category": "Àwùjọ mímu omi",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Áàpù ìgbàgbọ́ · iOS",
-      "status": "Lórí App Store"
+      "status": "Ìtúnbẹ̀rẹ̀ ń bọ̀ láìpẹ́"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Áàpù mímu omi · iOS",
       "status": "Lórí App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens fún Android",
-      "category": "Google Play",
-      "status": "Ìdánwò àdáni"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Kanfasi aláìlópin",
-      "status": "Ó ti jáde"
+      "status": "Ìtúnbẹ̀rẹ̀ ń bọ̀ láìpẹ́"
     },
     "journey-plans": {
       "name": "Àwọn ètò Journey",
       "category": "Àwọn ètò kíkà + èdìdí",
-      "status": "Ó ti jáde"
+      "status": "Ìtúnbẹ̀rẹ̀ ń bọ̀ láìpẹ́"
     },
     "water-check-crews": {
       "name": "Àwọn Ẹgbẹ́ Water Check",

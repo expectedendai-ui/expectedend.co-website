@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Abka Masiixiga",
-      "action": "Booqo abka",
+      "action": "Booqo bogga",
       "tagline": "Abka Meesha Quduuska ah ee Masiixiga.",
       "secondary": "Taariikh nololeed",
-      "badge": "Ku jira App Store"
+      "badge": "Dhowaan ayaa dib loo daah-furayaa"
     },
     "watercheck": {
       "category": "Bulshada biyo cabbidda",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Abka iimaanka · iOS",
-      "status": "Ku jira App Store"
+      "status": "Dhowaan ayaa dib loo daah-furayaa"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Abka biyo cabbidda · iOS",
       "status": "Ku jira App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens ee Android",
-      "category": "Google Play",
-      "status": "Tijaabo xidhan"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Kanfas aan dhammaad lahayn",
-      "status": "Shaqaynaya"
+      "status": "Dhowaan ayaa dib loo daah-furayaa"
     },
     "journey-plans": {
       "name": "Qorshayaasha Journey",
       "category": "Qorshayaasha akhriska + shaabado",
-      "status": "Shaqaynaya"
+      "status": "Dhowaan ayaa dib loo daah-furayaa"
     },
     "water-check-crews": {
       "name": "Kooxaha Water Check",

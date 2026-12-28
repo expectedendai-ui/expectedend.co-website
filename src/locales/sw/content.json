@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Programu ya Kikristo",
-      "action": "Tembelea programu",
+      "action": "Tembelea tovuti",
       "tagline": "Programu ya Patakatifu pa Ukristo.",
       "secondary": "Wasifu",
-      "badge": "Kwenye App Store"
+      "badge": "Inazinduliwa upya hivi karibuni"
     },
     "watercheck": {
       "category": "Jumuiya ya unywaji maji",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Programu ya imani · iOS",
-      "status": "Kwenye App Store"
+      "status": "Inazinduliwa upya hivi karibuni"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Programu ya unywaji maji · iOS",
       "status": "Kwenye App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens kwa Android",
-      "category": "Google Play",
-      "status": "Majaribio ya ndani"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Turubai isiyo na mwisho",
-      "status": "Iko hewani"
+      "status": "Inazinduliwa upya hivi karibuni"
     },
     "journey-plans": {
       "name": "Mipango ya Journey",
       "category": "Mipango ya kusoma + mihuri",
-      "status": "Iko hewani"
+      "status": "Inazinduliwa upya hivi karibuni"
     },
     "water-check-crews": {
       "name": "Vikundi vya Water Check",

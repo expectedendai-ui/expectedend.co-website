@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Χριστιανική εφαρμογή",
-      "action": "Δείτε την εφαρμογή",
+      "action": "Δείτε τον ιστότοπο",
       "tagline": "Η εφαρμογή-καταφύγιο για χριστιανούς.",
       "secondary": "Βιογραφικό",
-      "badge": "Στο App Store"
+      "badge": "Επανακυκλοφορεί σύντομα"
     },
     "watercheck": {
       "category": "Κοινότητα ενυδάτωσης",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Εφαρμογή πίστης · iOS",
-      "status": "Στο App Store"
+      "status": "Επανακυκλοφορεί σύντομα"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Εφαρμογή ενυδάτωσης · iOS",
       "status": "Στο App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens για Android",
-      "category": "Google Play",
-      "status": "Κλειστή δοκιμή"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Άπειρος καμβάς",
-      "status": "Σε λειτουργία"
+      "status": "Επανακυκλοφορεί σύντομα"
     },
     "journey-plans": {
       "name": "Πλάνα Journey",
       "category": "Πλάνα ανάγνωσης + σφραγίδες",
-      "status": "Σε λειτουργία"
+      "status": "Επανακυκλοφορεί σύντομα"
     },
     "water-check-crews": {
       "name": "Παρέες του The Water Check",

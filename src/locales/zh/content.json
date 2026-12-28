@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "基督信仰应用",
-      "action": "访问应用",
+      "action": "访问网站",
       "tagline": "基督信仰圣所应用。",
       "secondary": "简介",
-      "badge": "已上架 App Store"
+      "badge": "即将重新上线"
     },
     "watercheck": {
       "category": "补水社区",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "信仰应用 · iOS",
-      "status": "已上架 App Store"
+      "status": "即将重新上线"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "补水应用 · iOS",
       "status": "已上架 App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens Android 版",
-      "category": "Google Play",
-      "status": "封闭测试中"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "无限画布",
-      "status": "已上线"
+      "status": "即将重新上线"
     },
     "journey-plans": {
       "name": "Journey 计划",
       "category": "读经计划 + 印章",
-      "status": "已上线"
+      "status": "即将重新上线"
     },
     "water-check-crews": {
       "name": "Water Check 小队",

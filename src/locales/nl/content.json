@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Christelijke app",
-      "action": "Bekijk de app",
+      "action": "Bekijk de website",
       "tagline": "De heiligdomsapp voor het christelijk geloof.",
       "secondary": "Bio",
-      "badge": "In de App Store"
+      "badge": "Binnenkort opnieuw gelanceerd"
     },
     "watercheck": {
       "category": "Hydratatiecommunity",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Geloofsapp · iOS",
-      "status": "In de App Store"
+      "status": "Binnenkort opnieuw gelanceerd"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hydratatie-app · iOS",
       "status": "In de App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens voor Android",
-      "category": "Google Play",
-      "status": "Gesloten test"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Oneindig canvas",
-      "status": "Live"
+      "status": "Binnenkort opnieuw gelanceerd"
     },
     "journey-plans": {
       "name": "Journey-plannen",
       "category": "Leesplannen + zegels",
-      "status": "Live"
+      "status": "Binnenkort opnieuw gelanceerd"
     },
     "water-check-crews": {
       "name": "Water Check Ploegen",

@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "キリスト教アプリ",
-      "action": "アプリを見る",
+      "action": "ウェブサイトを見る",
       "tagline": "キリスト教の聖域アプリ。",
       "secondary": "紹介",
-      "badge": "App Store で配信中"
+      "badge": "近日再リリース"
     },
     "watercheck": {
       "category": "水分補給コミュニティ",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "信仰アプリ · iOS",
-      "status": "App Store で配信中"
+      "status": "近日再リリース"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "水分補給アプリ · iOS",
       "status": "App Store で配信中"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens Android 版",
-      "category": "Google Play",
-      "status": "クローズドテスト中"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "無限キャンバス",
-      "status": "公開中"
+      "status": "近日再リリース"
     },
     "journey-plans": {
       "name": "Journey プラン",
       "category": "聖書通読プラン + 印章",
-      "status": "公開中"
+      "status": "近日再リリース"
     },
     "water-check-crews": {
       "name": "Water Check の仲間",

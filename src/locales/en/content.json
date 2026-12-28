@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Christianity app",
-      "action": "Visit app",
+      "action": "Visit website",
       "tagline": "The Sanctuary App for Christianity.",
       "secondary": "Bio",
-      "badge": "On the App Store"
+      "badge": "Relaunch coming soon"
     },
     "watercheck": {
       "category": "Hydration community",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Faith app · iOS",
-      "status": "On the App Store"
+      "status": "Relaunch coming soon"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hydration app · iOS",
       "status": "On the App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens for Android",
-      "category": "Google Play",
-      "status": "Closed testing"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Infinite canvas",
-      "status": "Live"
+      "status": "Relaunch coming soon"
     },
     "journey-plans": {
       "name": "Journey plans",
       "category": "Reading plans + seals",
-      "status": "Live"
+      "status": "Relaunch coming soon"
     },
     "water-check-crews": {
       "name": "Water Check Crews",

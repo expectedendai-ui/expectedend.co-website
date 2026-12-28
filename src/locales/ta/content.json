@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "கிறிஸ்தவ ஆப்",
-      "action": "ஆப்பைப் பாருங்கள்",
+      "action": "இணையதளத்தைப் பாருங்கள்",
       "tagline": "கிறிஸ்தவ விசுவாசத்திற்கான பரிசுத்த இட ஆப்.",
       "secondary": "அறிமுகம்",
-      "badge": "App Store-இல்"
+      "badge": "விரைவில் மீண்டும் அறிமுகம்"
     },
     "watercheck": {
       "category": "நீரேற்ற சமூகம்",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "விசுவாச ஆப் · iOS",
-      "status": "App Store-இல்"
+      "status": "விரைவில் மீண்டும் அறிமுகம்"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "நீரேற்ற ஆப் · iOS",
       "status": "App Store-இல்"
     },
-    "mybiblelens-for-android": {
-      "name": "Android-க்கான MyBibleLens",
-      "category": "Google Play",
-      "status": "மூடிய சோதனை"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "முடிவற்ற கேன்வாஸ்",
-      "status": "லைவ்"
+      "status": "விரைவில் மீண்டும் அறிமுகம்"
     },
     "journey-plans": {
       "name": "Journey திட்டங்கள்",
       "category": "வாசிப்புத் திட்டங்கள் + முத்திரைகள்",
-      "status": "லைவ்"
+      "status": "விரைவில் மீண்டும் அறிமுகம்"
     },
     "water-check-crews": {
       "name": "Water Check குழுக்கள்",

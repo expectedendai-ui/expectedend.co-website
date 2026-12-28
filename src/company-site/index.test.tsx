@@ -47,7 +47,10 @@ describe("Expected End public site", () => {
     const myBibleLensArtwork = screen.getByRole("link", { name: "Visit MyBibleLens" });
     expect(myBibleLensArtwork).toHaveAttribute("target", "_blank");
     expect(myBibleLensArtwork).toHaveAttribute("rel", "noreferrer");
-    expect(screen.getAllByRole("link", { name: "Visit app" })[0]).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: "Visit website" })).toHaveAttribute("target", "_blank");
+    const relaunch = screen.getByRole("link", { name: "MyBibleLens: Relaunch coming soon" });
+    expect(relaunch).toHaveAttribute("href", "https://mybiblelens.us/");
+    expect(document.querySelector('a[href*="apps.apple.com/us/app/mybiblelens"]')).toBeNull();
     expect(screen.queryByRole("link", { name: "Enter store" })).not.toBeInTheDocument();
     expect(screen.queryByText("Store · Coming soon")).not.toBeInTheDocument();
     for (const [name, href] of [
@@ -76,7 +79,7 @@ describe("Expected End public site", () => {
     fireEvent.click(screen.getAllByRole("link", { name: "Visit app" }).find((link) => link.getAttribute("href") === "/thewatercheckpage")!, {
       ctrlKey: true,
     });
-    fireEvent.click(screen.getAllByRole("link", { name: "Visit app" })[0], {
+    fireEvent.click(screen.getByRole("link", { name: "Visit website" }), {
       ctrlKey: true,
     });
     window.removeEventListener("click", stopJSDOMNavigation);
@@ -150,7 +153,7 @@ describe("Expected End public site", () => {
     const projects = rows.flatMap((row) => within(row).getAllByRole("listitem"));
     expect(projects.length).toBeGreaterThanOrEqual(20);
     expect(within(rows[0]).getByText("MyBibleLens")).toBeInTheDocument();
-    expect(within(rows[0]).getByText("Closed testing")).toBeInTheDocument();
+    expect(within(rows[0]).getByText("In development")).toBeInTheDocument();
     expect(proof.querySelectorAll("ul[aria-hidden='true']")).toHaveLength(2);
     expect(within(proof).getByRole("link", { name: "Start yours" })).toHaveAttribute("href", "#services");
   });

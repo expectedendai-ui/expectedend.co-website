@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Aplikasi Kristiani",
-      "action": "Kunjungi aplikasi",
+      "action": "Kunjungi situs web",
       "tagline": "Aplikasi Sanctuary untuk Umat Kristiani.",
       "secondary": "Bio",
-      "badge": "Ada di App Store"
+      "badge": "Segera diluncurkan kembali"
     },
     "watercheck": {
       "category": "Komunitas hidrasi",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikasi iman · iOS",
-      "status": "Ada di App Store"
+      "status": "Segera diluncurkan kembali"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikasi hidrasi · iOS",
       "status": "Ada di App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens untuk Android",
-      "category": "Google Play",
-      "status": "Pengujian tertutup"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Kanvas tanpa batas",
-      "status": "Tersedia"
+      "status": "Segera diluncurkan kembali"
     },
     "journey-plans": {
       "name": "Rencana Journey",
       "category": "Rencana bacaan + meterai",
-      "status": "Tersedia"
+      "status": "Segera diluncurkan kembali"
     },
     "water-check-crews": {
       "name": "Geng Water Check",

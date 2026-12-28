@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "ख्रीष्टियन एप",
-      "action": "एप हेर्नुहोस्",
+      "action": "वेबसाइट हेर्नुहोस्",
       "tagline": "ख्रीष्टियन विश्वासका लागि पवित्र स्थल एप।",
       "secondary": "परिचय",
-      "badge": "App Store मा"
+      "badge": "छिट्टै पुनः सुरु हुँदैछ"
     },
     "watercheck": {
       "category": "हाइड्रेसन समुदाय",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "विश्वास एप · iOS",
-      "status": "App Store मा"
+      "status": "छिट्टै पुनः सुरु हुँदैछ"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "हाइड्रेसन एप · iOS",
       "status": "App Store मा"
     },
-    "mybiblelens-for-android": {
-      "name": "Android का लागि MyBibleLens",
-      "category": "Google Play",
-      "status": "बन्द परीक्षण"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "अनन्त क्यानभास",
-      "status": "लाइभ"
+      "status": "छिट्टै पुनः सुरु हुँदैछ"
     },
     "journey-plans": {
       "name": "Journey योजनाहरू",
       "category": "पढ्ने योजनाहरू + छापहरू",
-      "status": "लाइभ"
+      "status": "छिट्टै पुनः सुरु हुँदैछ"
     },
     "water-check-crews": {
       "name": "Water Check टोलीहरू",

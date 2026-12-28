@@ -95,10 +95,11 @@ describe("public-content deployment guard", () => {
     );
     expect(organizationSchema.sameAs).toEqual(
       expect.arrayContaining([
-        "https://apps.apple.com/us/app/mybiblelens/id6764069602",
         "https://apps.apple.com/us/app/the-water-check/id6799461651",
       ])
     );
+    expect(indexHtml).not.toContain("apps.apple.com/us/app/mybiblelens");
+    expect(indexHtml).toContain("MyBibleLens: relaunch coming soon");
     expect(indexHtml).toContain("<title>ExpectedEnd: Makers of MyBibleLens &amp; The Water Check</title>");
     expect(indexHtml).toContain('"@type": "WebSite"');
     expect(indexHtml).not.toContain("noindex");

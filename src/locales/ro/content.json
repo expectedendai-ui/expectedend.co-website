@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Aplicație creștină",
-      "action": "Vizitați aplicația",
+      "action": "Vizitați site-ul",
       "tagline": "Aplicația Sanctuar pentru creștinism.",
       "secondary": "Bio",
-      "badge": "Pe App Store"
+      "badge": "Relansare în curând"
     },
     "watercheck": {
       "category": "Comunitate pentru hidratare",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplicație de credință · iOS",
-      "status": "Pe App Store"
+      "status": "Relansare în curând"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplicație de hidratare · iOS",
       "status": "Pe App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens pentru Android",
-      "category": "Google Play",
-      "status": "Testare închisă"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Pânză infinită",
-      "status": "Disponibil"
+      "status": "Relansare în curând"
     },
     "journey-plans": {
       "name": "Planuri Journey",
       "category": "Planuri de citire + sigilii",
-      "status": "Disponibil"
+      "status": "Relansare în curând"
     },
     "water-check-crews": {
       "name": "Găștile Water Check",
