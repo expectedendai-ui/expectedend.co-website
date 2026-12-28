@@ -16,7 +16,7 @@ type ContactDetails = {
   message: string;
 };
 
-const CONTACT_ADDRESS = "expectedendai@gmail.com";
+const CONTACT_ADDRESS = "info@expectedend.co";
 
 const CONTACT_SOURCE_PARAMETERS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
 

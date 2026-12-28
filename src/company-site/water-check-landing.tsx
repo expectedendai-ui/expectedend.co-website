@@ -329,7 +329,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               <h4>{t("landing.foot.help")}</h4>
               <ul>
                 <li>
-                  <a href="mailto:expectedendai@gmail.com?subject=The%20Water%20Check%20support">{t("landing.foot.email")}</a>
+                  <a href="mailto:info@expectedend.co?subject=The%20Water%20Check%20support">{t("landing.foot.email")}</a>
                 </li>
                 <li>
                   <a href="/accessibility" onClick={onNavigate}>
