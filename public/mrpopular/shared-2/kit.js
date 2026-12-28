@@ -4,7 +4,7 @@ export const $ = s => document.querySelector(s), root = document.documentElement
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), rnd = (a, b) => a + Math.random() * (b - a);
 export const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
-const keep = { get(k) { try { return localStorage.getItem('mrpopular-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mrpopular-' + k, v); } catch { /* private window: nothing is remembered */ } } };
+export const keep = { get(k) { try { return localStorage.getItem('mrpopular-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mrpopular-' + k, v); } catch { /* private window: nothing is remembered */ } } };
 
 // crew sets: suit, ride
 export const SETS = { Sunshine: ['#ffb01a', '#ffb01a'], Ember: ['#ff3d1c', '#ff8a1f'], Lagoon: ['#1fc9b4', '#1fc9b4'], Bubblegum: ['#ff5fa8', '#ffd1e6'], Grape: ['#8a3ffc', '#c9a2ff'], Lime: ['#9be32b', '#2f8f3a'], Cherry: ['#d3122f', '#fff1e6'], Midnight: ['#2a3bd6', '#16205c'], Peach: ['#ff9a76', '#ffe0b8'], Snowcap: ['#f4f7ff', '#58b7ff'], Royal: ['#5a1fb0', '#f4c22b'], Coral: ['#ff6f61', '#12a7a0'] };
@@ -39,25 +39,28 @@ export function shell(id, { keys, drag, label }) {
 <div id="hud"><span id="s1"></span><span id="s2"></span><button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button></div>
 <div id="pop" aria-live="polite"></div>
 <div id="end" role="dialog" aria-label="Score" inert><div><p id="e1"></p><strong id="e2"></strong><p id="e3"></p><button id="again">Go again</button><button class="plain" id="done">Back</button></div></div>
-<div id="hint">${keys.map(([k, t]) => `<span class="keys">${k.map(c => `<kbd>${c}</kbd>`).join('')} ${t}</span>`).join('')}<span class="drag">${drag}</span></div>`);
+<button id="redo" aria-label="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9M4 4v5h5"/></svg></button>
+<div id="hint">${[...keys, [['R'], 'Start over']].map(([k, t]) => `<span class="keys">${k.map(c => `<kbd>${c}</kbd>`).join('')} ${t}</span>`).join('')}<span class="drag">${drag}</span></div>`);
   if (touch) root.classList.add('touch');
-  const G = { playing: false, over: false, inp: { l: 0, r: 0, u: 0, d: 0, jump: 0, dx: 0, dy: 0, held: false }, onStart() { }, onMenu() { }, onTime() { }, onCrew() { }, sound: sound() };
-  const inp = G.inp, canvas = G.canvas = $('#sea'), clear = () => Object.assign(inp, { l: 0, r: 0, u: 0, d: 0, jump: 0, dx: 0, dy: 0, held: false }), card = on => { $('#end').classList.toggle('on', on); $('#end').inert = !on; };
-  G.start = () => { G.playing = true; G.over = false; clear(); card(false); m.panel(null); root.classList.add('playing'); $('#ui').inert = true; $('#back').inert = false; $('#hint').classList.add('on'); clearTimeout(G.h); G.h = setTimeout(() => $('#hint').classList.remove('on'), 6500); G.sound.on(); canvas.focus({ preventScroll: true }); G.onStart(); };
+  const G = { playing: false, over: false, inp: { l: 0, r: 0, u: 0, d: 0, jump: 0, press: 0, dx: 0, dy: 0, held: null }, onStart() { }, onMenu() { }, onTime() { }, onCrew() { }, sound: sound() };
+  const inp = G.inp, canvas = G.canvas = $('#sea'), clear = () => Object.assign(inp, { l: 0, r: 0, u: 0, d: 0, jump: 0, press: 0, dx: 0, dy: 0, held: null }), card = on => { $('#end').classList.toggle('on', on); $('#end').inert = !on; };
+  G.start = () => { G.playing = true; G.over = false; clear(); card(false); m.panel(null); root.classList.add('playing'); $('#ui').inert = true; $('#back').inert = false; $('#hint').classList.add('on'); clearTimeout(G.h); G.h = setTimeout(() => $('#hint').classList.remove('on'), 6500); G.sound.on(); canvas.focus({ preventScroll: true }); G.onStart(); if (G.last) G.pop(G.last); G.last = ''; };
   G.menu = () => { G.playing = G.over = false; card(false); root.classList.remove('playing'); $('#ui').inert = false; $('#back').inert = true; $('#hint').classList.remove('on'); G.sound.wind(0); $('#play').focus({ preventScroll: true }); G.onMenu(); };
-  G.end = (line, score, unit) => { if (G.over) return; G.over = true; G.sound.wind(0); const best = +keep.get('best-' + id) || 0, fresh = score > best; if (fresh) keep.set('best-' + id, score); $('#e1').textContent = line; $('#e2').textContent = `${score.toLocaleString()} ${unit}`; $('#e3').textContent = fresh ? 'That’s your new best!' : `Your best is ${best.toLocaleString()}`; setTimeout(() => { if (G.over) { card(true); $('#again').focus({ preventScroll: true }); } }, 900); };
+  G.end = (line, score, unit) => { if (G.over) return; G.over = true; clear(); G.sound.wind(0); const best = +keep.get('best-' + id) || 0, fresh = score > best; if (fresh) keep.set('best-' + id, score); $('#e1').textContent = line; $('#e2').textContent = `${score.toLocaleString()} ${unit}`; $('#e3').textContent = fresh ? 'That’s your new best!' : `Your best is ${best.toLocaleString()}`; G.last = `${fresh ? 'New best' : 'Last run'}: ${score.toLocaleString()}`; clearTimeout(G.e); G.e = setTimeout(() => { if (G.over) { card(true); $('#again').focus({ preventScroll: true }); } }, 350); };
+  // forgiving hops: a press counts up to .15 s before landing (S.want) or after rolling off an edge (S.tAir). Ask once per physics step
+  G.hop = (S, live, rest, dt) => { S.want = inp.press ? .15 : Math.max(0, (S.want || 0) - dt); inp.press = 0; if (!live || G.over || !(S.air ? S.want && !S.hopped && S.tAir < .15 : S.want || inp.jump && S.land > rest)) return false; S.want = inp.jump = 0; return true; };
   G.pop = t => { const p = $('#pop'); p.textContent = t; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); };
   G.hud = (a, h) => { if (G.a !== a) $('#s1').textContent = G.a = a; if (G.b !== h) { G.b = h; $('#s2').innerHTML = `${heart} ${h}`; } };
-  $('#again').onclick = G.start; $('#done').onclick = G.menu;
+  $('#end').onclick = G.start; $('#done').onclick = e => { e.stopPropagation(); G.menu(); }; $('#redo').onclick = G.start; // a tap anywhere on the card rides again
   $('#mute').onclick = e => { const b = e.currentTarget, off = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', off); G.sound.mute(off); canvas.focus({ preventScroll: true }); };
   const m = menus({ play: G.start, back: G.menu, time: (k, now) => { G.time = k; G.now = now; G.onTime(k, now); }, crew: c => { G.set = c; G.onCrew(c); } });
   const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'jump' };
-  addEventListener('keydown', e => { if (e.code === 'Escape') return G.playing ? G.menu() : m.panel(null); if (!G.playing || G.over || !KEY[e.code] || e.target.closest?.('button')) return; e.preventDefault(); inp[KEY[e.code]] = 1; });
+  addEventListener('keydown', e => { if (G.playing && !e.repeat && !e.metaKey && !e.ctrlKey && (e.code === 'KeyR' || e.code === 'Space' && $('#end').classList.contains('on') && e.target !== $('#done'))) { e.preventDefault(); return G.start(); } if (e.code === 'Escape') return G.playing ? G.menu() : m.panel(null); if (!G.playing || G.over || !KEY[e.code] || e.target.closest?.('button')) return; e.preventDefault(); inp[KEY[e.code]] = 1; if (e.code === 'Space' && !e.repeat) inp.press = 1; });
   addEventListener('keyup', e => { if (KEY[e.code]) inp[KEY[e.code]] = 0; }); addEventListener('blur', clear);
-  let x0 = 0, y0 = 0;
-  canvas.addEventListener('pointerdown', e => { if (!G.playing) return m.panel(null); inp.held = true; inp.tap = performance.now(); x0 = e.clientX; y0 = e.clientY; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!inp.held) return; const k = Math.min(100, innerWidth * .2); inp.dx = clamp((e.clientX - x0) / k, -1, 1); inp.dy = clamp((e.clientY - y0) / k, -1, 1); });
-  for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { if (performance.now() - inp.tap < 220 && Math.hypot(inp.dx, inp.dy) < .2) { inp.jump = 1; setTimeout(() => inp.jump = 0, 90); } inp.held = false; inp.dx = inp.dy = 0; });
+  let x0 = 0, y0 = 0; // the first finger steers, any other finger is the jump button
+  canvas.addEventListener('pointerdown', e => { if (!G.playing) return m.panel(null); if (G.over) return; if (inp.held !== null) { inp.jump = inp.press = 1; return; } inp.held = e.pointerId; inp.tap = performance.now(); x0 = e.clientX; y0 = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (inp.held !== e.pointerId) return; const k = Math.min(100, innerWidth * .2); inp.dx = clamp((e.clientX - x0) / k, -1, 1); inp.dy = clamp((e.clientY - y0) / k, -1, 1); });
+  for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (inp.held !== e.pointerId) { inp.jump = 0; return; } if (performance.now() - inp.tap < 220 && Math.hypot(inp.dx, inp.dy) < .2) { inp.jump = inp.press = 1; setTimeout(() => inp.jump = 0, 90); } inp.held = null; inp.dx = inp.dy = 0; });
   G.steer = () => clamp(inp.r - inp.l + inp.dx, -1, 1); G.push = () => clamp(inp.u - inp.d - inp.dy, -1, 1); // right, up
   return G;
 }
@@ -117,15 +120,16 @@ void main(){vec2 c=v-vec2(.5,.52);float r2=dot(c,c);vec3 col=texture2D(tD,v).rgb
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  gl_FragColor.rgb+=(gr(gl_FragCoord.xy+v)-.5)/160.;}` })); fq.frustumCulled = false; fs.add(fq); W.blur = 0;
+  W.sky = () => { if (performance.now() > envAt) { envAt = performance.now() + (Math.abs(u.uStars.value - goal.stars) + sunDir.distanceTo(v3.set(...goal.sun).normalize()) > .02 ? 260 : 1e9); relight(); } };
   const sp = new T.Vector3(), shoot = () => {
-    if (performance.now() > envAt) { envAt = performance.now() + (Math.abs(u.uStars.value - goal.stars) + sunDir.distanceTo(v3.set(...goal.sun).normalize()) > .02 ? 260 : 1e9); relight(); }
+    W.sky();
     sp.copy(sunDir).multiplyScalar(500).add(cam.position).project(cam); const front = sunDir.dot(cam.getWorldDirection(v3)); fu.uSunP.value.set(sp.x * .5 + .5, sp.y * .5 + .5, front > 0 ? ss(1.5, .9, Math.max(Math.abs(sp.x), Math.abs(sp.y))) * (W.night > .5 ? .5 : 1) : 0); fu.uBlur.value = reduced ? 0 : W.blur;
     R.setRenderTarget(film); R.render(scene, cam); R.setRenderTarget(null); R.render(fs, fc);
   };
   let ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3e6 / (innerWidth * innerHeight)));
-  W.quality = r => { ratio = r; size(); }; W.draw = shoot;
+  W.quality = r => { ratio = r; size(); }; W.draw = shoot; W.relight = relight;
   const size = () => { R.setPixelRatio(ratio); R.setSize(innerWidth, innerHeight, false); film.setSize(Math.round(innerWidth * ratio), Math.round(innerHeight * ratio)); fu.uA.value = cam.aspect = innerWidth / innerHeight; W.portrait = cam.aspect < .9; cam.fov = W.portrait ? 74 : 60; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
-  W.run = step => { let last = 0, slow = 0; const f = now => { requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; W.light(dt); step(dt); shoot(); slow = dt > .026 ? slow + 1 : Math.max(0, slow - .5); if (slow > 40 && ratio > .75) { ratio *= .82; slow = 0; size(); } }; W.light(99); step(1 / 60); shoot(); root.classList.add('ready'); requestAnimationFrame(t => { last = t; f(t); }); };
+  W.run = step => { let last = 0, slow = 0; const f = now => { requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; W.light(dt); step(dt); W.draw(); slow = dt > .026 ? slow + 1 : Math.max(0, slow - .5); if (slow > 40 && ratio > .75) { ratio *= .82; slow = 0; size(); } }; W.light(99); step(1 / 60); W.draw(); root.classList.add('ready'); requestAnimationFrame(t => { last = t; f(t); }); };
   return W;
 }
 

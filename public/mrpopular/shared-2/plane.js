@@ -1,10 +1,16 @@
 // Paper Plane: glide between islands in the sky. Diving gives speed, rings give wind, the clouds below end the flight.
 import * as T from 'three';
-import { shell, world, puffs, heartGeo, glow, clamp, ss, damp, rnd, hash, SCALE, reduced } from './kit.js';
-import { Many, build, box, cyl, cone, ball, lump, paint } from './models.js';
+import { shell, world, puffs, heartGeo, glow, clamp, ss, damp, rnd, hash, SCALE, reduced, touch } from './kit.js';
+import { Many, build, box, cyl, paint } from './models.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { looks } from './looks.js';
+import { skyRock, top, worn } from './scenery.js';
+import { oak, grass } from '../test-hill/things.js';
+import { noise, ridged } from '../test-hill/land.js';
 
 const G = shell('plane', { label: 'A paper plane flying between islands in the sky', keys: [[['←', '→'], 'Turn'], [['↑'], 'Climb'], [['↓'], 'Dive for speed']], drag: 'Drag to fly: up climbs, down dives' });
-const W = world(G.canvas), { scene, cam } = W, dust = puffs(scene, 1400); scene.fog.near = 120; scene.fog.far = 620; scene.environmentIntensity = .75; W.box(34);
+const W = world(G.canvas), { scene, cam } = W, dust = puffs(scene, 1400); scene.fog.near = 120; scene.fog.far = 620; W.box(34);
+const { U, pic, on } = looks(W, { tall: 12, thin: .1, layer: [-6, 104], reach: touch ? 420 : 620, cloud: `float cl(vec3 p,float lo){vec3 o=p;p.x+=uT*2.;float b=texture(tPuff,p*vec3(.0042,.0075,.0042)).r,low=smoothstep(24.,-4.,p.y),k=smoothstep(104.,74.,p.y);b=b*k-mix(.59,.36,low);if(b<0.||lo>.5)return max(b,0.)*5.;b-=(texture(tPuff,p*.026).r-.35)*.15;return max(b,0.)*7.;}` }); on.mirror = false; scene.environmentIntensity = .5; scene.children.at(-1).layers.set(1);
 const LEN = 60, AHEAD = 11, path = z => [30 * Math.sin(z * .0052) + 14 * Math.sin(z * .0137 + 1), 44 + 13 * Math.sin(z * .0071 + 2) + 6 * Math.sin(z * .019)];
 
 /* sea of clouds */
@@ -18,13 +24,20 @@ void main(){float a=f(p.xz),b=f(p.xz+uSun.xz*9.);float l=smoothstep(-.09,.13,a-b
 }` })); sea.frustumCulled = false; scene.add(sea);
 
 /* things in the sky */
-const isle = (seed, extra) => build([lump(1, seed, .4), '#8d6a58', [0, -.62, 0], [0, 0, 0], [1.02, 1.05, 1.02]], [lump(.72, seed + 3, .5), '#75564b', [.08, -1.35, .05], [0, 0, 0], [.75, 1, .75]], [lump(1, seed, .22), '#6dbb5c', [0, 0, 0], [0, 0, 0], [1.12, .27, 1.12]], ...extra);
-const treeP = (x, z, s, c = '#3f9150', d = '#58ad5b') => [[cyl(.03 * s, .045 * s, .34 * s, 6), '#7a5038', [x, .3 + .12 * s, z]], [lump(.2 * s, 2, .3), c, [x, .3 + .42 * s, z]], [lump(.14 * s, 5, .3), d, [x + .1 * s, .3 + .54 * s, z + .04 * s]]];
-const hut = [[box(.36, .26, .3), '#fff1da', [-.25, .4, -.1]], [new T.CylinderGeometry(.01, .32, .24, 4), '#e0574f', [-.25, .65, -.1], [0, .785, 0]], [box(.08, .15, .02), '#7a4a3a', [-.25, .35, .06]]], fall = [[box(.24, 1.9, .05), '#c9f1ff', [.15, -.72, 1.12], [-.06, 0, 0]], [cyl(.34, .34, .03, 14), '#8fdcff', [.12, .29, .72], [0, 0, 0], [1, 1, 1.15]]];
-const kinds = { isleA: [isle(1, [...treeP(.35, .2, 1.1), ...treeP(-.4, .35, .8), ...treeP(.1, -.5, 1), ...hut]), 40], isleB: [isle(5, [...treeP(-.35, -.1, 1.2, '#f38fb6', '#ffb5d2'), ...treeP(.45, -.3, .9, '#f7a2c3', '#ffc6dc'), ...treeP(-.55, .4, .7, '#f38fb6', '#ffb5d2'), ...fall]), 40], isleC: [isle(9, [...treeP(.1, .1, 1.5), ...treeP(-.45, -.35, .9)]), 60],
-  arch: [build(...Array.from({ length: 13 }, (_, i) => { const a = i / 12 * Math.PI; return [lump(.24 + .05 * Math.sin(i * 2.3), i, .4), i % 2 ? '#94705d' : '#83604f', [Math.cos(a), Math.sin(a) * .95, 0]]; }), [lump(.3, 3, .25), '#6dbb5c', [0, 1.13, 0], [0, 0, 0], [1.6, .35, .9]], ...[-1, 1].map(x => [lump(.42, 6, .4), '#75564b', [x, -.22, 0], [0, 0, 0], [1, 1.3, 1]])), 12],
-  air: [build(...Array.from({ length: 10 }, (_, i) => [new T.SphereGeometry(2.6, 3, 14, i * .6283, .6284), ['#ff5f6d', '#fff3df'][i % 2], [0, 0, 0], [0, 0, 0], [1, 1.12, 1]]), [cyl(1.15, .55, 1.3, 16), '#ffd23f', [0, -2.95, 0]], [box(.95, .75, .95), '#9a6238', [0, -5, 0]], ...[[.4, .4], [-.4, .4], [.4, -.4], [-.4, -.4]].map(([x, z]) => [cyl(.02, .02, 1.6, 4), '#4a3326', [x, -4.1, z]])), 20, paint({ emissive: '#ff8a50', emissiveIntensity: 0, roughness: .6 })] };
-const many = {}; for (const k in kinds) many[k] = new Many(scene, ...kinds[k]);
+const pink = () => `hsl(${332 + Math.random() * 18} ${62 + Math.random() * 22}% ${66 + Math.random() * 18}%)`, green = oak(U), rose = oak(U, pink), [blade, bladeM] = grass(U); bladeM.color.setRGB(1.35, 1.7, .72); green.crown[1].color.set('#c4ea94');
+const at = (g, x, z, s, a = 0, seed = 0, up = 0) => g.clone().applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, top(x, z, seed) + up, z), new T.Quaternion().setFromAxisAngle(cam.up, a), new T.Vector3(s, s, s)));
+const stone = worn(U, { grain: 2.2 }), house = worn(U, { grain: 1.5 });
+const falls = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false, uniforms: W.u, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}', fragmentShader: `uniform float uT,uStars;uniform vec3 uSunC,uMid;varying vec2 v;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float s=n(vec2(v.x*6.,v.y*3.-uT*1.6))*.6+n(vec2(v.x*15.,v.y*7.-uT*3.))*.4,e=abs(v.x*2.-1.);gl_FragColor=vec4((uMid*.35+uSunC*.7)*(.55+.6*s)+uStars*vec3(0.,.1,.16),smoothstep(1.,.5,e+(s-.5)*.6)*(.55+.5*s)*(1.-smoothstep(.55,1.,v.y+(s-.5)*.3)));}` });
+const stream = seed => { const p = [], uv = [], idx = [], N = 26; for (let i = 0; i <= N; i++) { const t = i / N, r = t < .3 ? .45 + t / .3 * .62 : 1.07 + .12 * Math.sqrt((t - .3) / .7), y = t < .3 ? top(0, r, seed) + .03 : top(0, 1.03, seed) + .02 - Math.pow((t - .3) / .7, 1.5) * 2.7, w = .07 + .1 * t; for (const s of [-1, 1]) { p.push(s * w + .04 * Math.sin(t * 5), y, r); uv.push(s * .5 + .5, t); } if (i < N) { const q = i * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g; };
+const hut = [[box(.36, .24, .3), '#f6e6cc', [0, .12, 0]], ...[-1, 1].map(s => [box(.27, .025, .4), '#c04f45', [s * .1, .3, 0], [0, 0, s * -.72]]), [box(.3, .1, .28), '#f6e6cc', [0, .27, 0], [0, 0, 0], [.6, 1, 1]], [box(.08, .16, .02), '#6d4334', [0, .08, .155]], [box(.06, .06, .02), '#ffe2a0', [-.11, .14, .155]], [box(.06, .06, .02), '#ffe2a0', [.11, .14, .155]], [box(.05, .16, .05), '#8d7a70', [.09, .38, -.08]]];
+const isle = (seed, trees, { wood = green, home, water } = {}) => { // trees: [x, z, size]
+  const parts = [[skyRock(seed), stone], [mergeGeometries(trees.map(([x, z, s], i) => at(wood.trunk[0], x, z, .042 * s, i * 2, seed))), wood.trunk[1]], [mergeGeometries(trees.map(([x, z, s], i) => at(wood.crown[0], x, z, .042 * s, i * 2, seed))), wood.crown[1]], [mergeGeometries(Array.from({ length: touch ? 40 : 150 }, (_, i) => { const a = i * 2.4, d = Math.sqrt((i + .5) / (touch ? 40 : 150)) * .97; return at(blade, Math.sin(a) * d, Math.cos(a) * d, .085 + hash(i) * .05, i, seed); })), bladeM]];
+  if (home) parts.push([at(build(...hut), -.3, -.12, 1, .5, seed, -.03), house]); if (water) parts.push([stream(seed), falls]); return parts; };
+const arc = (() => { const g = new T.TorusGeometry(1, .24, touch ? 14 : 26, touch ? 50 : 100, Math.PI), p = g.attributes.position, c = [], v = new T.Vector3(), mid = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const t = Math.atan2(v.y, v.x); mid.set(Math.cos(t), Math.sin(t), 0); v.sub(mid); const up = v.y > .13 && t > .5 && t < 2.6, k = .62 + .55 * Math.abs(Math.cos(t)) ** 2 + (ridged(v.x * 3 + t * 3, v.z * 3 + 4) - .5) * .5, s = .55 + .5 * noise(t * 9, v.z * 9 + 5); v.multiplyScalar(k).add(mid); p.setXYZ(i, v.x, v.y, v.z); c.push(...(up ? [.14 * s, .3 * s, .07 * s] : [.42 * s, .27 * s, .19 * s])); } g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); return g; })();
+const kinds = { isleA: [isle(1, [[.42, .3, .9], [-.62, .4, .7], [.15, -.55, 1], [.6, -.3, .6]], { home: true }), 40], isleB: [isle(5, [[-.4, -.15, 1.05], [.5, -.35, .8], [-.55, .42, .65], [.1, -.65, .7]], { wood: rose, water: true }), 40], isleC: [isle(9, [[.12, .1, 1.15], [-.5, -.4, .75], [.5, .45, .55]]), 60], arch: [[[arc, stone]], 12],
+  air: [[[build(...Array.from({ length: 12 }, (_, i) => [new T.SphereGeometry(2.6, 5, 22, i * .5236, .5237), ['#ff5f6d', '#fff3df'][i % 2], [0, 0, 0], [0, 0, 0], [1, 1.12, 1]]), [cyl(1.5, .62, 1.3, 24), '#ffd23f', [0, -2.95, 0]], [box(.95, .7, .95), '#8d5a36', [0, -5, 0]], [box(1.06, .12, 1.06), '#5d3a24', [0, -4.62, 0]], ...[[.4, .4], [-.4, .4], [.4, -.4], [-.4, -.4]].map(([x, z]) => [cyl(.02, .02, 1.6, 4), '#4a3326', [x, -4.1, z]])), paint({ emissive: '#ff8a50', emissiveIntensity: 0, roughness: .6 })]], 20] };
+const many = {}; for (const k in kinds) many[k] = kinds[k][0].map(([g, m]) => { const o = new Many(scene, g, kinds[k][1], m); if (m === falls) { o.m.castShadow = false; o.m.renderOrder = 3; } return o; });
 const gold = glow('#ffc72e', .7), hoops = new Many(scene, new T.TorusGeometry(4.2, .24, 12, 48), 60, gold), next = new T.Mesh(new T.TorusGeometry(4.2, .34, 12, 48), glow('#ff5f8f', 1.3)), hearts = new Many(scene, heartGeo(.7), 60, glow('#ff4f86', .7)); scene.add(next);
 
 function furnish(n) {
@@ -70,9 +83,9 @@ function rules(dt) {
 const crash = (t, d) => { S.fall = .01; G.end(t, d + S.hearts * 10, 'points'); };
 G.onStart = () => reset(0); G.onMenu = () => reset(S.z);
 function show(dt) {
-  lay(); for (const k in many) many[k].clear(); hoops.clear(); hearts.clear(); const nx = upcoming(); next.visible = !!nx;
-  for (const c of cells.values()) for (const o of c) if (o.t === 'ring') { if (o.got) continue; const a = -Math.atan((path(o.z - 5)[0] - path(o.z + 5)[0]) / 10) * .8; if (o === nx) { next.position.set(o.x, o.y, o.z); next.rotation.y = a; next.scale.setScalar(1 + .04 * Math.sin(S.t * 6)); } else if (!o.miss) hoops.put(o.x, o.y, o.z, a); if (!o.miss) hearts.put(o.x, o.y, o.z, S.t * 2 + o.n); } else many[o.t].put(o.x, o.y + (o.bob ? Math.sin(S.t * .6 + o.bob) * 1.2 : Math.sin(S.t * .35 + o.z) * .3), o.z, o.ry, o.s); for (const m of [...Object.values(many), hoops, hearts]) m.done();
-  many.air.m.material.emissiveIntensity = W.night * .55; lamp.intensity = W.night * 90; lamp.position.set(0, .6, 2);
+  lay(); for (const k in many) for (const m of many[k]) m.clear(); hoops.clear(); hearts.clear(); const nx = upcoming(); next.visible = !!nx;
+  for (const c of cells.values()) for (const o of c) if (o.t === 'ring') { if (o.got) continue; const a = -Math.atan((path(o.z - 5)[0] - path(o.z + 5)[0]) / 10) * .8; if (o === nx) { next.position.set(o.x, o.y, o.z); next.rotation.y = a; next.scale.setScalar(1 + .04 * Math.sin(S.t * 6)); } else if (!o.miss) hoops.put(o.x, o.y, o.z, a); if (!o.miss) hearts.put(o.x, o.y, o.z, S.t * 2 + o.n); } else for (const m of many[o.t]) m.put(o.x, o.y + (o.bob ? Math.sin(S.t * .6 + o.bob) * 1.2 : Math.sin(S.t * .35 + o.z) * .3), o.z, o.ry, o.s); for (const m of [...Object.values(many).flat(), hoops, hearts]) m.done();
+  many.air[0].m.material.emissiveIntensity = W.night * .55; pic.S.uLamp.value.copy(plane.position); pic.S.uLampD.value.copy(f); pic.S.uLampI.value = W.night * .6; lamp.intensity = W.night * 90; lamp.position.set(0, .6, 2);
   plane.position.set(S.x, S.y, S.z); eu.set(-S.pitch, Math.PI - S.yaw, -S.roll); plane.quaternion.setFromEuler(eu); const flap = Math.sin(S.t * 19) * .02 * S.v / 20 + clamp(S.pitch, -.4, .6) * .22; wings[0].rotation.z = flap; wings[1].rotation.z = -flap;
   // white lines off the wing tips
   const tip = s => v.set(s * 1.1, .28, -1.1).applyMatrix4(plane.matrixWorld).toArray(); plane.updateMatrixWorld(); past.unshift([tip(1), tip(-1)]); if (past.length > TR) past.pop(); for (let i = 0; i < TR; i++) { const p = past[Math.min(i, past.length - 1)]; [p[0], p[1]].forEach((t, k) => { for (const e of [0, 1]) { const j = i * 4 + k * 2 + e; tp[j * 3] = t[0]; tp[j * 3 + 1] = t[1] + (e ? .045 : -.045); tp[j * 3 + 2] = t[2]; ta[j] = (1 - i / TR) * clamp((S.v - 14) / 16 + Math.abs(S.roll) * .4); } }); } tg.attributes.position.needsUpdate = tg.attributes.a.needsUpdate = true;
@@ -81,4 +94,4 @@ function show(dt) {
   sea.position.set(S.x, -4, S.z - 200); cu.uO.value.set(S.x, S.z - 200); W.follow(plane.position);
 }
 const step = dt => { if (reduced && !G.playing && S.t > .2) return; const n = Math.max(1, Math.round(dt * 60)); for (let i = 0; i < n; i++) rules(dt / n); show(dt); };
-reset(-300); window.game = { S, G, W, step, path, upcoming }; W.run(step);
+reset(-300); window.game = { S, G, W, step, path, upcoming, U, on, look: pic }; W.run(step);
