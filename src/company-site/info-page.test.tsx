@@ -40,6 +40,6 @@ describe("Expected End information pages", () => {
     window.history.replaceState({}, "", "/thewatercheck/privacy");
     render(<CompanySite leaving={false} onOpenArtWorld={vi.fn()} />);
     expect(screen.getByText(/We do not request access to your Gmail, contacts, Drive files/)).toBeInTheDocument();
-    expect(screen.getByText(/expectedendai@gmail.com with “The Water Check privacy request”/)).toBeInTheDocument();
+    expect(screen.getByText(/info@expectedend.co with “The Water Check privacy request”/)).toBeInTheDocument();
   });
 });

@@ -15,7 +15,7 @@ const EFFECTIVE = "November 11, 2026";
 // December 10, 2026: weather texts and faces from Bubbles, Dress up Bubbles and Crew winners.
 /** Winner notifications for the month and year, and one reef tank for the whole Crew (12 December). */
 const WINNER_PUSH_UPDATE = "December 12, 2026";
-const EMAIL = "expectedendai@gmail.com";
+const EMAIL = "info@expectedend.co";
 
 export const WATER_CHECK_LEGAL = {
   "watercheck-privacy": {
