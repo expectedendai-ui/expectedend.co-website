@@ -50,4 +50,4 @@ function makeRig(root, FIX = JET) {
   };
   return { b, pose(p) { const q = { ...p, hips: [...p.hips] }; let e = solve(q); for (let i = 0; i < 3 && e > .002; i++) { q.hips[0] += err.x * 1.05; q.hips[1] += err.y * 1.05; q.hips[2] += err.z * 1.05; e = solve(q); } return e; } };
 }
-export { makeRig, mixPose, SKI_SCALE };
+export { makeRig, mixPose, SKI_SCALE, JET, POSES };
