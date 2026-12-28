@@ -223,10 +223,7 @@ describe("Expected End About page", () => {
       "https://expectedend.co/thewatercheckpage#application",
     ]);
     expect(profileSchema.mainEntity?.owns?.[0]?.sameAs).toEqual(
-      expect.arrayContaining([
-        "https://www.wikidata.org/wiki/Q141251174",
-        "https://apps.apple.com/us/app/mybiblelens/id6764069602",
-      ])
+      ["https://www.wikidata.org/wiki/Q141251174"]
     );
     expect(profileSchema.mainEntity?.jobTitle).toBe("Founder and Full-Stack Developer");
     expect(profileSchema.mainEntity?.description).toBe(

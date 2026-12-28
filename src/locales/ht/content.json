@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Aplikasyon kretyen",
-      "action": "Vizite aplikasyon an",
+      "action": "Vizite sit entènèt la",
       "tagline": "Aplikasyon Sanktyè pou Krisyanis la.",
       "secondary": "Bio",
-      "badge": "Sou App Store"
+      "badge": "Relansman ap vini byento"
     },
     "watercheck": {
       "category": "Kominote idratasyon",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikasyon lafwa · iOS",
-      "status": "Sou App Store"
+      "status": "Relansman ap vini byento"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikasyon idratasyon · iOS",
       "status": "Sou App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens pou Android",
-      "category": "Google Play",
-      "status": "Tès fèmen"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Twal san limit",
-      "status": "Disponib"
+      "status": "Relansman ap vini byento"
     },
     "journey-plans": {
       "name": "Plan Journey",
       "category": "Plan lekti + sele",
-      "status": "Disponib"
+      "status": "Relansman ap vini byento"
     },
     "water-check-crews": {
       "name": "Ekip Water Check",

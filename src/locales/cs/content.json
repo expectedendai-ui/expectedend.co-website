@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Křesťanská aplikace",
-      "action": "Zobrazit aplikaci",
+      "action": "Zobrazit web",
       "tagline": "Svatyně v aplikaci pro křesťany.",
       "secondary": "Bio",
-      "badge": "V App Store"
+      "badge": "Brzy znovu spustíme"
     },
     "watercheck": {
       "category": "Komunita pitného režimu",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikace o víře · iOS",
-      "status": "V App Store"
+      "status": "Brzy znovu spustíme"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikace na pitný režim · iOS",
       "status": "V App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens pro Android",
-      "category": "Google Play",
-      "status": "Uzavřené testování"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Nekonečné plátno",
-      "status": "Spuštěno"
+      "status": "Brzy znovu spustíme"
     },
     "journey-plans": {
       "name": "Plány Journey",
       "category": "Plány čtení + pečeti",
-      "status": "Spuštěno"
+      "status": "Brzy znovu spustíme"
     },
     "water-check-crews": {
       "name": "Party ve Water Check",

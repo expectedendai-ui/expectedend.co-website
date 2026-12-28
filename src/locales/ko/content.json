@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "기독교 앱",
-      "action": "앱 보기",
+      "action": "웹사이트 보기",
       "tagline": "기독교 성소 앱.",
       "secondary": "소개",
-      "badge": "App Store 출시"
+      "badge": "곧 재출시"
     },
     "watercheck": {
       "category": "수분 커뮤니티",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "신앙 앱 · iOS",
-      "status": "App Store 출시"
+      "status": "곧 재출시"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "수분 앱 · iOS",
       "status": "App Store 출시"
     },
-    "mybiblelens-for-android": {
-      "name": "Android용 MyBibleLens",
-      "category": "Google Play",
-      "status": "비공개 테스트"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "무한 캔버스",
-      "status": "운영 중"
+      "status": "곧 재출시"
     },
     "journey-plans": {
       "name": "Journey 플랜",
       "category": "읽기 계획 + 인장",
-      "status": "운영 중"
+      "status": "곧 재출시"
     },
     "water-check-crews": {
       "name": "Water Check 크루",

@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Kršćanska aplikacija",
-      "action": "Posjetite aplikaciju",
+      "action": "Posjetite web-stranicu",
       "tagline": "Aplikacija-svetište za kršćane.",
       "secondary": "Biografija",
-      "badge": "U App Storeu"
+      "badge": "Uskoro ponovno pokretanje"
     },
     "watercheck": {
       "category": "Zajednica za hidrataciju",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikacija za vjeru · iOS",
-      "status": "U App Storeu"
+      "status": "Uskoro ponovno pokretanje"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikacija za hidrataciju · iOS",
       "status": "U App Storeu"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens za Android",
-      "category": "Google Play",
-      "status": "Zatvoreno testiranje"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Beskonačno platno",
-      "status": "Aktivno"
+      "status": "Uskoro ponovno pokretanje"
     },
     "journey-plans": {
       "name": "Planovi Journey",
       "category": "Planovi čitanja + pečati",
-      "status": "Aktivno"
+      "status": "Uskoro ponovno pokretanje"
     },
     "water-check-crews": {
       "name": "Ekipe u aplikaciji The Water Check",

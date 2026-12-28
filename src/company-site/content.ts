@@ -13,7 +13,7 @@ export const PROJECTS = [
     category: "Christianity app",
     destination: {
       href: "https://mybiblelens.us/",
-      actionLabel: "Visit app",
+      actionLabel: "Visit website",
     },
     secondaryAction: {
       label: "Bio",
@@ -21,7 +21,7 @@ export const PROJECTS = [
     },
     image: "/brand/mybiblelens.png",
     tagline: "The Sanctuary App for Christianity.",
-    badge: "On the App Store",
+    badge: "Relaunch coming soon",
     artVariant: "mybiblelens",
     titleClassName: "mblTitle",
   },
@@ -95,7 +95,6 @@ export const PROJECTS = [
 export type ProofIcon =
   | "mybiblelens"
   | "watercheck"
-  | "android"
   | "canvas"
   | "route"
   | "users"
@@ -127,11 +126,10 @@ export const PROOF_OF_WORK: ReadonlyArray<{ id: string; items: readonly ProofIte
   {
     id: "products",
     items: [
-      { name: "MyBibleLens", category: "Faith app · iOS", status: "On the App Store", tone: "live", icon: "mybiblelens" },
+      { name: "MyBibleLens", category: "Faith app · iOS", status: "Relaunch coming soon", tone: "soon", icon: "mybiblelens" },
       { name: "The Water Check", category: "Hydration app · iOS", status: "On the App Store", tone: "live", icon: "watercheck" },
-      { name: "MyBibleLens for Android", category: "Google Play", status: "Closed testing", tone: "building", icon: "android" },
-      { name: "Scripture Canvas", category: "Infinite canvas", status: "Live", tone: "live", icon: "canvas" },
-      { name: "Journey plans", category: "Reading plans + seals", status: "Live", tone: "live", icon: "route" },
+      { name: "Scripture Canvas", category: "Infinite canvas", status: "Relaunch coming soon", tone: "soon", icon: "canvas" },
+      { name: "Journey plans", category: "Reading plans + seals", status: "Relaunch coming soon", tone: "soon", icon: "route" },
       { name: "Water Check Crews", category: "Team hydration", status: "Built", tone: "live", icon: "users" },
       { name: "Home Screen widgets", category: "iOS widgets", status: "Built", tone: "live", icon: "widgets" },
       { name: "Hydration calculator", category: "Web tool", status: "Live", tone: "live", icon: "drop" },
@@ -180,4 +178,3 @@ export const SERVICES = [
 ] as const;
 
 export const WATER_CHECK_APP_STORE_URL = "https://apps.apple.com/us/app/the-water-check/id6799461651";
-export const MYBIBLELENS_APP_STORE_URL = "https://apps.apple.com/us/app/mybiblelens/id6764069602";

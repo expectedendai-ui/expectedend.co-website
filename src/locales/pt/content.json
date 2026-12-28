@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "App cristão",
-      "action": "Visitar o app",
+      "action": "Visitar o site",
       "tagline": "O App Santuário para o cristianismo.",
       "secondary": "Bio",
-      "badge": "Na App Store"
+      "badge": "Relançamento em breve"
     },
     "watercheck": {
       "category": "Comunidade de hidratação",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "App de fé · iOS",
-      "status": "Na App Store"
+      "status": "Relançamento em breve"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "App de hidratação · iOS",
       "status": "Na App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens para Android",
-      "category": "Google Play",
-      "status": "Teste fechado"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Tela infinita",
-      "status": "No ar"
+      "status": "Relançamento em breve"
     },
     "journey-plans": {
       "name": "Planos do Journey",
       "category": "Planos de leitura + selos",
-      "status": "No ar"
+      "status": "Relançamento em breve"
     },
     "water-check-crews": {
       "name": "Galeras do Water Check",

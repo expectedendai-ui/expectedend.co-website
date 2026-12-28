@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ArrowDownIcon, ArrowUpRightIcon } from "./action-icons";
 import { BioDialog } from "./bio-dialog";
 import { ContactDialog } from "./contact-dialog";
-import { MYBIBLELENS_APP_STORE_URL, PROJECTS, SERVICES, WATER_CHECK_APP_STORE_URL } from "./content";
+import { PROJECTS, SERVICES, WATER_CHECK_APP_STORE_URL } from "./content";
 import { useContentText } from "./content-i18n";
 import cyber from "./cyber.module.css";
 import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
@@ -102,18 +102,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       {project.badge && (project.artVariant === "mybiblelens" || project.artVariant === "watercheck") ? (
                         <a
                           className={`${styles.chip} ${styles.chipLink}`}
-                          href={project.artVariant === "mybiblelens" ? MYBIBLELENS_APP_STORE_URL : WATER_CHECK_APP_STORE_URL}
+                          href={project.artVariant === "mybiblelens" ? project.destination.href : WATER_CHECK_APP_STORE_URL}
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`${project.name}: ${project.badge}`}
                         >
-                          <AppStoreMark />
+                          {project.artVariant === "watercheck" ? <AppStoreMark /> : null}
                           {project.badge}
                         </a>
                       ) : project.badge ? (
                         <span className={styles.chip}>{project.badge}</span>
                       ) : null}
-                      {project.artVariant === "mybiblelens" || project.artVariant === "watercheck" ? (
+                      {project.artVariant === "watercheck" ? (
                         <span className={`${styles.chip} ${styles.chipSoft}`}>
                           <AndroidMark />
                           {t("projects.android")}

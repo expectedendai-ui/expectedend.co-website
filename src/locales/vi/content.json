@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Ứng dụng Cơ Đốc",
-      "action": "Xem ứng dụng",
+      "action": "Xem trang web",
       "tagline": "Ứng dụng Thánh Sở Cơ Đốc.",
       "secondary": "Tiểu sử",
-      "badge": "Đã có trên App Store"
+      "badge": "Sắp ra mắt lại"
     },
     "watercheck": {
       "category": "Cộng đồng uống nước",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Ứng dụng đức tin · iOS",
-      "status": "Đã có trên App Store"
+      "status": "Sắp ra mắt lại"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Ứng dụng uống nước · iOS",
       "status": "Đã có trên App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens cho Android",
-      "category": "Google Play",
-      "status": "Thử nghiệm kín"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Khung vẽ vô tận",
-      "status": "Đã ra mắt"
+      "status": "Sắp ra mắt lại"
     },
     "journey-plans": {
       "name": "Kế hoạch Journey",
       "category": "Kế hoạch đọc + ấn",
-      "status": "Đã ra mắt"
+      "status": "Sắp ra mắt lại"
     },
     "water-check-crews": {
       "name": "Nhóm Water Check",

@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "ਮਸੀਹੀ ਐਪ",
-      "action": "ਐਪ ਦੇਖੋ",
+      "action": "ਵੈੱਬਸਾਈਟ ਦੇਖੋ",
       "tagline": "ਮਸੀਹੀ ਵਿਸ਼ਵਾਸ ਲਈ ਪਵਿੱਤਰ ਆਸਥਾਨ ਐਪ।",
       "secondary": "ਬਾਇਓ",
-      "badge": "App Store 'ਤੇ"
+      "badge": "ਜਲਦੀ ਮੁੜ ਲਾਂਚ ਹੋ ਰਿਹਾ ਹੈ"
     },
     "watercheck": {
       "category": "ਹਾਈਡ੍ਰੇਸ਼ਨ ਕਮਿਊਨਿਟੀ",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "ਮਸੀਹੀ ਐਪ · iOS",
-      "status": "App Store 'ਤੇ"
+      "status": "ਜਲਦੀ ਮੁੜ ਲਾਂਚ ਹੋ ਰਿਹਾ ਹੈ"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "ਹਾਈਡ੍ਰੇਸ਼ਨ ਐਪ · iOS",
       "status": "App Store 'ਤੇ"
     },
-    "mybiblelens-for-android": {
-      "name": "Android ਲਈ MyBibleLens",
-      "category": "Google Play",
-      "status": "ਕਲੋਜ਼ਡ ਟੈਸਟਿੰਗ"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "ਅਨੰਤ ਕੈਨਵਸ",
-      "status": "ਲਾਈਵ"
+      "status": "ਜਲਦੀ ਮੁੜ ਲਾਂਚ ਹੋ ਰਿਹਾ ਹੈ"
     },
     "journey-plans": {
       "name": "Journey ਯੋਜਨਾਵਾਂ",
       "category": "ਪੜ੍ਹਨ ਦੀਆਂ ਯੋਜਨਾਵਾਂ + ਮੋਹਰਾਂ",
-      "status": "ਲਾਈਵ"
+      "status": "ਜਲਦੀ ਮੁੜ ਲਾਂਚ ਹੋ ਰਿਹਾ ਹੈ"
     },
     "water-check-crews": {
       "name": "Water Check ਟੋਲੀਆਂ",

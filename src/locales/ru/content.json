@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Христианское приложение",
-      "action": "Открыть приложение",
+      "action": "Открыть сайт",
       "tagline": "Приложение-святилище для христиан.",
       "secondary": "Био",
-      "badge": "В App Store"
+      "badge": "Скоро перезапуск"
     },
     "watercheck": {
       "category": "Сообщество о питьевом режиме",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Приложение о вере · iOS",
-      "status": "В App Store"
+      "status": "Скоро перезапуск"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Приложение о питьевом режиме · iOS",
       "status": "В App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens для Android",
-      "category": "Google Play",
-      "status": "Закрытое тестирование"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Бесконечный холст",
-      "status": "Запущено"
+      "status": "Скоро перезапуск"
     },
     "journey-plans": {
       "name": "Планы Journey",
       "category": "Планы чтения + печати",
-      "status": "Запущено"
+      "status": "Скоро перезапуск"
     },
     "water-check-crews": {
       "name": "Команды в Water Check",

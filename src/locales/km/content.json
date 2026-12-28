@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "កម្មវិធីគ្រីស្ទបរិស័ទ",
-      "action": "ចូលមើលកម្មវិធី",
+      "action": "ចូលមើលគេហទំព័រ",
       "tagline": "កម្មវិធីទីបរិសុទ្ធសម្រាប់គ្រីស្ទបរិស័ទ។",
       "secondary": "ជីវប្រវត្តិ",
-      "badge": "មាននៅលើ App Store"
+      "badge": "នឹងដាក់ឱ្យដំណើរការឡើងវិញឆាប់ៗ"
     },
     "watercheck": {
       "category": "សហគមន៍ផឹកទឹក",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "កម្មវិធីជំនឿ · iOS",
-      "status": "មាននៅលើ App Store"
+      "status": "នឹងដាក់ឱ្យដំណើរការឡើងវិញឆាប់ៗ"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "កម្មវិធីផឹកទឹក · iOS",
       "status": "មាននៅលើ App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens សម្រាប់ Android",
-      "category": "Google Play",
-      "status": "ការសាកល្បងបិទ"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "ផ្ទាំងគំនូរគ្មានដែនកំណត់",
-      "status": "ដំណើរការហើយ"
+      "status": "នឹងដាក់ឱ្យដំណើរការឡើងវិញឆាប់ៗ"
     },
     "journey-plans": {
       "name": "ផែនការ Journey",
       "category": "ផែនការអាន + ត្រា",
-      "status": "ដំណើរការហើយ"
+      "status": "នឹងដាក់ឱ្យដំណើរការឡើងវិញឆាប់ៗ"
     },
     "water-check-crews": {
       "name": "ក្រុម Water Check",

@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "App para sa Kristiyanismo",
-      "action": "Bisitahin ang app",
+      "action": "Bisitahin ang website",
       "tagline": "Ang Santuwaryong App para sa Kristiyanismo.",
       "secondary": "Bio",
-      "badge": "Nasa App Store"
+      "badge": "Malapit na ang muling paglulunsad"
     },
     "watercheck": {
       "category": "Komunidad ng hydration",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "App ng pananampalataya · iOS",
-      "status": "Nasa App Store"
+      "status": "Malapit na ang muling paglulunsad"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "App sa hydration · iOS",
       "status": "Nasa App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens para sa Android",
-      "category": "Google Play",
-      "status": "Saradong pagsubok"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Walang hangganang canvas",
-      "status": "Live na"
+      "status": "Malapit na ang muling paglulunsad"
     },
     "journey-plans": {
       "name": "Mga plano sa Journey",
       "category": "Mga plano sa pagbabasa + selyo",
-      "status": "Live na"
+      "status": "Malapit na ang muling paglulunsad"
     },
     "water-check-crews": {
       "name": "Mga Barkada ng Water Check",

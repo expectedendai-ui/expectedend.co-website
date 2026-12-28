@@ -40,7 +40,7 @@ const ROUTES: PublicRoute[] = [
     path: "/",
     title: "ExpectedEnd: Makers of MyBibleLens & The Water Check",
     description:
-      "ExpectedEnd is the company behind MyBibleLens, the Sanctuary App for Christianity, and The Water Check, a hydration app for iPhone. Both are on the App Store.",
+      "ExpectedEnd is the company behind MyBibleLens, the Sanctuary App for Christianity, and The Water Check, a hydration app for iPhone. MyBibleLens: relaunch coming soon. The Water Check: on the App Store.",
   },
   {
     key: "about",

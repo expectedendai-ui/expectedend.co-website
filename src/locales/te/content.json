@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "క్రైస్తవ యాప్",
-      "action": "యాప్ చూడండి",
+      "action": "వెబ్‌సైట్ చూడండి",
       "tagline": "క్రైస్తవ విశ్వాసం కోసం పవిత్ర ఆశ్రయ యాప్.",
       "secondary": "పరిచయం",
-      "badge": "App Storeలో"
+      "badge": "త్వరలో మళ్లీ ప్రారంభం"
     },
     "watercheck": {
       "category": "హైడ్రేషన్ కమ్యూనిటీ",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "విశ్వాస యాప్ · iOS",
-      "status": "App Storeలో"
+      "status": "త్వరలో మళ్లీ ప్రారంభం"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "హైడ్రేషన్ యాప్ · iOS",
       "status": "App Storeలో"
     },
-    "mybiblelens-for-android": {
-      "name": "Android కోసం MyBibleLens",
-      "category": "Google Play",
-      "status": "క్లోజ్డ్ టెస్టింగ్"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "అనంత కాన్వాస్",
-      "status": "లైవ్"
+      "status": "త్వరలో మళ్లీ ప్రారంభం"
     },
     "journey-plans": {
       "name": "Journey ప్లాన్‌లు",
       "category": "పఠన ప్లాన్‌లు + ముద్రలు",
-      "status": "లైవ్"
+      "status": "త్వరలో మళ్లీ ప్రారంభం"
     },
     "water-check-crews": {
       "name": "Water Check బృందాలు",

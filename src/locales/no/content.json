@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "App for kristen tro",
-      "action": "Besøk appen",
+      "action": "Besøk nettstedet",
       "tagline": "Helligdomsappen for kristen tro.",
       "secondary": "Bio",
-      "badge": "På App Store"
+      "badge": "Relanseres snart"
     },
     "watercheck": {
       "category": "Væskefellesskap",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Trosapp · iOS",
-      "status": "På App Store"
+      "status": "Relanseres snart"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Væskeapp · iOS",
       "status": "På App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens for Android",
-      "category": "Google Play",
-      "status": "Lukket test"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Uendelig lerret",
-      "status": "Live"
+      "status": "Relanseres snart"
     },
     "journey-plans": {
       "name": "Journey-planer",
       "category": "Leseplaner + segl",
-      "status": "Live"
+      "status": "Relanseres snart"
     },
     "water-check-crews": {
       "name": "Water Check-gjenger",

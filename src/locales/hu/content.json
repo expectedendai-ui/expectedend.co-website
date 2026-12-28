@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Keresztény alkalmazás",
-      "action": "Az alkalmazás megtekintése",
+      "action": "A weboldal megtekintése",
       "tagline": "A kereszténység szentélyalkalmazása.",
       "secondary": "Életrajz",
-      "badge": "Az App Store-ban"
+      "badge": "Hamarosan újraindul"
     },
     "watercheck": {
       "category": "Hidratációs közösség",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Hitéleti alkalmazás · iOS",
-      "status": "Az App Store-ban"
+      "status": "Hamarosan újraindul"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Hidratációs alkalmazás · iOS",
       "status": "Az App Store-ban"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens Androidra",
-      "category": "Google Play",
-      "status": "Zárt tesztelés"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Végtelen vászon",
-      "status": "Elérhető"
+      "status": "Hamarosan újraindul"
     },
     "journey-plans": {
       "name": "Journey-tervek",
       "category": "Olvasási tervek + pecsétek",
-      "status": "Elérhető"
+      "status": "Hamarosan újraindul"
     },
     "water-check-crews": {
       "name": "Water Check Csapatok",

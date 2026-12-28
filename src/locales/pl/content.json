@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Aplikacja chrześcijańska",
-      "action": "Zobacz aplikację",
+      "action": "Zobacz stronę",
       "tagline": "Sanktuarium w aplikacji dla chrześcijan.",
       "secondary": "Bio",
-      "badge": "W App Store"
+      "badge": "Wkrótce ponowna premiera"
     },
     "watercheck": {
       "category": "Społeczność nawodnienia",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikacja o wierze · iOS",
-      "status": "W App Store"
+      "status": "Wkrótce ponowna premiera"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikacja do nawodnienia · iOS",
       "status": "W App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens na Androida",
-      "category": "Google Play",
-      "status": "Testy zamknięte"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Nieskończone płótno",
-      "status": "Działa"
+      "status": "Wkrótce ponowna premiera"
     },
     "journey-plans": {
       "name": "Plany Journey",
       "category": "Plany czytania + pieczęcie",
-      "status": "Działa"
+      "status": "Wkrótce ponowna premiera"
     },
     "water-check-crews": {
       "name": "Ekipy w Water Check",

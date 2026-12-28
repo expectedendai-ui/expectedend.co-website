@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "Kresťanská aplikácia",
-      "action": "Navštíviť aplikáciu",
+      "action": "Navštíviť web",
       "tagline": "Aplikácia Sanctuary pre kresťanstvo.",
       "secondary": "Bio",
-      "badge": "V App Store"
+      "badge": "Čoskoro znovu spustíme"
     },
     "watercheck": {
       "category": "Komunita pitného režimu",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "Aplikácia viery · iOS",
-      "status": "V App Store"
+      "status": "Čoskoro znovu spustíme"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "Aplikácia na pitný režim · iOS",
       "status": "V App Store"
     },
-    "mybiblelens-for-android": {
-      "name": "MyBibleLens pre Android",
-      "category": "Google Play",
-      "status": "Uzavreté testovanie"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "Nekonečné plátno",
-      "status": "Spustené"
+      "status": "Čoskoro znovu spustíme"
     },
     "journey-plans": {
       "name": "Plány Journey",
       "category": "Čitateľské plány + pečate",
-      "status": "Spustené"
+      "status": "Čoskoro znovu spustíme"
     },
     "water-check-crews": {
       "name": "Water Check Crews",

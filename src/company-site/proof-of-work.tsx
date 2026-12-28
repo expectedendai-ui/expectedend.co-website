@@ -6,7 +6,7 @@ import cyber from "./cyber.module.css";
 import { CountUp } from "./home-motion";
 import styles from "./home.module.css";
 
-type LineIcon = Exclude<ProofIcon, "mybiblelens" | "watercheck" | "android">;
+type LineIcon = Exclude<ProofIcon, "mybiblelens" | "watercheck">;
 
 const LINE_ICONS: Record<LineIcon, React.ReactNode> = {
   canvas: <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z" />,
@@ -98,13 +98,6 @@ const LINE_ICONS: Record<LineIcon, React.ReactNode> = {
 function WorkIcon({ icon }: { icon: ProofIcon }) {
   if (icon === "mybiblelens" || icon === "watercheck") {
     return <img src={`/brand/${icon === "mybiblelens" ? "mybiblelens" : "thewatercheck"}.png`} alt="" width="48" height="48" loading="lazy" decoding="async" />;
-  }
-  if (icon === "android") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-        <path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.23a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
-      </svg>
-    );
   }
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

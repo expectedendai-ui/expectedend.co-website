@@ -3,10 +3,10 @@
   "projects": {
     "mybiblelens": {
       "category": "मसीही ऐप",
-      "action": "ऐप देखें",
+      "action": "वेबसाइट देखें",
       "tagline": "मसीही विश्वास के लिए पवित्रस्थान ऐप।",
       "secondary": "बायो",
-      "badge": "App Store पर"
+      "badge": "जल्द फिर से लॉन्च हो रहा है"
     },
     "watercheck": {
       "category": "हाइड्रेशन कम्युनिटी",
@@ -40,27 +40,22 @@
     "mybiblelens": {
       "name": "MyBibleLens",
       "category": "मसीही ऐप · iOS",
-      "status": "App Store पर"
+      "status": "जल्द फिर से लॉन्च हो रहा है"
     },
     "the-water-check": {
       "name": "The Water Check",
       "category": "हाइड्रेशन ऐप · iOS",
       "status": "App Store पर"
     },
-    "mybiblelens-for-android": {
-      "name": "Android के लिए MyBibleLens",
-      "category": "Google Play",
-      "status": "क्लोज़्ड टेस्टिंग"
-    },
     "scripture-canvas": {
       "name": "Scripture Canvas",
       "category": "अनंत कैनवास",
-      "status": "लाइव"
+      "status": "जल्द फिर से लॉन्च हो रहा है"
     },
     "journey-plans": {
       "name": "Journey योजनाएँ",
       "category": "पठन योजनाएँ + मुहरें",
-      "status": "लाइव"
+      "status": "जल्द फिर से लॉन्च हो रहा है"
     },
     "water-check-crews": {
       "name": "Water Check टोलियाँ",
