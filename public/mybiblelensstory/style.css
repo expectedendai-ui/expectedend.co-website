@@ -618,7 +618,7 @@ a:hover {
 }
 .hero-photo-card--bl {
   --px: 49%;
-  --py: 72%;
+  --py: 69%;
   --rot: -3deg;
   --card-w: clamp(235px, 20vw, 320px);
 }
@@ -634,6 +634,54 @@ a:hover {
   --rot: 2deg;
   z-index: 3;
   --card-w: clamp(155px, 13vw, 205px);
+}
+.hero-photo-card--stickers {
+  --px: 31%;
+  --py: 62%;
+  --rot: 4deg;
+  --card-w: clamp(150px, 13vw, 205px);
+}
+/* Several photos in one card: the first sets the size, the rest fade in over it */
+.hero-photo-card.hero-photo-stack img {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-photo-card.hero-photo-stack {
+  display: grid;
+}
+.hero-photo-stack img:not(:first-child) {
+  height: 0;
+  min-height: 100%;
+}
+.hero-photo-card.hero-photo-stack img.is-on {
+  opacity: 1;
+}
+.hero-photo-download {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0c850, #b6741d);
+  color: #1a1008;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.hero-photo-download:hover {
+  transform: scale(1.1);
+}
+.hero-photo-download:focus-visible {
+  outline: 3px solid #fffdfa;
+}
+.hero-photo-download svg {
+  width: 18px;
+  height: 18px;
 }
 /* Tap-to-play affordance over the center video poster */
 .hero-photo-playbtn {
@@ -718,6 +766,10 @@ a:hover {
     grid-row: 4;
     grid-column: 1;
   }
+  .hero-photo-card--stickers {
+    grid-row: 4;
+    grid-column: 2;
+  }
   .hero-photo-card--br {
     grid-row: 4;
     grid-column: 3;
@@ -754,7 +806,15 @@ a:hover {
   }
   .hero-photo-card--mid {
     grid-row: 5;
-    grid-column: 1 / -1;
+    grid-column: 1;
+  }
+  .hero-photo-card--stickers {
+    grid-row: 5;
+    grid-column: 2;
+  }
+  .hero-photo-download {
+    top: 0.75rem;
+    right: 0.75rem;
   }
   .hero-photo-card--no-caption {
     padding-bottom: 0.45rem;

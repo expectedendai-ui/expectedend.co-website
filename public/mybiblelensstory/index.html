@@ -139,8 +139,11 @@
           <img src="/mybiblelensstory/assets/about-photo-3.jpg" alt="Lynn track team — the early days" loading="lazy" />
           <span class="spark-layer" aria-hidden="true"><i class="spark" style="--sx:16%;--sy:14%;--sd:.3s"></i><i class="spark" style="--sx:84%;--sy:18%;--sd:.9s"></i><i class="spark" style="--sx:78%;--sy:70%;--sd:1.5s"></i><i class="spark" style="--sx:24%;--sy:78%;--sd:2.0s"></i><i class="spark" style="--sx:50%;--sy:40%;--sd:2.6s"></i></span>
         </figure>
-        <figure class="hero-photo-card hero-photo-card--bl hero-photo-reward sparkle-gold" tabindex="0" role="button" aria-label="Open photo: The wall, every paper a piece of the build" onclick="openAboutReward(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAboutReward(this);}">
-          <img src="/mybiblelensstory/assets/about-photo-2.jpg" alt="The wall — every paper a piece of the build" loading="lazy" />
+        <figure class="hero-photo-card hero-photo-card--bl hero-photo-stack hero-photo-reward sparkle-gold" tabindex="0" role="button" aria-label="Open 4 photos: The wall, every paper a piece of the build" onclick="openAboutReward(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAboutReward(this);}">
+          <img src="/mybiblelensstory/assets/about-photo-2.jpg" alt="The wall — every paper a piece of the build" loading="lazy" class="is-on" />
+          <img src="/mybiblelensstory/assets/about-wall-2.jpg" alt="Laptop, notebook and the wall" loading="lazy" />
+          <img src="/mybiblelensstory/assets/about-wall-3.jpg" alt="Thinking it through under the wall" loading="lazy" />
+          <img src="/mybiblelensstory/assets/about-wall-4.jpg" alt="The wall up close, note by note" loading="lazy" />
           <figcaption class="hero-photo-caption">The blueprint wall.</figcaption>
           <span class="spark-layer" aria-hidden="true"><i class="spark" style="--sx:12%;--sy:18%;--sd:.5s"></i><i class="spark" style="--sx:86%;--sy:14%;--sd:1.1s"></i><i class="spark" style="--sx:80%;--sy:68%;--sd:1.7s"></i><i class="spark" style="--sx:20%;--sy:80%;--sd:2.2s"></i><i class="spark" style="--sx:54%;--sy:46%;--sd:2.8s"></i></span>
         </figure>
@@ -152,8 +155,14 @@
         <figure class="hero-photo-card hero-photo-card--mid hero-photo-reward sparkle-gold" tabindex="0" role="button" data-caption="old mock up aka trenches of building mybiblelens" aria-label="Open video: old mock up, trenches of building MyBibleLens" onclick="openAboutVideoReward(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAboutVideoReward(this);}">
           <video src="/mybiblelensstory/assets/about-video-middle.mp4" poster="/mybiblelensstory/assets/about-video-middle-poster.jpg" muted playsinline preload="none" aria-label="Old mock up — trenches of building MyBibleLens"></video>
           <span class="hero-photo-playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          <figcaption class="hero-photo-caption">The first mockups.</figcaption>
+          <figcaption class="hero-photo-caption">First mockup fail.</figcaption>
           <span class="spark-layer" aria-hidden="true"><i class="spark" style="--sx:13%;--sy:17%;--sd:.4s"></i><i class="spark" style="--sx:85%;--sy:15%;--sd:1.0s"></i><i class="spark" style="--sx:82%;--sy:67%;--sd:1.6s"></i><i class="spark" style="--sx:21%;--sy:81%;--sd:2.3s"></i><i class="spark" style="--sx:52%;--sy:45%;--sd:2.9s"></i></span>
+        </figure>
+
+        <figure class="hero-photo-card hero-photo-card--stickers hero-photo-reward sparkle-gold" tabindex="0" role="button" aria-label="Open photo: Denzel holding the first MyBibleLens stickers" onclick="openAboutReward(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAboutReward(this);}">
+          <img src="/mybiblelensstory/assets/about-stickers.jpg" alt="Denzel with the MyBibleLens stickers" loading="lazy" />
+          <figcaption class="hero-photo-caption">Sticker day.</figcaption>
+          <span class="spark-layer" aria-hidden="true"><i class="spark" style="--sx:14%;--sy:12%;--sd:.6s"></i><i class="spark" style="--sx:88%;--sy:34%;--sd:1.2s"></i><i class="spark" style="--sx:80%;--sy:80%;--sd:1.8s"></i><i class="spark" style="--sx:16%;--sy:74%;--sd:2.4s"></i></span>
         </figure>
 
         <!-- Collaborator cursor: Denzel Rigaud (his page, his cursor) -->
@@ -371,6 +380,23 @@
         box-shadow: 0 8px 20px -6px rgba(26, 16, 8, 0.55);
         transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
       }
+      .about-reward-nav {
+        position: absolute;
+        top: 42%;
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(26, 16, 8, 0.72);
+        color: #f0c850;
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .about-reward-nav[hidden] { display: none; }
+      .about-reward-nav[data-step="-1"] { left: 1.4rem; }
+      .about-reward-nav[data-step="1"] { right: 1.4rem; }
+      .about-reward-nav:focus-visible { outline: 3px solid #f0c850; }
       .about-reward-download:hover { transform: translateY(-1px); filter: brightness(1.05); }
       .about-reward-download svg { width: 16px; height: 16px; }
 
@@ -1486,8 +1512,9 @@
     <script>
       // About-hero reward popup — tap a photo and it pops up like a reward.
       function openAboutReward(card) {
-        var img = card && card.querySelector("img");
-        if (!img) return;
+        var pics = card ? Array.from(card.querySelectorAll("img")) : [];
+        if (!pics.length) return;
+        var at = Math.max(0, pics.findIndex(function (p) { return p.classList.contains("is-on"); }));
         var ov = document.getElementById("about-reward-overlay");
         if (!ov) {
           ov = document.createElement("div");
@@ -1498,6 +1525,8 @@
             '<span class="about-reward-badge">✦</span>' +
             '<button type="button" class="about-reward-close" aria-label="Close">×</button>' +
             '<img alt="" />' +
+            '<button type="button" class="about-reward-nav" data-step="-1" aria-label="Previous photo">‹</button>' +
+            '<button type="button" class="about-reward-nav" data-step="1" aria-label="Next photo">›</button>' +
             '<p class="about-reward-caption"></p>' +
             '<a class="about-reward-download" download href="#">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>' +
@@ -1508,26 +1537,65 @@
             if (e.target === ov) closeAboutReward();
           });
           ov.querySelector(".about-reward-close").addEventListener("click", closeAboutReward);
+          ov.querySelectorAll(".about-reward-nav").forEach(function (b) {
+            b.addEventListener("click", function () { ov.step(+b.dataset.step); });
+          });
           document.addEventListener("keydown", function (e) {
+            if (!ov.classList.contains("is-open")) return;
             if (e.key === "Escape") closeAboutReward();
+            if (e.key === "ArrowLeft") ov.step(-1);
+            if (e.key === "ArrowRight") ov.step(1);
           });
         }
-        var ri = ov.querySelector("img");
-        var src = img.currentSrc || img.src;
-        ri.src = src;
-        ri.alt = img.alt || "";
-        ov.querySelector(".about-reward-caption").textContent = img.alt || "";
-        var dl = ov.querySelector(".about-reward-download");
-        if (dl) {
+        ov.step = function (n) {
+          at = (at + n + pics.length) % pics.length;
+          var ri = ov.querySelector("img");
+          var src = pics[at].currentSrc || pics[at].src;
+          ri.src = src;
+          ri.alt = pics[at].alt;
+          ov.querySelector(".about-reward-caption").textContent =
+            pics[at].alt + (pics.length > 1 ? " (" + (at + 1) + " of " + pics.length + ")" : "");
+          var dl = ov.querySelector(".about-reward-download");
           dl.href = src;
-          dl.setAttribute("download", src.split("/").pop().split("?")[0] || "mybiblelens-photo.jpg");
-        }
+          dl.setAttribute("download", src.split("/").pop());
+        };
+        ov.step(0);
+        ov.querySelectorAll(".about-reward-nav").forEach(function (b) { b.hidden = pics.length < 2; });
         requestAnimationFrame(function () { ov.classList.add("is-open"); });
       }
       function closeAboutReward() {
         var ov = document.getElementById("about-reward-overlay");
         if (ov) ov.classList.remove("is-open");
       }
+      // The blueprint card holds several photos: fade to the next one every 4 seconds.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".hero-photo-stack").forEach(function (card) {
+          var pics = Array.from(card.querySelectorAll("img"));
+          setInterval(function () {
+            if (card.matches(":hover, :focus-within")) return;
+            var i = pics.findIndex(function (p) { return p.classList.contains("is-on"); });
+            pics[i].classList.remove("is-on");
+            pics[(i + 1) % pics.length].classList.add("is-on");
+          }, 4000);
+        });
+      }
+      // A download button on the corner of every card; it saves whatever the card is showing.
+      document.querySelectorAll(".hero-photo-card").forEach(function (card) {
+        var a = document.createElement("a");
+        a.className = "hero-photo-download";
+        a.href = card.querySelector("img, video").getAttribute("src");
+        a.download = "";
+        a.title = "Download";
+        a.setAttribute("aria-label", "Download: " + card.getAttribute("aria-label").replace(/^Open [^:]*: /, ""));
+        a.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>';
+        a.addEventListener("click", function (e) {
+          e.stopPropagation();
+          a.href = (card.querySelector("img.is-on") || card.querySelector("img, video")).getAttribute("src");
+        });
+        a.addEventListener("keydown", function (e) { e.stopPropagation(); });
+        card.appendChild(a);
+      });
       function openAboutVideoReward(card) {
         var vid = card && card.querySelector("video");
         if (!vid) return;
