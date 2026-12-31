@@ -4,6 +4,12 @@ export const $ = s => document.querySelector(s), root = document.documentElement
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), rnd = (a, b) => a + Math.random() * (b - a);
 export const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
+export const floor = () => Math.min(devicePixelRatio || 1, touch ? 1 : 1.25), sharp = area => Math.max(floor(), Math.min(devicePixelRatio || 1, 2, Math.sqrt(area / (innerWidth * innerHeight))));
+export function steady(W, draw) { // keeps the picture sharp: a slow device loses the glow, then the corner shade, and only then some sharpness, never below floor()
+  const extras = W.U ? [['glow', 'beam'], ['ao']] : [], gl = W.R.getContext(), px = new Uint8Array(4); let slow = 0;
+  const cost = () => { const t = []; for (let i = 0; i < 3; i++) { const a = performance.now(); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - a); } return t.sort((a, b) => a - b)[1]; };
+  return dt => { slow = dt > .024 ? slow + 1 : slow > 0 ? Math.max(0, slow - .4) : slow; if (slow > 30) { slow = 0; if (cost() < 14) slow = -600; /* the browser is slow, not the game */ else if (extras.length) for (const k of extras.shift()) W.U[k].value = 0; else if (W.R.getPixelRatio() > floor()) W.quality(Math.max(floor(), W.R.getPixelRatio() * .85)); } };
+}
 export const keep = { get(k) { try { return localStorage.getItem('mrpopular-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mrpopular-' + k, v); } catch { /* private window: nothing is remembered */ } } };
 
 // crew sets: suit, ride
@@ -126,10 +132,10 @@ void main(){vec2 c=v-vec2(.5,.52);float r2=dot(c,c);vec3 col=texture2D(tD,v).rgb
     sp.copy(sunDir).multiplyScalar(500).add(cam.position).project(cam); const front = sunDir.dot(cam.getWorldDirection(v3)); fu.uSunP.value.set(sp.x * .5 + .5, sp.y * .5 + .5, front > 0 ? ss(1.5, .9, Math.max(Math.abs(sp.x), Math.abs(sp.y))) * (W.night > .5 ? .5 : 1) : 0); fu.uBlur.value = reduced ? 0 : W.blur;
     R.setRenderTarget(film); R.render(scene, cam); R.setRenderTarget(null); R.render(fs, fc);
   };
-  let ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3e6 / (innerWidth * innerHeight)));
+  let ratio = sharp(3e6);
   W.quality = r => { ratio = r; size(); }; W.draw = shoot; W.relight = relight;
   const size = () => { R.setPixelRatio(ratio); R.setSize(innerWidth, innerHeight, false); film.setSize(Math.round(innerWidth * ratio), Math.round(innerHeight * ratio)); fu.uA.value = cam.aspect = innerWidth / innerHeight; W.portrait = cam.aspect < .9; cam.fov = W.portrait ? 74 : 60; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
-  W.run = step => { let last = 0, slow = 0; const f = now => { requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; W.light(dt); step(dt); W.draw(); slow = dt > .026 ? slow + 1 : Math.max(0, slow - .5); if (slow > 40 && ratio > .75) { ratio *= .82; slow = 0; size(); } }; W.light(99); step(1 / 60); W.draw(); root.classList.add('ready'); requestAnimationFrame(t => { last = t; f(t); }); };
+  W.run = step => { let last = 0; const ease = steady(W, () => W.draw()); const f = now => { requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; W.light(dt); step(dt); W.draw(); ease(dt); }; W.light(99); step(1 / 60); W.draw(); root.classList.add('ready'); requestAnimationFrame(t => { last = t; f(t); }); };
   return W;
 }
 
