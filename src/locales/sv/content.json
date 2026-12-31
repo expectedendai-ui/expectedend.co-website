@@ -30,6 +30,11 @@
       "badge": "På gång",
       "action": "Besök Song Decoder"
     },
+    "file-decoder": {
+      "category": "Integritet",
+      "tagline": "Se vad dina filer egentligen säger.",
+      "action": "Besök File Decoder"
+    },
     "mr-popular": {
       "category": "Spel",
       "tagline": "Spelen jag aldrig gjorde klart som barn.",

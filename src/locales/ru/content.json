@@ -30,6 +30,11 @@
       "badge": "В работе",
       "action": "Открыть Song Decoder"
     },
+    "file-decoder": {
+      "category": "Конфиденциальность",
+      "tagline": "Узнайте, о чём на самом деле говорят ваши файлы.",
+      "action": "Открыть File Decoder"
+    },
     "mr-popular": {
       "category": "Игры",
       "tagline": "Игры, которые я так и не доделал в детстве.",

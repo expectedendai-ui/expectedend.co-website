@@ -30,6 +30,11 @@
       "badge": "In de maak",
       "action": "Bezoek Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privacy",
+      "tagline": "Zie wat je bestanden echt zeggen.",
+      "action": "Bezoek File Decoder"
+    },
     "mr-popular": {
       "category": "Games",
       "tagline": "De games die ik als kind nooit heb afgemaakt.",

@@ -30,6 +30,11 @@
       "badge": "ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ",
       "action": "Song Decoder ਦੇਖੋ"
     },
+    "file-decoder": {
+      "category": "ਪਰਦੇਦਾਰੀ",
+      "tagline": "ਦੇਖੋ ਕਿ ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਅਸਲ ਵਿੱਚ ਕੀ ਕਹਿ ਰਹੀਆਂ ਹਨ।",
+      "action": "File Decoder ਦੇਖੋ"
+    },
     "mr-popular": {
       "category": "ਗੇਮਾਂ",
       "tagline": "ਉਹ ਗੇਮਾਂ ਜੋ ਮੈਂ ਬਚਪਨ ਵਿੱਚ ਕਦੇ ਪੂਰੀਆਂ ਨਹੀਂ ਬਣਾ ਸਕਿਆ।",

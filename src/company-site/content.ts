@@ -52,6 +52,19 @@ export const PROJECTS = [
     titleClassName: "",
   },
   {
+    name: "File Decoder",
+    category: "Privacy",
+    destination: {
+      href: "/file-decoder/",
+      actionLabel: "Visit File Decoder",
+    },
+    image: "/brand/file-decoder.webp",
+    tagline: "See what your files are really saying.",
+    badge: "",
+    artVariant: "file-decoder",
+    titleClassName: "",
+  },
+  {
     name: "Mr. Popular",
     category: "Games",
     destination: {

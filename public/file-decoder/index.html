@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Decoder | Expected End</title>
+<meta name="description" content="Drop in a photo, video, song or document and see the hidden information it carries. Your file stays on your device.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#041a14;--deep:#06281F;--line:rgba(124,245,196,.2);--mint:#7CF5C4;--ink:#EDFFF8;--soft:#A9CFC0;--warn:#FFC46B;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100dvh;background:var(--bg);color:var(--ink);font:400 17px/1.5 "DM Sans","Helvetica Neue",Arial,sans-serif;padding:0 clamp(20px,5vw,72px) 72px}
+a{color:var(--mint)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header a{color:var(--ink);text-decoration:none}.brand{display:flex;align-items:center;gap:12px;font-weight:700}.brand img{width:40px;height:40px}.home{color:var(--soft)!important;font-size:15px}
+h1{font-size:clamp(38px,6.200vw,84px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:12ch;text-wrap:balance}
+.lead{color:var(--soft);font-size:19px;max-width:46ch;margin-top:20px}
+#start{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(16px,6vh,72px)}
+#drop{display:grid;place-content:center;justify-items:center;gap:14px;min-height:380px;padding:28px;text-align:center;background:var(--deep);border:2px dashed rgba(124,245,196,.45);border-radius:20px;cursor:pointer;transition:background .2s,border-color .2s}
+#drop:hover,#drop.over{background:#0A3A2D;border-color:var(--mint)}#drop:focus-within{outline:2px solid var(--mint);outline-offset:3px}
+#drop img{width:92px;height:92px}#drop b{font-size:24px}#drop span{color:var(--soft)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.btn{background:var(--mint);color:#04211A;border:0;border-radius:99px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:#A6FFDC}.btn:disabled{opacity:.6;cursor:default}
+.plain{background:none;border:0;color:var(--mint);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}
+#result{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(28px,5vw,72px);padding-top:24px;align-items:start}
+.look{position:sticky;top:24px}.pic{position:relative;overflow:hidden;border-radius:14px;background:var(--deep);min-height:200px;display:grid;place-items:center}
+.pic img{display:block;width:100%;max-height:62vh;object-fit:contain}.pic i{font:700 44px var(--mono);color:var(--mint);font-style:normal}
+.busy .pic::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--mint);box-shadow:0 0 26px 8px rgba(124,245,196,.5);animation:scan 1.700s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 3px)}}
+.name{font:400 13px var(--mono);color:var(--soft);margin:12px 0 18px;overflow-wrap:anywhere}
+h2{font-size:clamp(28px,3.400vw,46px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+#note{color:var(--soft);margin-top:12px;max-width:58ch}
+dl{margin:26px 0}dl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:15px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.p dd{color:var(--warn)}dd a{font-size:16px;font-weight:400;display:block;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+#said{margin-top:14px;color:var(--mint)}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer;font-weight:700}
+#find{width:100%;margin:16px 0;padding:11px 14px;background:var(--deep);border:1px solid var(--line);border-radius:10px}#find::placeholder{color:var(--soft)}
+table{width:100%;border-collapse:collapse;font:400 13px/1.5 var(--mono);table-layout:fixed}td{padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}td:first-child{color:var(--soft);width:42%}
+#spy{margin:22px 0 0;font-size:19px;padding:15px 28px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:clamp(20px,4vw,56px);background:#020d0a;color:var(--ink);overflow:auto}
+dialog[open]{display:grid;grid-template-columns:minmax(240px,2fr) 3fr;gap:clamp(24px,5vw,80px);align-items:center}
+#shut{position:fixed;top:18px;right:clamp(16px,3vw,36px);z-index:2;background:#020d0a}
+#eye{position:relative;overflow:hidden;background:var(--deep);min-height:180px;display:grid;place-items:center}
+#eye img{display:block;width:100%;max-height:74vh;object-fit:cover;filter:grayscale(1) contrast(1.250)}
+#eye::before{content:"";position:absolute;inset:0;z-index:1;background:var(--mint);mix-blend-mode:multiply}
+#eye::after{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:2px;background:#EDFFF8;box-shadow:0 0 30px 10px rgba(124,245,196,.55);animation:scan 2.400s ease-in-out infinite alternate}
+#eye.done::after{display:none}#eye i{font:700 54px var(--mono);font-style:normal}
+#clues{list-style:none;padding:0;font:500 clamp(18px,1.800vw,25px)/1.4 var(--mono)}
+#clues li{padding:10px 0;min-height:1.400em}#clues small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:3px}
+#clues li.now b::after{content:"";display:inline-block;width:.55em;height:1.050em;margin-left:4px;vertical-align:-.15em;background:var(--mint)}#clues b{font-weight:500}
+#end{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}#end p{font-size:22px;font-weight:700;margin-bottom:12px}
+#letter{margin-top:44px;max-width:34em;font-size:clamp(20px,1.900vw,25px);line-height:1.5}#letter p{margin:0 0 .9em;font-size:inherit;font-weight:400}#letter p:first-child{font-size:1.350em;line-height:1.200;font-weight:700;letter-spacing:-.02em}#letter .big{font-weight:700;color:var(--mint)}#proof{display:block;margin:1.2em 0;padding:20px 22px;border:1px solid var(--mint);border-radius:14px;color:var(--ink);text-decoration:none}#proof:hover{background:var(--deep)}#proof span{display:block;font-size:17px;color:var(--soft)}#proof b{display:block;margin:8px 0 10px;line-height:1.3}#proof u{color:var(--mint);text-underline-offset:3px}#letter .by{color:var(--soft);font-size:17px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){dialog[open]{grid-template-columns:1fr;align-content:start;gap:18px;padding-top:70px}#eye{min-height:120px}#eye img{max-height:26vh}#clues li{padding:7px 0}
+#start,#result{grid-template-columns:1fr}#drop{min-height:270px}.look{position:static}.pic img{max-height:40vh}dl div{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.busy .pic::after,#eye::after{animation:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./"><img id="mark" src="logo.svg" alt="">File Decoder</a><a class="home" href="/">Expected End</a></header>
+<main>
+<section id="start">
+  <div><h1>What is your file really saying?</h1>
+  <p class="lead">Photos, videos, songs and documents carry notes you never see: where, when, what device, sometimes who. Drop one in and read them.</p>
+  <p class="lead">Your file never leaves your device.</p></div>
+  <div><label id="drop"><img id="mark2" src="logo.svg" alt=""><b>Drop a file here</b><span>or tap to choose one</span><input type="file" id="file"></label>
+  <button class="plain" id="sample">No file handy? Try a sample photo</button></div>
+</section>
+<section id="result" hidden>
+  <div class="look"><div class="pic" id="pic"></div><p class="name" id="name"></p><button class="plain" id="again">Decode another file</button></div>
+  <div><h2 id="head" tabindex="-1" aria-live="polite"></h2><p id="note"></p><button class="btn" id="spy" hidden>Start Detective Mode</button><dl id="facts"></dl>
+  <div class="acts"><button class="btn" id="clean" hidden>Make a clean copy</button><a class="btn" id="save" hidden>Download clean copy</a></div><p id="said" role="status"></p>
+  <details id="more" hidden><summary id="count"></summary><input id="find" type="search" placeholder="Search these notes" aria-label="Search these notes"><table><tbody id="all"></tbody></table></details></div>
+</section>
+</main>
+<dialog id="case" aria-label="Detective Mode">
+  <button class="plain" id="shut">Close</button>
+  <div id="eye"></div>
+  <div><p class="sr" id="heard" role="status"></p><ol id="clues"></ol>
+  <button class="plain" id="skip">Show everything now</button>
+  <div id="end" hidden><p id="closed"></p><div class="acts"><button class="btn" id="wipe">Remove these notes</button><button class="plain" id="replay">Play it again</button></div>
+  <aside id="letter" aria-label="A note from Denzel"><p>This is what happens when you take a picture.</p>
+  <p>You don't even have to post it. Your phone writes down the time, how you held it, and sometimes the exact spot where you were standing. The apps you let in can learn even more.</p>
+  <p>And deleting it may not be the end of it. Copies can live on in backups, on other people's phones, and on servers you will never see.</p>
+  <a id="proof" href="https://gizmodo.com/pink-ranger-hacker-strikes-again-seizing-site-that-sold-secretly-filmed-videos-of-women-2000858911" target="_blank" rel="noopener noreferrer"><span>Think I'm exaggerating? Here's proof.</span>
+  <b>They were filmed in secret, and the videos were sold online. Then a hacker in a Pink Power Ranger suit went after the site.</b>
+  <span>Martha Root says she wiped about 75,000 hidden-camera videos of women and gave the evidence to police. <u>Read the story on Gizmodo</u> (opens a new tab)</span></a>
+  <p>So be careful what you post. Be careful what you take a picture of, even of yourself.</p>
+  <p class="big">If you want to be free, and not scared, put your phone down.</p>
+  <p class="by">Denzel, Expected End</p></aside></div></div>
+</dialog>
+<script type="module">
+import { aiLabel, facts, listed } from "./facts.js";
+import { clues } from "./detective.js";
+const $ = (id) => document.getElementById(id);
+
+let worker, ready = false, n = 0, current = 0, file;
+const waiting = new Map();
+function ask(job, f) {
+  if (!worker) {
+    worker = new Worker("engine/worker.js", { type: "module" });
+    worker.onmessage = ({ data }) => { ready = true; waiting.get(data.id)?.(data); waiting.delete(data.id); };
+    worker.onerror = () => { for (const done of waiting.values()) done({ success: false, error: "The reader did not load." }); waiting.clear(); worker = null; };
+  }
+  return new Promise((done) => { waiting.set(++n, done); worker.postMessage({ id: n, job, file: f }); });
+}
+
+let urls = [];
+const url = (f) => { const u = URL.createObjectURL(f); urls.push(u); return u; };
+const CLEANABLE = /\.(jpe?g|png|webp|heic|heif)$/i;
+
+async function open(f, made) {
+  if (!f) return;
+  const turn = ++current; file = f;
+  urls.forEach(URL.revokeObjectURL); urls = [];
+  $("end").append($("letter")); $("start").hidden = true; $("result").hidden = false; $("result").className = "busy";
+  $("clean").hidden = $("save").hidden = $("more").hidden = $("spy").hidden = true;
+  $("said").textContent = ""; $("facts").replaceChildren(); $("find").value = "";
+  $("name").textContent = `${f.name}, ${size(f.size)}${made ? " (a sample: its details are made up)" : ""}`;
+  const badge = Object.assign(document.createElement("i"), { textContent: (f.name.split(".").pop() || "file").slice(0, 5).toUpperCase() });
+  const img = Object.assign(new Image(), { alt: "Your picture", src: url(f) });
+  img.onerror = () => img.replaceWith(badge);
+  $("pic").replaceChildren(f.type.startsWith("image/") || CLEANABLE.test(f.name) ? img : badge);
+  $("head").textContent = "Reading the hidden notes"; $("head").focus({ preventScroll: true }); scrollTo(0, 0);
+  $("note").textContent = ready ? "" : "The first file takes a little longer: your browser is loading the reader.";
+  const out = await ask("read", f);
+  if (turn !== current) return; // another file was dropped meanwhile
+  $("result").className = "";
+  if (!out.success || out.data[0]["ExifTool:Error"]) { $("head").textContent = "I couldn't read this one"; $("note").textContent = "It may be damaged or a type the reader doesn't know. Try another file."; return; }
+  show(out.data[0]);
+}
+
+function show(tags) {
+  const { rows, at } = facts(tags), personal = rows.filter((r) => r.private).length, ai = aiLabel(tags);
+  $("head").textContent = personal ? `This file gives away ${personal} ${personal === 1 ? "thing" : "things"} about you or whoever made it` : rows.length ? "Nothing personal in this one" : "I found nothing useful to read here";
+  $("note").textContent = personal ? "Anyone you send the original to can read this too." : !rows.length ? "The file may be damaged, plain text, or a type that carries no notes." : "That is normal for screenshots and for pictures saved from social apps, which usually remove these notes.";
+  $("facts").replaceChildren(...rows.map((r) => {
+    const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    if (r.private) div.className = "p";
+    dt.textContent = r.label; dd.textContent = r.value;
+    if (r.label === "Where") dd.append(Object.assign(document.createElement("a"), { textContent: "See it on a map (opens OpenStreetMap)", target: "_blank", rel: "noreferrer", href: `https://www.openstreetmap.org/?mlat=${at[0]}&mlon=${at[1]}#map=15/${at[0]}/${at[1]}` }));
+    div.append(dt, dd); return div;
+  }));
+  found = clues(tags); $("spy").hidden = found.length < 3;
+  const all = listed(tags);
+  $("count").textContent = `Every note in the file (${all.length})`; $("more").hidden = false;
+  $("all").replaceChildren(...all.map(([k, v]) => { const tr = document.createElement("tr"); for (const t of [k.replace(":", " / "), typeof v === "object" ? JSON.stringify(v) : v]) tr.insertCell().textContent = t; return tr; }));
+  // An AI label is there for other people, so this page never strips it.
+  $("clean").hidden = !personal || !!ai || !CLEANABLE.test(file.name);
+  if (ai && personal) $("said").textContent = "No clean copy for this one: it would also remove the AI label.";
+}
+
+// Detective Mode types the clues out one by one. A new run, a skip or closing ends the one before it.
+let found = [], run = 0;
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+async function detect(instant = matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const mine = ++run;
+  $("clues").replaceChildren(); $("end").hidden = true; $("skip").hidden = instant; $("eye").className = "";
+  $("end").append($("letter")); $("eye").replaceChildren($("pic").firstElementChild.cloneNode(true));
+  if (!instant) await pause(900);
+  for (const { line, from } of found) {
+    if (mine !== run) return;
+    const li = document.createElement("li"), b = document.createElement("b");
+    li.className = "now"; li.append(b); $("clues").append(li); li.scrollIntoView({ block: "nearest" });
+    if (!instant) for (const letter of line) { b.textContent += letter; await pause(24); if (mine !== run) return; }
+    b.textContent = line; li.className = "";
+    li.append(Object.assign(document.createElement("small"), { textContent: `Clue: ${from}` }));
+    if (!instant) { li.scrollIntoView({ block: "nearest" }); await pause(650); }
+  }
+  if (mine !== run) return;
+  $("skip").hidden = true; $("eye").className = "done"; $("end").hidden = false;
+  $("closed").textContent = `Case closed: ${found.length} clues from one file.`;
+  $("heard").textContent = `${found.map((c) => c.line).join(" ")} ${$("closed").textContent}`;
+  $("wipe").hidden = $("clean").hidden; $("closed").scrollIntoView({ block: "center" });
+}
+$("spy").onclick = () => { $("heard").textContent = ""; $("case").showModal(); detect(); };
+$("skip").onclick = () => detect(true);
+$("replay").onclick = () => detect();
+$("shut").onclick = () => $("case").close();
+$("case").onclose = () => { run++; };
+$("wipe").onclick = () => { $("case").close(); $("clean").scrollIntoView({ block: "center" }); $("clean").click(); };
+
+$("clean").onclick = async () => {
+  const turn = current, before = file; $("clean").disabled = true; $("said").textContent = "Making a clean copy";
+  const out = await ask("clean", before);
+  $("clean").disabled = false; if (turn !== current) return;
+  const left = out.success ? facts(out.data.tags).rows.filter((r) => r.private) : [];
+  if (!out.success || left.length) { $("said").textContent = "I couldn't fully clean this file, so there is no copy to download."; return; }
+  $("clean").hidden = true; $("save").hidden = false;
+  $("save").href = url(out.data.file); $("save").download = before.name.replace(/(\.[^.]+)$/, "-clean$1");
+  $("more").after($("letter"));
+  $("said").textContent = `The personal notes are gone from the copy (${size(Math.max(0, before.size - out.data.file.size))} smaller). Your original is unchanged.`;
+};
+const size = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(b ? 1 : 0, Math.round(b / 1024))} KB`);
+
+$("file").onchange = (e) => { open(e.target.files[0]); e.target.value = ""; };
+$("again").onclick = () => $("file").click();
+$("sample").onclick = async () => open(new File([await (await fetch("sample.jpg")).blob()], "sample.jpg", { type: "image/jpeg" }), true);
+$("find").oninput = (e) => { const q = e.target.value.toLowerCase(); for (const tr of $("all").rows) tr.hidden = !tr.textContent.toLowerCase().includes(q); };
+addEventListener("dragover", (e) => { e.preventDefault(); $("drop").classList.add("over"); });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("drop").classList.remove("over"); });
+addEventListener("drop", (e) => { e.preventDefault(); if ($("case").open) $("case").close(); $("drop").classList.remove("over"); open(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

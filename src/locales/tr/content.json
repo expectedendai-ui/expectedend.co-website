@@ -30,6 +30,11 @@
       "badge": "Hazırlanıyor",
       "action": "Ziyaret edin: Song Decoder"
     },
+    "file-decoder": {
+      "category": "Gizlilik",
+      "tagline": "Dosyalarının aslında ne söylediğini gör.",
+      "action": "Ziyaret edin: File Decoder"
+    },
     "mr-popular": {
       "category": "Oyunlar",
       "tagline": "Çocukken yapmayı hiç bitiremediğim oyunlar.",

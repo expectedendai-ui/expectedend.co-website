@@ -30,6 +30,11 @@
       "badge": "В процес на създаване",
       "action": "Към Song Decoder"
     },
+    "file-decoder": {
+      "category": "Поверителност",
+      "tagline": "Виж какво наистина казват файловете ти.",
+      "action": "Към File Decoder"
+    },
     "mr-popular": {
       "category": "Игри",
       "tagline": "Игрите, които като дете така и не довърших.",

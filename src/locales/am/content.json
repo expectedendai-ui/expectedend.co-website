@@ -30,6 +30,11 @@
       "badge": "በሥራ ላይ ነው",
       "action": "Song Decoderን ይጎብኙ"
     },
+    "file-decoder": {
+      "category": "ግላዊነት",
+      "tagline": "ፋይሎችዎ በእውነት የሚሉትን ይመልከቱ።",
+      "action": "File Decoderን ይጎብኙ"
+    },
     "mr-popular": {
       "category": "ጨዋታዎች",
       "tagline": "በልጅነቴ መሥራት ጀምሬ ያልጨረስኳቸው ጨዋታዎች።",

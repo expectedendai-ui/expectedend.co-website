@@ -30,6 +30,11 @@
       "badge": "正在打造中",
       "action": "访问 Song Decoder"
     },
+    "file-decoder": {
+      "category": "隐私",
+      "tagline": "看看你的文件真正在说什么。",
+      "action": "访问 File Decoder"
+    },
     "mr-popular": {
       "category": "游戏",
       "tagline": "小时候我一直没做完的游戏。",

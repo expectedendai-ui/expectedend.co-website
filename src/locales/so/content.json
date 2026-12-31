@@ -30,6 +30,11 @@
       "badge": "Waa la samaynayaa",
       "action": "Booqo Song Decoder"
     },
+    "file-decoder": {
+      "category": "Asturnaan",
+      "tagline": "Arag waxa ay faylashaadu run ahaantii leeyihiin.",
+      "action": "Booqo File Decoder"
+    },
     "mr-popular": {
       "category": "Ciyaaro",
       "tagline": "Ciyaaraha aanan weligay dhammaystirin samayntooda markii aan yaraa.",

@@ -30,6 +30,11 @@
       "badge": "In lavorazione",
       "action": "Visita Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privacy",
+      "tagline": "Guarda cosa dicono davvero i tuoi file.",
+      "action": "Visita File Decoder"
+    },
     "mr-popular": {
       "category": "Giochi",
       "tagline": "I giochi che da bambino non ho mai finito di creare.",

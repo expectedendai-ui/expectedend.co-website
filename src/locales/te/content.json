@@ -30,6 +30,11 @@
       "badge": "తయారవుతోంది",
       "action": "Song Decoder చూడండి"
     },
+    "file-decoder": {
+      "category": "గోప్యత",
+      "tagline": "మీ ఫైళ్లు నిజంగా ఏమి చెబుతున్నాయో చూడండి.",
+      "action": "File Decoder చూడండి"
+    },
     "mr-popular": {
       "category": "గేమ్‌లు",
       "tagline": "చిన్నప్పుడు నేను తయారు చేయడం పూర్తి చేయని ఆటలు.",

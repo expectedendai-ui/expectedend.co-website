@@ -30,6 +30,11 @@
       "badge": "Pracujeme na tom",
       "action": "Navštívit Song Decoder"
     },
+    "file-decoder": {
+      "category": "Soukromí",
+      "tagline": "Podívej se, co tvoje soubory opravdu říkají.",
+      "action": "Navštívit File Decoder"
+    },
     "mr-popular": {
       "category": "Hry",
       "tagline": "Hry, které jsem jako dítě nikdy nedodělal.",
