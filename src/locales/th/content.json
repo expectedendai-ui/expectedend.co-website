@@ -30,6 +30,11 @@
       "badge": "กำลังพัฒนา",
       "action": "ไปที่ Song Decoder"
     },
+    "file-decoder": {
+      "category": "ความเป็นส่วนตัว",
+      "tagline": "ดูสิ่งที่ไฟล์ของคุณกำลังบอกจริงๆ",
+      "action": "ไปที่ File Decoder"
+    },
     "mr-popular": {
       "category": "เกม",
       "tagline": "เกมที่ผมสร้างไม่เสร็จตอนเด็ก",

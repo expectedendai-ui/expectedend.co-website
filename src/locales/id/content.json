@@ -30,6 +30,11 @@
       "badge": "Sedang dikerjakan",
       "action": "Kunjungi Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privasi",
+      "tagline": "Lihat apa yang sebenarnya dikatakan file-filemu.",
+      "action": "Kunjungi File Decoder"
+    },
     "mr-popular": {
       "category": "Permainan",
       "tagline": "Game yang tak pernah selesai saya buat semasa kecil.",

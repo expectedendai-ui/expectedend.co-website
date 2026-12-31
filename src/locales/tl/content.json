@@ -30,6 +30,11 @@
       "badge": "Ginagawa pa",
       "action": "Bisitahin ang Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privacy",
+      "tagline": "Tingnan kung ano talaga ang sinasabi ng mga file mo.",
+      "action": "Bisitahin ang File Decoder"
+    },
     "mr-popular": {
       "category": "Mga laro",
       "tagline": "Ang mga larong hindi ko natapos gawin noong bata ako.",

@@ -30,6 +30,11 @@
       "badge": "Készülőben",
       "action": "Song Decoder megtekintése"
     },
+    "file-decoder": {
+      "category": "Adatvédelem",
+      "tagline": "Nézd meg, mit mondanak valójában a fájljaid.",
+      "action": "File Decoder megtekintése"
+    },
     "mr-popular": {
       "category": "Játékok",
       "tagline": "A játékok, amelyeket gyerekként sosem fejeztem be.",

@@ -30,6 +30,11 @@
       "badge": "준비 중",
       "action": "Song Decoder 방문하기"
     },
+    "file-decoder": {
+      "category": "개인정보 보호",
+      "tagline": "당신의 파일이 진짜 하는 말을 확인해 보세요.",
+      "action": "File Decoder 방문하기"
+    },
     "mr-popular": {
       "category": "게임",
       "tagline": "어린 시절 끝내 완성하지 못한 게임들.",

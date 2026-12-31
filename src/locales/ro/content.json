@@ -30,6 +30,11 @@
       "badge": "În lucru",
       "action": "Vizitați Song Decoder"
     },
+    "file-decoder": {
+      "category": "Confidențialitate",
+      "tagline": "Vezi ce spun cu adevărat fișierele tale.",
+      "action": "Vizitați File Decoder"
+    },
     "mr-popular": {
       "category": "Jocuri",
       "tagline": "Jocurile pe care nu le-am terminat de creat în copilărie.",

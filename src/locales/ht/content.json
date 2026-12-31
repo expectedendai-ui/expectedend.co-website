@@ -30,6 +30,11 @@
       "badge": "N ap travay sou li",
       "action": "Vizite Song Decoder"
     },
+    "file-decoder": {
+      "category": "Vi prive",
+      "tagline": "Gade sa fichye ou yo ap di tout bon.",
+      "action": "Vizite File Decoder"
+    },
     "mr-popular": {
       "category": "Jwèt",
       "tagline": "Jwèt mwen pa t janm fin kreye lè m te timoun.",

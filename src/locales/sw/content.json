@@ -30,6 +30,11 @@
       "badge": "Inaandaliwa",
       "action": "Tembelea Song Decoder"
     },
+    "file-decoder": {
+      "category": "Faragha",
+      "tagline": "Ona kile faili zako zinachosema kwa kweli.",
+      "action": "Tembelea File Decoder"
+    },
     "mr-popular": {
       "category": "Michezo",
       "tagline": "Michezo ambayo sikuwahi kumaliza kuitengeneza nilipokuwa mtoto.",

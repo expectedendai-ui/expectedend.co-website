@@ -30,6 +30,11 @@
       "badge": "Ginabuhat pa",
       "action": "Bisitaha ang Song Decoder"
     },
+    "file-decoder": {
+      "category": "Pagkapribado",
+      "tagline": "Tan-awa kung unsa gyud ang gisulti sa imong mga file.",
+      "action": "Bisitaha ang File Decoder"
+    },
     "mr-popular": {
       "category": "Mga dula",
       "tagline": "Ang mga dula nga wala nako mahuman og himo sa bata pa ko.",

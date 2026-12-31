@@ -30,6 +30,11 @@
       "badge": "Đang thực hiện",
       "action": "Truy cập Song Decoder"
     },
+    "file-decoder": {
+      "category": "Quyền riêng tư",
+      "tagline": "Xem các tệp của bạn thực sự đang nói gì.",
+      "action": "Truy cập File Decoder"
+    },
     "mr-popular": {
       "category": "Trò chơi",
       "tagline": "Những trò chơi tôi chưa bao giờ làm xong khi còn nhỏ.",

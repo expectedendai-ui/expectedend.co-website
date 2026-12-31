@@ -30,6 +30,11 @@
       "badge": "In the works",
       "action": "Visit Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privacy",
+      "tagline": "See what your files are really saying.",
+      "action": "Visit File Decoder"
+    },
     "mr-popular": {
       "category": "Games",
       "tagline": "The games I never finished as a kid.",

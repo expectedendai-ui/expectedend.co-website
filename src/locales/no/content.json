@@ -30,6 +30,11 @@
       "badge": "Under arbeid",
       "action": "Besøk Song Decoder"
     },
+    "file-decoder": {
+      "category": "Personvern",
+      "tagline": "Se hva filene dine egentlig sier.",
+      "action": "Besøk File Decoder"
+    },
     "mr-popular": {
       "category": "Spill",
       "tagline": "Spillene jeg aldri ble ferdig med å lage som barn.",

@@ -30,6 +30,11 @@
       "badge": "Sedang diusahakan",
       "action": "Lawati Song Decoder"
     },
+    "file-decoder": {
+      "category": "Privasi",
+      "tagline": "Lihat apa yang sebenarnya dikatakan oleh fail anda.",
+      "action": "Lawati File Decoder"
+    },
     "mr-popular": {
       "category": "Permainan",
       "tagline": "Permainan yang tidak pernah siap saya cipta semasa kecil.",

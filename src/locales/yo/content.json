@@ -30,6 +30,11 @@
       "badge": "A ń ṣiṣẹ́ lórí rẹ̀",
       "action": "Ṣàbẹ̀wò sí Song Decoder"
     },
+    "file-decoder": {
+      "category": "Àṣírí",
+      "tagline": "Wo ohun tí àwọn fáìlì rẹ ń sọ ní tòótọ́.",
+      "action": "Ṣàbẹ̀wò sí File Decoder"
+    },
     "mr-popular": {
       "category": "Eré",
       "tagline": "Àwọn eré tí mi ò parí ṣíṣe rí nígbà tí mo wà ní ọmọdé.",

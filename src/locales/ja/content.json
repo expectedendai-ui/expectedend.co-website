@@ -30,6 +30,11 @@
       "badge": "開発中",
       "action": "Song Decoderを見る"
     },
+    "file-decoder": {
+      "category": "プライバシー",
+      "tagline": "あなたのファイルが本当に伝えていることを見てみよう。",
+      "action": "File Decoderを見る"
+    },
     "mr-popular": {
       "category": "ゲーム",
       "tagline": "子どもの頃、作りかけのままだったゲーム。",

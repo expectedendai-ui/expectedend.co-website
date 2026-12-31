@@ -30,6 +30,11 @@
       "badge": "तैयार हो रहा है",
       "action": "Song Decoder देखें"
     },
+    "file-decoder": {
+      "category": "गोपनीयता",
+      "tagline": "देखिए, आपकी फ़ाइलें सच में क्या कह रही हैं।",
+      "action": "File Decoder देखें"
+    },
     "mr-popular": {
       "category": "गेम्स",
       "tagline": "वे गेम जिन्हें मैं बचपन में कभी पूरा नहीं बना पाया।",

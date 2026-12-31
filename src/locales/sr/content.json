@@ -30,6 +30,11 @@
       "badge": "У изради",
       "action": "Посети Song Decoder"
     },
+    "file-decoder": {
+      "category": "Приватност",
+      "tagline": "Погледај шта твоје датотеке заиста говоре.",
+      "action": "Посети File Decoder"
+    },
     "mr-popular": {
       "category": "Игре",
       "tagline": "Игре које као дете никад нисам довршио.",
