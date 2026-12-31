@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { $, keep, shell, world, puffs, clamp, ss, damp, rnd, hash, SCALE, reduced, touch } from '../shared-2/kit.js';
+import { $, keep, shell, world, puffs, clamp, ss, damp, rnd, hash, SCALE, reduced, touch, sharp, steady } from '../shared-2/kit.js';
 import { makeRig, mixPose, SKI_SCALE, JET, POSES } from '../shared-2/rider.js';
 import { lake, swell } from '../test-hill/water.js';
 import { rides } from '../test-hill/things.js';
@@ -104,7 +104,7 @@ function show(dt) {
   const menu = !G.playing, port = W.portrait, d = (port ? 5.6 : 4.3) + S.v * .045, a = S.psi + (menu ? .55 * Math.sin(S.t * .19 + .4) : 0); v.set(S.x - Math.sin(a) * d, 0, S.z + Math.cos(a) * d); v.y = Math.max(S.y + (menu ? 1.7 : 2.15), floor(v.x, v.z) + .9, .7); eye.x = damp(eye.x, v.x, 14, dt); eye.z = damp(eye.z, v.z, 14, dt); { const a = eye.x - S.x, b = eye.z - S.z, l = Math.hypot(a, b) || 1; eye.x = S.x + a / l * d; eye.z = S.z + b / l * d; } eye.y = damp(eye.y, v.y, 8, dt); eye.y = Math.max(eye.y, floor(eye.x, eye.z) + .6);
   v.set(S.x + Math.sin(S.psi) * 6, S.y + (menu ? .7 : .55), S.z - Math.cos(S.psi) * 6); aim.x = v.x; aim.z = v.z; aim.y = damp(aim.y, v.y, 10, dt); cam.position.copy(eye); v.copy(aim);
   if (S.fly > 0) { S.fly = Math.max(0, S.fly - dt / 7); const t = ss(0, 1, S.fly), w = Math.min(1, t * 1.6); cam.position.x += Math.sin(t * 2.2) * 60 * t; cam.position.y += 150 * t; cam.position.z += 190 * t; v.y += 60 * w; v.z -= 220 * w; v.x += (ex - S.x) * .5 * w; }
-  cam.lookAt(v); cam.rotateZ(S.roll * .12); const f = (port ? 72 : 60) + (reduced || !on.blur ? 0 : clamp(S.v - 12, 0, 16) * .7); cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); pic.S.uSpeed.value = reduced || S.fly > .02 ? 0 : clamp((S.v - 9) / 15) * .7 * (S.air ? .8 : 1);
+  cam.lookAt(v); cam.rotateZ(S.roll * .12); const f = (port ? 72 : 60) + (reduced || !on.blur ? 0 : clamp(S.v - 12, 0, 16) * .7); cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix();
   water.position.set(cam.position.x, 0, cam.position.z); W.follow(v.copy(craft.position).add({ x: Math.sin(S.psi) * 20, y: 0, z: -Math.cos(S.psi) * 20 }));
   const c = S.clock || 0, text = `${c / 60 | 0}:${String(c % 60 | 0).padStart(2, '0')} · ${Math.round(S.v * 2.237)} mph${roam && G.playing ? ` · ${S.seen.size} of ${roam.count}` : ''}`; if (text !== shown) $('#s1').textContent = shown = text; site.near(S.s, S.fly > .02, cam.position);
   const [mx, mz] = onMap(S.x, S.z); dot.style.translate = `${mx * chart.clientWidth}px ${mz * chart.clientHeight}px`;
@@ -126,10 +126,10 @@ Promise.all([loader.loadAsync('../shared-2/rider.glb'), roam && loader.loadAsync
   body.add(g.scene); rig = makeRig(g.scene, FIX);
   tint(g.scene, suit, .8);
   reset(); S.fly = reduced ? 0 : 1; W.light(99); W.relight();
-  let last = 0, slow = 0, envAt = 0, ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt((touch ? .9e6 : 1.8e6) / (innerWidth * innerHeight))); W.quality(ratio);
+  let last = 0, envAt = 0; W.U = U; W.quality(sharp(touch ? .9e6 : 1.8e6)); const ease = steady(W, () => pic.draw(on));
   const warm = new T.Color('#fff0de'), draw = dt => { W.light(dt); if (W.night < .5) sun.color.lerp(warm, .45); if (relit > 0 && (envAt -= dt) < 0) { envAt = .25; W.relight(); } relit -= dt; step(dt); pic.draw(on); };
-  const frame = now => { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; draw(dt); slow = dt > .0195 ? slow + 2 : Math.max(0, slow - .5); if (slow > 45 && ratio > .6) { ratio *= .85; slow = 0; W.quality(ratio); } };
-  window.game = { S, G, W, step, draw, on, choose, reset, N, look: pic, ratio: () => ratio, quality: r => { ratio = r; W.quality(r); } };
+  const frame = now => { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return; draw(dt); ease(dt); };
+  window.game = { S, G, W, step, draw, on, choose, reset, N, look: pic, ratio: () => W.R.getPixelRatio(), quality: W.quality };
   draw(1 / 60); document.documentElement.classList.add('ready'); requestAnimationFrame(frame);
 });
 }
