@@ -130,6 +130,9 @@ button.corner:focus-visible{outline:2px solid currentColor;outline-offset:-2px;b
 .folded>.more{display:none}
 .allbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:20px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--gold);font-weight:600;font-size:15px}
 .allbtn:hover{background:rgba(240,200,80,.12)}
+.back{display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;margin:-22px 0 14px;padding:0 18px 0 12px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--gold);font-weight:600;font-size:15px;text-decoration:none}
+.back:hover{background:rgba(240,200,80,.12)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bill tr.part td{white-space:normal}
 .bill .foldbtn{font:inherit;color:inherit}
 .bill .foldbtn b{font-weight:400;margin-left:auto;color:var(--gold)}
@@ -148,6 +151,8 @@ footer{padding-block:30px;border-top:1px solid var(--line)}
 <div class="wrap">
 
 <header>
+  <a class="back" id="back" href="https://andre-hud.pages.dev/?open=mybiblelens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</a>
+  <script>{const from=document.referrer&&new URL(document.referrer);if(from&&from.origin===location.origin&&!from.pathname.startsWith('/road-to-1m'))document.getElementById('back').href=from.pathname}</script>
   <div class="kick">MyBibleLens</div>
   <h1>Road to <b>$1 million</b> a month</h1>
   <p class="lead">Your scenario first: 50,000 people, 10,000 of them on Plus at $9.99. Move the sliders to see any other month, with yearly, Group and Church plans in the mix. Every cut comes off in order, down to what lands in your pocket.</p>
