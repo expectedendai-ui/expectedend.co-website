@@ -56,7 +56,7 @@ export async function handle(request, env, { page, engine }, { now = Date.now(),
   if (!(await valid(c, request.headers.get('cookie'), now))) {
     if (path !== BASE) return json({ error: 'Locked. Enter the passcode first.' }, 401);
     const nonce = b64(crypto.getRandomValues(new Uint8Array(16)));
-    return new Response(doorPage(nonce, url.searchParams.get('look') === 'mybiblelens'), { status: 401, headers: safe({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `default-src 'none'; img-src data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'` }) });
+    return new Response(doorPage(nonce, url.searchParams.get('look') === 'mybiblelens', c.code.length), { status: 401, headers: safe({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `default-src 'none'; img-src data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'` }) });
   }
   if (path.startsWith(BASE + 'api/')) return engine(request, '/' + path.slice(BASE.length) + url.search);
   const r = await page(request), h = new Headers(r.headers); h.set('cache-control', 'private, no-cache'); h.set('x-robots-tag', 'noindex, nofollow, noarchive'); h.set('x-content-type-options', 'nosniff'); h.set('x-frame-options', 'DENY'); h.set('referrer-policy', 'no-referrer');
