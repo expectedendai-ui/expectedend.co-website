@@ -3,10 +3,10 @@ import { WATER_CHECK_APP_STORE_URL } from "./content";
 import "./water-check-app.css";
 
 const screens = [
-  { file: "2026-11/screen-today", id: "number" },
-  { file: "2026-11/screen-add", id: "log" },
-  { file: "2026-11/screen-widgets", id: "widgets" },
-  { file: "2026-11/screen-calendar", id: "calendar" },
+  { file: "2027-01/screen-today", id: "number" },
+  { file: "2027-01/screen-add", id: "log" },
+  { file: "2027-01/screen-widgets", id: "widgets" },
+  { file: "2027-01/screen-calendar", id: "calendar" },
 ] as const;
 
 export function WaterCheckApp() {

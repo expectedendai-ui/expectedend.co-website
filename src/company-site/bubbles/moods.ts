@@ -1,0 +1,52 @@
+/**
+ * Every face Bubbles has, in the order they were drawn: the first five, the twelve of 10 December 2026,
+ * the thirteen meme faces drawn later that day, then seven more looks that change his shape and spikes
+ * (the meme faces and the seven show when he reacts to a log, BubblesReacts, and when he is tapped, TapBubbles).
+ * Last, four resting faces for Dress up Bubbles (14 December 2026): starstruck (star eyes), firedUp (determined,
+ * with steam puffs), chill (relieved, eyes softly shut) and silly (a wink and his tongue out).
+ */
+export const BUBBLES_MOODS = [
+  "normal",
+  "thirsty",
+  "parched",
+  "dried",
+  "happy",
+  "laughing",
+  "love",
+  "wink",
+  "shocked",
+  "sleepy",
+  "proud",
+  "cheeky",
+  "sad",
+  "grumpy",
+  "nervous",
+  "party",
+  "cool",
+  "giga",
+  "smirk",
+  "wtf",
+  "freaky",
+  "excuseme",
+  "sideeye",
+  "skull",
+  "bruh",
+  "sus",
+  "nerd",
+  "pleading",
+  "mindblown",
+  "tea",
+  "spikeburst",
+  "bloated",
+  "rockstar",
+  "punk",
+  "king",
+  "frozen",
+  "birthday",
+  "starstruck",
+  "firedUp",
+  "chill",
+  "silly",
+] as const;
+
+export type BubblesMood = (typeof BUBBLES_MOODS)[number];

@@ -19,7 +19,7 @@ export function WaterSwimmer() {
   const [enabled, setEnabled] = React.useState(false);
   const [line, setLine] = React.useState<{ id: Line; key: number } | null>(null);
   const sayRef = React.useRef<(id: Line, force?: boolean) => void>(() => {});
-  const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "idle", key: 0 });
+  const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "swim", key: 0 });
   const rootRef = React.useRef<HTMLDivElement>(null);
   const fishRef = React.useRef<HTMLButtonElement>(null);
   const trailRef = React.useRef<HTMLDivElement>(null);
