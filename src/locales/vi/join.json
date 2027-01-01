@@ -5,7 +5,9 @@
   "open": "Mở The Water Check",
   "copy": "Sao chép mã",
   "copied": "Đã sao chép",
-  "noApp": "Chưa có ứng dụng? The Water Check sắp có mặt trên App Store và Google Play. Khi đã cài đặt, hãy mở lại liên kết này hoặc tham gia bằng mã.",
+  "storeLead": "Tải về trên",
+  "store": "App Store",
+  "noApp": "Chưa có ứng dụng? The Water Check đã có trên App Store và sắp có mặt trên Google Play. Khi đã cài đặt, hãy mở lại liên kết này hoặc tham gia bằng mã.",
   "incomplete": "Liên kết mời này chưa đầy đủ",
   "incompleteBody": "Hãy nhờ bạn của bạn chia sẻ lại lời mời, hoặc nhập mã họ đã gửi trong mục Nhóm của ứng dụng."
 }

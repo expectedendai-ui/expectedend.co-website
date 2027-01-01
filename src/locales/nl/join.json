@@ -5,7 +5,9 @@
   "open": "Open The Water Check",
   "copy": "Kopieer de code",
   "copied": "Gekopieerd",
-  "noApp": "Nog geen app? The Water Check komt naar de App Store en Google Play. Zodra je hem hebt, open je deze link opnieuw of doe je mee met de code.",
+  "storeLead": "Download in de",
+  "store": "App Store",
+  "noApp": "Nog geen app? The Water Check staat in de App Store en komt binnenkort naar Google Play. Zodra je hem hebt, open je deze link opnieuw of doe je mee met de code.",
   "incomplete": "Deze uitnodigingslink is niet compleet",
   "incompleteBody": "Vraag je vriend of vriendin om de uitnodiging opnieuw te delen, of doe in de app bij Ploeg mee met de code die je hebt gekregen."
 }

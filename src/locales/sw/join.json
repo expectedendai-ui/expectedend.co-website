@@ -5,7 +5,9 @@
   "open": "Fungua The Water Check",
   "copy": "Nakili msimbo",
   "copied": "Imenakiliwa",
-  "noApp": "Bado huna programu? The Water Check inakuja kwenye App Store na Google Play. Ukishaipata, fungua kiungo hiki tena au jiunge kwa msimbo.",
+  "storeLead": "Pakua kwenye",
+  "store": "App Store",
+  "noApp": "Bado huna programu? The Water Check ipo kwenye App Store, na inakuja hivi karibuni kwenye Google Play. Ukishaipata, fungua kiungo hiki tena au jiunge kwa msimbo.",
   "incomplete": "Kiungo hicho cha mwaliko hakijakamilika",
   "incompleteBody": "Mwombe rafiki yako akutumie mwaliko tena, au jiunge kwa msimbo aliokutumia chini ya Kikundi kwenye programu."
 }

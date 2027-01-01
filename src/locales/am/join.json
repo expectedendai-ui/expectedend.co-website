@@ -5,7 +5,9 @@
   "open": "The Water Checkን ይክፈቱ",
   "copy": "ኮዱን ይቅዱ",
   "copied": "ተቀድቷል",
-  "noApp": "መተግበሪያው ገና የለዎትም? The Water Check ወደ App Store እና Google Play በቅርቡ ይመጣል። ሲያገኙት ይህን ሊንክ እንደገና ይክፈቱ ወይም በኮዱ ይቀላቀሉ።",
+  "storeLead": "ያውርዱ ከ",
+  "store": "App Store",
+  "noApp": "መተግበሪያው ገና የለዎትም? The Water Check በ App Store ላይ አለ፣ ወደ Google Play ደግሞ በቅርቡ ይመጣል። ሲያገኙት ይህን ሊንክ እንደገና ይክፈቱ ወይም በኮዱ ይቀላቀሉ።",
   "incomplete": "ያ የግብዣ ሊንክ ሙሉ አይደለም",
   "incompleteBody": "ጓደኛዎ ግብዣውን እንደገና እንዲያጋራ ይጠይቁ፣ ወይም የላከልዎትን ኮድ በመተግበሪያው ውስጥ በቡድን ስር አስገብተው ይቀላቀሉ።"
 }

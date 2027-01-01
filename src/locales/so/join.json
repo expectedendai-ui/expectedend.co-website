@@ -5,7 +5,9 @@
   "open": "Fur The Water Check",
   "copy": "Koobiyee koodhka",
   "copied": "Waa la koobiyeeyay",
-  "noApp": "Abka weli ma haysatid? The Water Check waxay imanaysaa App Store iyo Google Play. Markaad hesho, mar kale fur linkigan ama ku biir koodhka.",
+  "storeLead": "Ka soo deji",
+  "store": "App Store",
+  "noApp": "Abka weli ma haysatid? The Water Check waxay ku jirtaa App Store, dhawaanna waxay imanaysaa Google Play. Markaad hesho, mar kale fur linkigan ama ku biir koodhka.",
   "incomplete": "Linkiga casuumaaddaasi ma dhammaystirna",
   "incompleteBody": "Saaxiibkaa ka codso inuu mar kale kuu soo diro casuumaadda, ama ku biir koodhka uu kuu soo diray, adigoo isticmaalaya qaybta Koox ee abka."
 }

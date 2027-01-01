@@ -5,7 +5,9 @@
   "open": "Louvri The Water Check",
   "copy": "Kopye kòd la",
   "copied": "Li kopye",
-  "noApp": "Ou poko gen aplikasyon an? The Water Check ap vini byento sou App Store ak Google Play. Lè ou genyen l, louvri lyen sa a ankò oswa antre ak kòd la.",
+  "storeLead": "Telechaje sou",
+  "store": "App Store",
+  "noApp": "Ou poko gen aplikasyon an? The Water Check sou App Store deja, epi l ap vini byento sou Google Play. Lè ou genyen l, louvri lyen sa a ankò oswa antre ak kòd la.",
   "incomplete": "Lyen envitasyon sa a pa konplè",
   "incompleteBody": "Mande zanmi w lan pataje envitasyon an ankò, oswa antre nan aplikasyon an, nan Ekip, ak kòd li te voye ba ou a."
 }

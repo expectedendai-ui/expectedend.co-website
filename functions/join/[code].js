@@ -9,6 +9,9 @@
 // the same one the rest of expectedend.co remembers (ee_lang in this browser's storage).
 import { CHOOSER, JOIN_TEXT, LANGUAGES } from "./strings.js";
 
+// Where a friend without the app gets it. Not shown on an Android phone, where it cannot be installed.
+const APP_STORE = 'https://apps.apple.com/us/app/the-water-check/id6799461651';
+
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const CODE = new RegExp(`^[${ALPHABET}]{4}-[${ALPHABET}]{3}$`);
 
@@ -26,6 +29,10 @@ export function joinPage(code) {
   const valid = code !== null;
   const appLink = valid ? `thewatercheck://join/${code}` : 'thewatercheck://crew';
   const en = JOIN_TEXT.en;
+  const store = `<a class="button store" id="store" href="${APP_STORE}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.2 1.3-2.5 1.3-2.5s-2.5-1-2.8-3.6ZM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/></svg>
+    <span><small data-t="storeLead">${en.storeLead}</small><strong data-t="store">${en.store}</strong></span>
+  </a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -58,6 +65,12 @@ export function joinPage(code) {
     border: 0; border-radius: 18px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
   a.button { color: #03203f; background: linear-gradient(135deg, #0b6fd0, #5ccfea); }
   main button { color: #eef7ff; background: rgba(255,255,255,0.14); }
+  a.store { gap: 12px; color: #04182c; background: #fff; }
+  a.store[hidden] { display: none; }
+  a.store svg { width: 24px; height: 24px; flex: none; }
+  a.store span { display: grid; text-align: left; line-height: 1.15; }
+  a.store small { margin: 0; color: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.2; }
+  a.store strong { font-size: 1.1rem; }
   small { display: block; margin-top: 18px; color: rgba(238,247,255,0.6); line-height: 1.5; }
   .globe { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
     display: grid; width: 42px; height: 42px; place-items: center; padding: 0; color: #8fe6ff; cursor: pointer;
@@ -87,6 +100,13 @@ export function joinPage(code) {
   .globe:focus-visible, .close:focus-visible, .list button:focus-visible { outline: 2px solid #8fe6ff; outline-offset: 2px; }
   .list button:focus-visible { outline-offset: -4px; }
   @media (max-width: 380px) { .list { grid-template-columns: 1fr; } }
+  /* A short phone still shows the whole card without scrolling. */
+  @media (max-height: 760px) { body { padding: 10px 12px; } main { padding: 16px 18px 14px; }
+    main > img { width: 56px; height: 56px; border-radius: 15px; } .eyebrow { margin-top: 8px; } h1 { font-size: 1.45rem; }
+    p { margin-top: 6px; line-height: 1.4; } .code { margin-top: 12px; padding: 9px; font-size: 1.6rem; }
+    a.button, main button { min-height: 48px; margin-top: 10px; } main > small { margin-top: 10px; font-size: 0.76rem; line-height: 1.4; } }
+  @media (max-height: 600px) { main > img { display: none; } .eyebrow { margin-top: 0; } h1 { font-size: 1.25rem; }
+    p, main > small { font-size: 0.82rem; } .code { font-size: 1.35rem; padding: 6px; } a.button, main button { min-height: 44px; margin-top: 8px; } }
 </style>
 </head>
 <body>
@@ -98,12 +118,14 @@ export function joinPage(code) {
   <p data-t="invitedBody">${en.invitedBody}</p>
   <div class="code" id="code">${code}</div>
   <a class="button" href="${appLink}" data-t="open">${en.open}</a>
+  ${store}
   <button type="button" id="copy" data-t="copy">${en.copy}</button>
   <small data-t="noApp">${en.noApp}</small>
   ` : `
   <h1 data-t="incomplete">${en.incomplete}</h1>
   <p data-t="incompleteBody">${en.incompleteBody}</p>
   <a class="button" href="${appLink}" data-t="open">${en.open}</a>
+  ${store}
   `}
 </main>
 <button type="button" class="globe" id="globe" aria-haspopup="dialog" aria-label="${CHOOSER.en.languages}" title="${CHOOSER.en.languages}">
@@ -206,6 +228,8 @@ export function joinPage(code) {
   $('copy')?.addEventListener('click', async (event) => {
     try { await navigator.clipboard.writeText(${valid ? JSON.stringify(code) : "''"}); event.target.textContent = (DATA.text[current] || DATA.text.en).copied; } catch {}
   });
+
+  $('store').hidden = /android/i.test(navigator.userAgent);
 
   if (firstVisit) open(guess());
   else show(current);
