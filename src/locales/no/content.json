@@ -35,6 +35,11 @@
       "tagline": "Se hva filene dine egentlig sier.",
       "action": "Besøk File Decoder"
     },
+    "link-decoder": {
+      "category": "Privat",
+      "tagline": "Hent ut det som er i lenkene dine.",
+      "action": "Besøk Link Decoder"
+    },
     "mr-popular": {
       "category": "Spill",
       "tagline": "Spillene jeg aldri ble ferdig med å lage som barn.",

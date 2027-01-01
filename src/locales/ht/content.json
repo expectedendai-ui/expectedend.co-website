@@ -35,6 +35,11 @@
       "tagline": "Gade sa fichye ou yo ap di tout bon.",
       "action": "Vizite File Decoder"
     },
+    "link-decoder": {
+      "category": "Prive",
+      "tagline": "Pran sa ki andedan lyen ou yo.",
+      "action": "Vizite Link Decoder"
+    },
     "mr-popular": {
       "category": "Jwèt",
       "tagline": "Jwèt mwen pa t janm fin kreye lè m te timoun.",

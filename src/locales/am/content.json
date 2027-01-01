@@ -35,6 +35,11 @@
       "tagline": "ፋይሎችዎ በእውነት የሚሉትን ይመልከቱ።",
       "action": "File Decoderን ይጎብኙ"
     },
+    "link-decoder": {
+      "category": "የግል",
+      "tagline": "ከአገናኞችዎ ውስጥ ያለውን ያውጡ።",
+      "action": "Link Decoderን ይጎብኙ"
+    },
     "mr-popular": {
       "category": "ጨዋታዎች",
       "tagline": "በልጅነቴ መሥራት ጀምሬ ያልጨረስኳቸው ጨዋታዎች።",

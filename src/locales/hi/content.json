@@ -35,6 +35,11 @@
       "tagline": "देखिए, आपकी फ़ाइलें सच में क्या कह रही हैं।",
       "action": "File Decoder देखें"
     },
+    "link-decoder": {
+      "category": "निजी",
+      "tagline": "आपके लिंक के अंदर जो है, उसे पाइए।",
+      "action": "Link Decoder देखें"
+    },
     "mr-popular": {
       "category": "गेम्स",
       "tagline": "वे गेम जिन्हें मैं बचपन में कभी पूरा नहीं बना पाया।",

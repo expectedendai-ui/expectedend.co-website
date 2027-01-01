@@ -35,6 +35,11 @@
       "tagline": "មើលអ្វីដែលឯកសាររបស់អ្នកពិតជាកំពុងនិយាយ។",
       "action": "ចូលមើល File Decoder"
     },
+    "link-decoder": {
+      "category": "ឯកជន",
+      "tagline": "យកអ្វីដែលនៅក្នុងតំណរបស់អ្នក។",
+      "action": "ចូលមើល Link Decoder"
+    },
     "mr-popular": {
       "category": "ហ្គេម",
       "tagline": "ហ្គេមដែលខ្ញុំមិនដែលបង្កើតចប់ កាលនៅក្មេង។",

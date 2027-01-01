@@ -35,6 +35,11 @@
       "tagline": "Nézd meg, mit mondanak valójában a fájljaid.",
       "action": "File Decoder megtekintése"
     },
+    "link-decoder": {
+      "category": "Privát",
+      "tagline": "Szedd ki, ami a linkjeidben van.",
+      "action": "Link Decoder megtekintése"
+    },
     "mr-popular": {
       "category": "Játékok",
       "tagline": "A játékok, amelyeket gyerekként sosem fejeztem be.",

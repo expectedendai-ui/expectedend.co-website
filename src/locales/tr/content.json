@@ -35,6 +35,11 @@
       "tagline": "Dosyalarının aslında ne söylediğini gör.",
       "action": "Ziyaret edin: File Decoder"
     },
+    "link-decoder": {
+      "category": "Özel",
+      "tagline": "Bağlantılarının içindekini al.",
+      "action": "Ziyaret edin: Link Decoder"
+    },
     "mr-popular": {
       "category": "Oyunlar",
       "tagline": "Çocukken yapmayı hiç bitiremediğim oyunlar.",

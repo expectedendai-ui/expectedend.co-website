@@ -35,6 +35,11 @@
       "tagline": "Ona kile faili zako zinachosema kwa kweli.",
       "action": "Tembelea File Decoder"
     },
+    "link-decoder": {
+      "category": "Binafsi",
+      "tagline": "Pata kilichomo ndani ya viungo vyako.",
+      "action": "Tembelea Link Decoder"
+    },
     "mr-popular": {
       "category": "Michezo",
       "tagline": "Michezo ambayo sikuwahi kumaliza kuitengeneza nilipokuwa mtoto.",

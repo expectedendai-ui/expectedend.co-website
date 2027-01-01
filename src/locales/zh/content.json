@@ -35,6 +35,11 @@
       "tagline": "看看你的文件真正在说什么。",
       "action": "访问 File Decoder"
     },
+    "link-decoder": {
+      "category": "私人",
+      "tagline": "取出链接里的内容。",
+      "action": "访问 Link Decoder"
+    },
     "mr-popular": {
       "category": "游戏",
       "tagline": "小时候我一直没做完的游戏。",

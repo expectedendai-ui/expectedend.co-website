@@ -35,6 +35,11 @@
       "tagline": "Pogledaj što tvoje datoteke zaista govore.",
       "action": "Posjetite File Decoder"
     },
+    "link-decoder": {
+      "category": "Privatno",
+      "tagline": "Izvuci ono što je u tvojim poveznicama.",
+      "action": "Posjetite Link Decoder"
+    },
     "mr-popular": {
       "category": "Igre",
       "tagline": "Igre koje kao dijete nikad nisam dovršio.",

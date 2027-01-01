@@ -7,6 +7,7 @@
 .card[data-tone="watercheck"] { --card-glow: rgba(90, 175, 255, .16); --card-halo: rgba(40, 130, 255, .75); }
 .card[data-tone="song-decoder"] { --card-glow: rgba(178, 130, 255, .16); --card-halo: rgba(132, 62, 245, .8); }
 .card[data-tone="file-decoder"] { --card-glow: rgba(124, 245, 196, .16); --card-halo: rgba(47, 191, 138, .75); }
+.card[data-tone="link-decoder"] { --card-glow: rgba(110, 150, 255, .17); --card-halo: rgba(47, 99, 232, .8); }
 .card[data-tone="mr-popular"] { --card-glow: rgba(255, 190, 90, .16); --card-halo: rgba(255, 140, 24, .75); }
 .stage { position: relative; display: grid; height: 280px; place-items: center; overflow: hidden; border-bottom: 1px solid var(--cy-line); perspective: 900px; }
 .stage::before {

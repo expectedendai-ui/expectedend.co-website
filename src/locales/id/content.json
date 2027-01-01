@@ -35,6 +35,11 @@
       "tagline": "Lihat apa yang sebenarnya dikatakan file-filemu.",
       "action": "Kunjungi File Decoder"
     },
+    "link-decoder": {
+      "category": "Pribadi",
+      "tagline": "Ambil isi dari tautanmu.",
+      "action": "Kunjungi Link Decoder"
+    },
     "mr-popular": {
       "category": "Permainan",
       "tagline": "Game yang tak pernah selesai saya buat semasa kecil.",

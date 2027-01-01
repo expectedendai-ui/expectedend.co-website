@@ -35,6 +35,11 @@
       "tagline": "Arag waxa ay faylashaadu run ahaantii leeyihiin.",
       "action": "Booqo File Decoder"
     },
+    "link-decoder": {
+      "category": "Gaar ah",
+      "tagline": "Ka soo qaado waxa ku jira xiriiriyayaashaada.",
+      "action": "Booqo Link Decoder"
+    },
     "mr-popular": {
       "category": "Ciyaaro",
       "tagline": "Ciyaaraha aanan weligay dhammaystirin samayntooda markii aan yaraa.",

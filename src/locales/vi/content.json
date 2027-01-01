@@ -35,6 +35,11 @@
       "tagline": "Xem các tệp của bạn thực sự đang nói gì.",
       "action": "Truy cập File Decoder"
     },
+    "link-decoder": {
+      "category": "Riêng tư",
+      "tagline": "Lấy những gì bên trong liên kết của bạn.",
+      "action": "Truy cập Link Decoder"
+    },
     "mr-popular": {
       "category": "Trò chơi",
       "tagline": "Những trò chơi tôi chưa bao giờ làm xong khi còn nhỏ.",

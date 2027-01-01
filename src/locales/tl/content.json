@@ -35,6 +35,11 @@
       "tagline": "Tingnan kung ano talaga ang sinasabi ng mga file mo.",
       "action": "Bisitahin ang File Decoder"
     },
+    "link-decoder": {
+      "category": "Pribado",
+      "tagline": "Kunin ang laman ng mga link mo.",
+      "action": "Bisitahin ang Link Decoder"
+    },
     "mr-popular": {
       "category": "Mga laro",
       "tagline": "Ang mga larong hindi ko natapos gawin noong bata ako.",

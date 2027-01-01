@@ -35,6 +35,11 @@
       "tagline": "당신의 파일이 진짜 하는 말을 확인해 보세요.",
       "action": "File Decoder 방문하기"
     },
+    "link-decoder": {
+      "category": "비공개",
+      "tagline": "링크 안에 있는 것을 꺼내 보세요.",
+      "action": "Link Decoder 방문하기"
+    },
     "mr-popular": {
       "category": "게임",
       "tagline": "어린 시절 끝내 완성하지 못한 게임들.",
