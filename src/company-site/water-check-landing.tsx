@@ -3,6 +3,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { WATER_CHECK_APP_STORE_URL } from "./content";
 import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
 import "./water-check-landing.css";
+import { BubblesShow } from "./water-check-show";
+import { WaterSunbeams } from "./water-check-sunbeams";
 import { WaterSwimmer } from "./water-check-swimmer";
 
 type Props = { onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void };
@@ -15,7 +17,7 @@ function Phone({ screen, alt }: { screen: string; alt: string }) {
   return (
     <div className="wcs-phone">
       <img
-        src={`/media/water-check/2026-11/screen-${screen}.webp`}
+        src={`/media/water-check/2027-01/screen-${screen}.webp`}
         alt={alt}
         width={660}
         height={1434}
@@ -67,7 +69,7 @@ const FEATURES = [
  */
 export function WaterCheckLanding({ onNavigate }: Props) {
   const { t } = useTranslation("water");
-  const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "idle", key: 0 });
+  const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "swim", key: 0 });
   const next = () => setTrick((current) => ({ trick: TRICKS[current.key % TRICKS.length], key: current.key + 1 }));
 
   // He says hello once the page has settled.
@@ -81,6 +83,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
       <WaterSwimmer />
       <main>
         <header className="wcs-hero">
+          <WaterSunbeams />
           <div className="wrap">
             <div className="wcs-hero-copy">
               <p className="wcs-brand">
@@ -201,9 +204,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
           <div className="wrap">
             <h2>{t("landing.bubbles.title")}</h2>
             <p>{t("landing.bubbles.p1")}</p>
-            <button type="button" className="wcs-bigfish" onClick={next} aria-label={t("landing.hero.bubblesLabel")}>
-              <Bubbles trick={trick.trick} trickKey={trick.key} size={240} />
-            </button>
+            <BubblesShow label={t("landing.hero.bubblesLabel")} />
           </div>
         </section>
 
