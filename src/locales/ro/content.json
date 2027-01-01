@@ -36,8 +36,8 @@
       "action": "Vizitați File Decoder"
     },
     "link-decoder": {
-      "category": "Privat",
-      "tagline": "Ia ce se află în linkurile tale.",
+      "category": "Instrumente",
+      "tagline": "Salvează din linkuri. Creează coduri, semnături și hărți.",
       "action": "Vizitați Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Reparați, modernizați sau reconstruiți software-ul care nu mai funcționează pentru afacerea dvs.",
       "interest": "Salvare digitală"
     }
+  },
+  "linkTools": {
+    "question": "Ce vrei să faci?",
+    "link": "Ia videoclipul, sunetul, coperta sau textul dintr-un link.",
+    "qr": "Creează un cod cu culorile și logoul tău.",
+    "signature": "Încheie fiecare e-mail cu numele, linkurile și logoul tău.",
+    "maps": "Transformă orice oraș într-un poster de tipărit.",
+    "passcode": "Necesită codul de acces",
+    "open": "Deschis tuturor",
+    "close": "Închide"
   }
 }

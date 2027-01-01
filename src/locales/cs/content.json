@@ -36,8 +36,8 @@
       "action": "Navštívit File Decoder"
     },
     "link-decoder": {
-      "category": "Soukromé",
-      "tagline": "Získej to, co je uvnitř tvých odkazů.",
+      "category": "Nástroje",
+      "tagline": "Ukládej z odkazů. Vytvářej kódy, podpisy a mapy.",
       "action": "Navštívit Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Oprav, zmodernizuj nebo přestav software, který už tvé firmě neslouží.",
       "interest": "Digitální záchrana"
     }
+  },
+  "linkTools": {
+    "question": "Co chceš udělat?",
+    "link": "Získej z odkazu video, zvuk, obálku nebo text.",
+    "qr": "Vytvoř kód se svými barvami a logem.",
+    "signature": "Zakonči každý e-mail svým jménem, odkazy a logem.",
+    "maps": "Proměň jakékoli město v plakát k vytištění.",
+    "passcode": "Vyžaduje přístupový kód",
+    "open": "Otevřené všem",
+    "close": "Zavřít"
   }
 }

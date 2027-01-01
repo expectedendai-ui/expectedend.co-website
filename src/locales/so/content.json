@@ -36,8 +36,8 @@
       "action": "Booqo File Decoder"
     },
     "link-decoder": {
-      "category": "Gaar ah",
-      "tagline": "Ka soo qaado waxa ku jira xiriiriyayaashaada.",
+      "category": "Qalab",
+      "tagline": "Ka kaydso xiriiriyayaasha. Samee koodhadh, saxiixyo iyo khariidado.",
       "action": "Booqo Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Dayactir, casriyee, ama dib u dhis software aan hadda u shaqayn ganacsigaaga.",
       "interest": "Badbaadinta Dijitaalka"
     }
+  },
+  "linkTools": {
+    "question": "Maxaad rabtaa inaad sameyso?",
+    "link": "Ka soo qaado muuqaalka, codka, sawirka hore ama erayada xiriiriye.",
+    "qr": "Samee koodh leh midabadaada iyo astaantaada.",
+    "signature": "Ku dhammee iimayl kasta magacaaga, xiriiriyayaashaada iyo astaantaada.",
+    "maps": "U beddel magaalo kasta boodh aad daabacan karto.",
+    "passcode": "Waxay u baahan tahay koodhka gelitaanka",
+    "open": "U furan qof walba",
+    "close": "Xir"
   }
 }

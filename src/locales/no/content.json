@@ -36,8 +36,8 @@
       "action": "Besøk File Decoder"
     },
     "link-decoder": {
-      "category": "Privat",
-      "tagline": "Hent ut det som er i lenkene dine.",
+      "category": "Verktøy",
+      "tagline": "Lagre fra lenker. Lag koder, signaturer og kart.",
       "action": "Besøk Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Reparer, moderniser eller bygg om programvare som ikke lenger fungerer for virksomheten din.",
       "interest": "Digital redning"
     }
+  },
+  "linkTools": {
+    "question": "Hva vil du gjøre?",
+    "link": "Hent videoen, lyden, omslaget eller teksten fra en lenke.",
+    "qr": "Lag en kode med dine farger og din logo.",
+    "signature": "Avslutt hver e-post med navnet, lenkene og logoen din.",
+    "maps": "Gjør en hvilken som helst by til en plakat du kan skrive ut.",
+    "passcode": "Krever tilgangskode",
+    "open": "Åpent for alle",
+    "close": "Lukk"
   }
 }

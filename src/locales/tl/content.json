@@ -36,8 +36,8 @@
       "action": "Bisitahin ang File Decoder"
     },
     "link-decoder": {
-      "category": "Pribado",
-      "tagline": "Kunin ang laman ng mga link mo.",
+      "category": "Mga tool",
+      "tagline": "Mag-save mula sa mga link. Gumawa ng mga code, pirma at mapa.",
       "action": "Bisitahin ang Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Ayusin, gawing moderno, o buuin muli ang software na hindi na umaayon sa negosyo mo.",
       "interest": "Digital na Pagsagip"
     }
+  },
+  "linkTools": {
+    "question": "Ano ang gusto mong gawin?",
+    "link": "Kunin ang video, tunog, cover o mga salita mula sa link.",
+    "qr": "Gumawa ng code na may sarili mong kulay at logo.",
+    "signature": "Tapusin ang bawat email gamit ang pangalan, mga link at logo mo.",
+    "maps": "Gawing poster na puwedeng i-print ang kahit anong lungsod.",
+    "passcode": "Kailangan ang passcode",
+    "open": "Bukas sa lahat",
+    "close": "Isara"
   }
 }

@@ -36,8 +36,8 @@
       "action": "File Decoder megtekintése"
     },
     "link-decoder": {
-      "category": "Privát",
-      "tagline": "Szedd ki, ami a linkjeidben van.",
+      "category": "Eszközök",
+      "tagline": "Ments linkekből. Készíts kódokat, aláírásokat és térképeket.",
       "action": "Link Decoder megtekintése"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Javítsa, korszerűsítse vagy építse újra azt a szoftvert, amely már nem szolgálja a vállalkozását.",
       "interest": "Digitális mentőakció"
     }
+  },
+  "linkTools": {
+    "question": "Mit szeretnél csinálni?",
+    "link": "Szedd ki a videót, hangot, borítót vagy szöveget egy linkből.",
+    "qr": "Készíts kódot a saját színeiddel és logóddal.",
+    "signature": "Zárj minden e-mailt a neveddel, linkjeiddel és logóddal.",
+    "maps": "Változtass bármilyen várost nyomtatható poszterré.",
+    "passcode": "Belépési kód szükséges",
+    "open": "Mindenkinek nyitva",
+    "close": "Bezárás"
   }
 }

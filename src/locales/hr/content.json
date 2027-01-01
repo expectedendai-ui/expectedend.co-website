@@ -36,8 +36,8 @@
       "action": "Posjetite File Decoder"
     },
     "link-decoder": {
-      "category": "Privatno",
-      "tagline": "Izvuci ono što je u tvojim poveznicama.",
+      "category": "Alati",
+      "tagline": "Spremaj iz poveznica. Izradi kodove, potpise i karte.",
       "action": "Posjetite Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Popravite, modernizirajte ili ponovno izgradite softver koji više ne radi za vaše poslovanje.",
       "interest": "Digitalno spašavanje"
     }
+  },
+  "linkTools": {
+    "question": "Što želiš napraviti?",
+    "link": "Preuzmi video, zvuk, naslovnicu ili tekst iz poveznice.",
+    "qr": "Izradi kod sa svojim bojama i logotipom.",
+    "signature": "Završi svaki e-mail svojim imenom, poveznicama i logotipom.",
+    "maps": "Pretvori bilo koji grad u plakat za ispis.",
+    "passcode": "Potreban je pristupni kod",
+    "open": "Otvoreno svima",
+    "close": "Zatvori"
   }
 }

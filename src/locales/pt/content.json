@@ -36,8 +36,8 @@
       "action": "Visitar File Decoder"
     },
     "link-decoder": {
-      "category": "Privado",
-      "tagline": "Pegue o que está dentro dos seus links.",
+      "category": "Ferramentas",
+      "tagline": "Salve a partir de links. Crie códigos, assinaturas e mapas.",
       "action": "Visitar Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Conserte, modernize ou reconstrua o software que já não funciona para o seu negócio.",
       "interest": "Resgate digital"
     }
+  },
+  "linkTools": {
+    "question": "O que você quer fazer?",
+    "link": "Pegue o vídeo, o som, a capa ou o texto de um link.",
+    "qr": "Crie um código com suas cores e seu logo.",
+    "signature": "Termine cada e-mail com seu nome, seus links e seu logo.",
+    "maps": "Transforme qualquer cidade em um pôster para imprimir.",
+    "passcode": "Precisa do código de acesso",
+    "open": "Aberto a todos",
+    "close": "Fechar"
   }
 }

@@ -24,7 +24,7 @@ describe("Expected End public site", () => {
     expect(hero?.querySelector("canvas")?.closest("[aria-hidden='true']")).not.toBeNull();
     expect(within(hero as HTMLElement).getByText("PROJECTS BUILT")).toBeInTheDocument();
     const approvedMission =
-      "Expected End creates thoughtful software, productivity tools, digital experiences, and communities that bring people closer to God in exciting and easy ways!";
+      "Expected End creates thoughtful software, productivity tools, digital experiences, and communities.";
     expect(
       screen.getByText((_, element) => element?.tagName === "P" && element.textContent === approvedMission)
     ).toBeInTheDocument();
@@ -63,7 +63,8 @@ describe("Expected End public site", () => {
       expect(links).toHaveLength(2);
       for (const link of links) {
         expect(link).toHaveAttribute("href", href);
-        expect(fireEvent.click(link)).toBe(true); // left to the browser: these are pages of their own
+        // Left to the browser, because these are pages of their own. Link Decoder opens its tools instead.
+        expect(fireEvent.click(link)).toBe(name !== "Link Decoder");
       }
     }
     expect(window.location.pathname).toBe("/");
@@ -71,6 +72,21 @@ describe("Expected End public site", () => {
     expect(screen.queryByText("JARVIS")).not.toBeInTheDocument();
     expect(screen.queryByText("THE MENU")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Ideas can feel meaningful and easy to enter." })).not.toBeInTheDocument();
+  });
+
+  it("opens the Link Decoder tools from the card and closes them", async () => {
+    const user = userEvent.setup();
+    render(<CompanySite leaving={false} onOpenArtWorld={vi.fn()} />);
+    const card = screen.getAllByRole("link", { name: "Visit Link Decoder" })[0];
+
+    await user.click(card);
+    const dialog = screen.getByRole("dialog", { name: "Link Decoder" });
+    const hrefs = within(dialog).getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual(["/link-decoder/", "/link-tools/qr/", "/link-tools/signature/", "/link-tools/maps/"]);
+
+    await user.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog", { name: "Link Decoder" })).not.toBeInTheDocument();
+    expect(card).toHaveFocus();
   });
 
   it("does not intercept modified clicks on project destinations", () => {
@@ -149,7 +165,7 @@ describe("Expected End public site", () => {
     render(<CompanySite leaving={false} onOpenArtWorld={vi.fn()} />);
 
     const proof = screen.getByRole("region", { name: "Built from zero. The work speaks for itself." });
-    expect(within(proof).getByText("Projects built")).toBeInTheDocument();
+    expect(within(proof).getByText("Projects built for others")).toBeInTheDocument();
     const rows = within(proof).getAllByRole("list", { name: /Apps and products|Websites, AI and creative work/ });
     expect(rows).toHaveLength(2);
     const projects = rows.flatMap((row) => within(row).getAllByRole("listitem"));

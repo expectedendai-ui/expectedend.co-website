@@ -36,8 +36,8 @@
       "action": "Ziyaret edin: File Decoder"
     },
     "link-decoder": {
-      "category": "Özel",
-      "tagline": "Bağlantılarının içindekini al.",
+      "category": "Araçlar",
+      "tagline": "Bağlantılardan kaydet. Kodlar, imzalar ve haritalar oluştur.",
       "action": "Ziyaret edin: Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Artık işletmenize hizmet etmeyen yazılımları onarın, modernleştirin veya yeniden inşa edin.",
       "interest": "Dijital Kurtarma"
     }
+  },
+  "linkTools": {
+    "question": "Ne yapmak istiyorsun?",
+    "link": "Bir bağlantıdan videoyu, sesi, kapağı veya yazıyı al.",
+    "qr": "Kendi renklerin ve logonla bir kod oluştur.",
+    "signature": "Her e-postayı adın, bağlantıların ve logonla bitir.",
+    "maps": "Herhangi bir şehri basabileceğin bir postere dönüştür.",
+    "passcode": "Giriş kodu gerekli",
+    "open": "Herkese açık",
+    "close": "Kapat"
   }
 }

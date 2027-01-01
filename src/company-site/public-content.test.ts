@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CONTACT_HREF, PUBLIC_CONTENT_APPROVED } from "./content";
 import { LEGAL_CONTENT } from "./legal-content";
 
@@ -49,6 +49,23 @@ describe("public-content deployment guard", () => {
     expect(response.headers.get("X-Frame-Options")).toBe("DENY");
     expect(response.headers.get("Strict-Transport-Security")).toBe("max-age=31536000");
     expect(response.headers.get("Content-Security-Policy")).toMatch(/^default-src 'none'/);
+  });
+  it("answers place searches only for its own pages, and keeps each answer", async () => {
+    // @ts-expect-error The Pages Function is plain JavaScript with no type declarations.
+    const { onRequestGet } = await import("../../functions/link-tools/places.js");
+    const kept = new Map<string, Response>();
+    vi.stubGlobal("caches", { default: { match: async (key: Request) => kept.get(key.url)?.clone(), put: async (key: Request, value: Response) => void kept.set(key.url, value) } });
+    const search = vi.fn(async (_url: string) => new Response(JSON.stringify([{ lat: "25.7", lon: "-80.1", name: "Miami", display_name: "Miami, Florida", address: { country: "United States", road: "x" } }])));
+    vi.stubGlobal("fetch", search);
+    const ask = (query: string, site = "same-origin") =>
+      onRequestGet({ request: { url: `https://expectedend.co/link-tools/places?${query}`, headers: { get: () => site } }, waitUntil: () => undefined });
+    expect((await ask("q=Miami", "cross-site")).status).toBe(403);
+    expect((await ask("q=")).status).toBe(400);
+    expect(search).not.toHaveBeenCalled();
+    expect(await (await ask("q=Miami&lang=en")).json()).toEqual([{ lat: "25.7", lon: "-80.1", name: "Miami", display_name: "Miami, Florida", address: { country: "United States" } }]);
+    expect((await ask("q=%20miami&lang=en")).status).toBe(200);
+    expect(search).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
   });
   it("sends security headers with every page", () => {
     const headers = readFileSync("public/_headers", "utf8");

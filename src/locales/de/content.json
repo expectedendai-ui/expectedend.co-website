@@ -36,8 +36,8 @@
       "action": "File Decoder besuchen"
     },
     "link-decoder": {
-      "category": "Privat",
-      "tagline": "Hol dir, was in deinen Links steckt.",
+      "category": "Werkzeuge",
+      "tagline": "Speichere aus Links. Erstelle Codes, Signaturen und Karten.",
       "action": "Link Decoder besuchen"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Software reparieren, modernisieren oder neu bauen, wenn sie für dein Unternehmen nicht mehr funktioniert.",
       "interest": "Digitale Rettung"
     }
+  },
+  "linkTools": {
+    "question": "Was möchtest du machen?",
+    "link": "Hol dir Video, Ton, Cover oder Text aus einem Link.",
+    "qr": "Erstelle einen Code mit deinen Farben und deinem Logo.",
+    "signature": "Beende jede E-Mail mit deinem Namen, deinen Links und deinem Logo.",
+    "maps": "Mach aus jeder Stadt ein Poster zum Ausdrucken.",
+    "passcode": "Zugangscode nötig",
+    "open": "Offen für alle",
+    "close": "Schließen"
   }
 }

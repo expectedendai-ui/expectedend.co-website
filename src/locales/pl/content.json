@@ -36,8 +36,8 @@
       "action": "Odwiedź File Decoder"
     },
     "link-decoder": {
-      "category": "Prywatne",
-      "tagline": "Wyciągnij to, co jest w twoich linkach.",
+      "category": "Narzędzia",
+      "tagline": "Zapisuj z linków. Twórz kody, podpisy i mapy.",
       "action": "Odwiedź Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Napraw, zmodernizuj lub przebuduj oprogramowanie, które przestało służyć Twojej firmie.",
       "interest": "Cyfrowy ratunek"
     }
+  },
+  "linkTools": {
+    "question": "Co chcesz zrobić?",
+    "link": "Pobierz wideo, dźwięk, okładkę lub tekst z linku.",
+    "qr": "Stwórz kod w swoich kolorach i z własnym logo.",
+    "signature": "Kończ każdy e-mail swoim imieniem, linkami i logo.",
+    "maps": "Zamień dowolne miasto w plakat do druku.",
+    "passcode": "Wymaga kodu dostępu",
+    "open": "Otwarte dla wszystkich",
+    "close": "Zamknij"
   }
 }

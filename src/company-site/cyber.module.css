@@ -23,6 +23,7 @@
 .hero { position: relative; height: 100vh; height: 100dvh; min-height: 540px; overflow: hidden; background: #080a17; isolation: isolate; }
 .glow { position: absolute; inset: 0; background: radial-gradient(circle at var(--fx, 50%) var(--fy, 40%), rgba(255, 106, 43, .17), transparent 46%); }
 .photo { position: absolute; inset: 0; z-index: 10; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 30%; user-select: none; }
+.atom { position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; }
 .feather {
   -webkit-mask-image: radial-gradient(ellipse 58% 70% at 50% 40%, #000 55%, rgba(0, 0, 0, .6) 75%, transparent 100%);
   mask-image: radial-gradient(ellipse 58% 70% at 50% 40%, #000 55%, rgba(0, 0, 0, .6) 75%, transparent 100%);
@@ -96,9 +97,6 @@
 
 .hud { position: absolute; top: 104px; left: 48px; z-index: 50; display: none; flex-direction: column; gap: 9px; color: rgba(255, 255, 255, .55); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
 .hud b, .hud time { color: #fff; font-weight: 600; }
-.scan { position: absolute; inset: 0; z-index: 35; pointer-events: none; animation: scan 9s cubic-bezier(.45, 0, .55, 1) 1.6s infinite both; }
-.scan::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 106, 43, .9) 28%, #ffd9b0 50%, rgba(255, 106, 43, .9) 72%, transparent); box-shadow: 0 0 18px 2px rgba(255, 106, 43, .5); content: ""; }
-.scan::after { position: absolute; top: -140px; right: 0; left: 0; height: 140px; background: linear-gradient(180deg, transparent, rgba(255, 106, 43, .07)); content: ""; }
 
 @media (min-width: 640px) {
   .arcs { display: block; }
@@ -153,12 +151,11 @@
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes heroRise { from { opacity: 0; filter: blur(8px); transform: translateY(26px); } to { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes blink { 50% { opacity: .2; } }
-@keyframes scan { 0% { opacity: 0; transform: translateY(0); } 3% { opacity: 1; } 26% { opacity: .9; transform: translateY(100%); } 28%, 100% { opacity: 0; transform: translateY(100%); } }
 @keyframes tick { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .kenBurns, .rise, .arcLine, .arcDot, .arcRing, .arcText, .hint i, .scan, .tickerTrack { animation: none; }
+  .kenBurns, .rise, .arcLine, .arcDot, .arcRing, .arcText, .hint i, .tickerTrack { animation: none; }
   .rise, .arcDot, .arcText { opacity: 1; filter: none; transform: none; }
   .arcLine { stroke-dashoffset: 0; }
-  .arcRing, .scan { display: none; }
+  .arcRing { display: none; }
 }

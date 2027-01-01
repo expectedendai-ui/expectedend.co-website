@@ -36,8 +36,8 @@
       "action": "Lawati File Decoder"
     },
     "link-decoder": {
-      "category": "Peribadi",
-      "tagline": "Dapatkan apa yang ada dalam pautan anda.",
+      "category": "Alatan",
+      "tagline": "Simpan daripada pautan. Buat kod, tandatangan dan peta.",
       "action": "Lawati Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Baiki, modenkan atau bina semula perisian yang tidak lagi sesuai untuk perniagaan anda.",
       "interest": "Penyelamat Digital"
     }
+  },
+  "linkTools": {
+    "question": "Apa yang anda mahu lakukan?",
+    "link": "Dapatkan video, bunyi, kulit muka atau perkataan daripada pautan.",
+    "qr": "Buat kod dengan warna dan logo anda.",
+    "signature": "Akhiri setiap e-mel dengan nama, pautan dan logo anda.",
+    "maps": "Jadikan mana-mana bandar poster yang boleh dicetak.",
+    "passcode": "Perlukan kod laluan",
+    "open": "Terbuka kepada semua",
+    "close": "Tutup"
   }
 }

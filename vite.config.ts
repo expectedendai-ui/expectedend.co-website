@@ -21,6 +21,8 @@ export default defineConfig({
       "~": path.resolve(__dirname, "."),
     },
   },
+  // The Link Saver needs its own engine (../link-decoder), so a local preview hands that page to it.
+  preview: { proxy: { "/link-decoder": "http://localhost:8790" } },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],

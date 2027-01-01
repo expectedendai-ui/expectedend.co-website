@@ -36,8 +36,8 @@
       "action": "Besök File Decoder"
     },
     "link-decoder": {
-      "category": "Privat",
-      "tagline": "Hämta det som finns i dina länkar.",
+      "category": "Verktyg",
+      "tagline": "Spara från länkar. Skapa koder, signaturer och kartor.",
       "action": "Besök Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Laga, modernisera eller bygg om mjukvara som inte längre fungerar för din verksamhet.",
       "interest": "Digital räddning"
     }
+  },
+  "linkTools": {
+    "question": "Vad vill du göra?",
+    "link": "Hämta videon, ljudet, omslaget eller texten från en länk.",
+    "qr": "Skapa en kod med dina färger och din logotyp.",
+    "signature": "Avsluta varje mejl med ditt namn, dina länkar och din logotyp.",
+    "maps": "Gör vilken stad som helst till en affisch att skriva ut.",
+    "passcode": "Kräver åtkomstkod",
+    "open": "Öppet för alla",
+    "close": "Stäng"
   }
 }

@@ -36,8 +36,8 @@
       "action": "访问 File Decoder"
     },
     "link-decoder": {
-      "category": "私人",
-      "tagline": "取出链接里的内容。",
+      "category": "工具",
+      "tagline": "保存链接里的内容，制作二维码、签名和地图。",
       "action": "访问 Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "修复、升级或重建已经跟不上业务需求的软件。",
       "interest": "数字救援"
     }
+  },
+  "linkTools": {
+    "question": "你想做什么？",
+    "link": "从链接中获取视频、声音、封面或文字。",
+    "qr": "用你的颜色和标志制作二维码。",
+    "signature": "在每封邮件结尾加上你的名字、链接和标志。",
+    "maps": "把任何城市变成可以打印的海报。",
+    "passcode": "需要密码",
+    "open": "所有人都可使用",
+    "close": "关闭"
   }
 }

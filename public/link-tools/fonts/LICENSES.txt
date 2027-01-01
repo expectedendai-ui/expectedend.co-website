@@ -1,0 +1,3 @@
+Latin parts of fonts from Fontsource (https://fontsource.org), unchanged. All under the SIL Open Font License 1.1 (https://openfontlicense.org),
+except Special Elite, which is under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Space Grotesk, Playfair Display, Bebas Neue, Cinzel, Fraunces, Josefin Sans, Oswald, Great Vibes, Pacifico, Lobster, Monoton, Orbitron, Righteous, Special Elite.

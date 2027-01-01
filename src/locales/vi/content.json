@@ -36,8 +36,8 @@
       "action": "Truy cập File Decoder"
     },
     "link-decoder": {
-      "category": "Riêng tư",
-      "tagline": "Lấy những gì bên trong liên kết của bạn.",
+      "category": "Công cụ",
+      "tagline": "Lưu từ liên kết. Tạo mã, chữ ký và bản đồ.",
       "action": "Truy cập Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Sửa chữa, hiện đại hóa hoặc xây dựng lại phần mềm không còn phù hợp với doanh nghiệp của bạn.",
       "interest": "Cứu hộ số"
     }
+  },
+  "linkTools": {
+    "question": "Bạn muốn làm gì?",
+    "link": "Lấy video, âm thanh, ảnh bìa hoặc chữ từ một liên kết.",
+    "qr": "Tạo mã với màu sắc và logo của bạn.",
+    "signature": "Kết thúc mỗi email bằng tên, liên kết và logo của bạn.",
+    "maps": "Biến thành phố bất kỳ thành tấm áp phích có thể in.",
+    "passcode": "Cần mật mã",
+    "open": "Mở cho mọi người",
+    "close": "Đóng"
   }
 }
