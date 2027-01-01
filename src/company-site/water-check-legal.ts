@@ -13,8 +13,9 @@ const EFFECTIVE = "November 11, 2026";
 // November 17, 2026: Crew nudges, buzzes, water times and the nudger of the week, with at most 6 pushes a day.
 // December 4, 2026: Crew shows whether a member has been away 2 weeks, a month or 3 months, never a date.
 // December 10, 2026: weather texts and faces from Bubbles, Dress up Bubbles and Crew winners.
-/** Winner notifications for the month and year, and one reef tank for the whole Crew (12 December). */
-const WINNER_PUSH_UPDATE = "December 12, 2026";
+// December 12, 2026: winner notifications for the month and year, and one reef tank for the whole Crew.
+/** Current weather is read again about once a week, so the goal follows the season. */
+const SEASON_GOAL_UPDATE = "January 1, 2027";
 const EMAIL = "info@expectedend.co";
 
 export const WATER_CHECK_LEGAL = {
@@ -23,7 +24,7 @@ export const WATER_CHECK_LEGAL = {
     title: "The Water Check Privacy Policy",
     intro:
       "This policy explains what The Water Check app collects, where it is kept, who helps us run it, and the choices you have. The app is made by EXPECTEDEND LLC, a Florida company. Our Expected End website has its own privacy statement.",
-    effectiveDate: WINNER_PUSH_UPDATE,
+    effectiveDate: SEASON_GOAL_UPDATE,
     related: [
       { label: "Consumer Health Data Privacy Policy", href: "/thewatercheck/consumer-health-data" },
       { label: "Delete your account", href: "/thewatercheck/delete-account" },
@@ -80,7 +81,7 @@ export const WATER_CHECK_LEGAL = {
         heading: "Camera, location and notifications",
         paragraphs: [
           "Camera. Used only when you choose to scan a barcode or take a photo of a drink or food.",
-          "Location. If you ask the app to use your current weather, it requests your approximate location, rounds the coordinates and sends them to Open-Meteo for temperature and humidity. We save the resulting climate category, not your coordinates. You can pick your climate by hand instead. While Weather texts from Bubbles is on in Reminders, each time you open the app it sends the rounded coordinates to Open-Meteo again for the day's high temperature and UV index, used only on your phone for one morning notification.",
+          "Location. If you ask the app to use your current weather, it requests your approximate location, rounds the coordinates and sends them to Open-Meteo for temperature and humidity. We save the resulting climate category, not your coordinates. You can pick your climate by hand instead. While current weather is on, the app sends the rounded coordinates again about once a week to get the last two weeks of temperature and humidity, so your goal can follow the season. While Weather texts from Bubbles is on in Reminders, each time you open the app it sends the rounded coordinates to Open-Meteo again for the day's high temperature and UV index, used only on your phone for one morning notification.",
           "Notifications. Water reminders you choose are scheduled on your phone. If you allow push notifications, we keep your phone's push token, its language and its time zone with your account, so we can tell you when someone in your Crew cheers you on, sends you a Bubbles face or nudges you to drink, when your Crew's captain buzzes the Crew, at your Crew's water times, on Monday when it is your week to be your Crew's nudger, who is on top of your Crew each week, when you take the lead in your Crew today, and when a streak of 3 or more days is about to end. For leads, streaks, buzzes and water times we use the daily totals already kept with your account, so a buzz or a water time skips you once you have reached your goal. Pushes come in your language, never between 9 PM and 8 AM your time, and at most 6 a day in all: up to 2 cheers, up to 2 nudges, buzzes or water times together, and at most one of each other kind. We also notify you when you or someone in your Crew wins the month or the year (a win that ends at night waits until the morning; at most 2 a day). You can turn nudges, water times and buzzes off in Settings, apart from the rest, and mute one Crew's water times and buzzes on its page. We keep a record of each push sent, and when you open one, so we can keep them rare. Records older than 90 days are deleted the next time we send you a push, and all of them when you delete your account. Google's Firebase Cloud Messaging, and Apple for iPhones, deliver them.",
           "You can turn Crew notifications and streak reminders off separately in the app's Settings, or all of them in your device settings. Signing out or deleting your account removes your phone's push token.",
         ],
@@ -135,7 +136,7 @@ export const WATER_CHECK_LEGAL = {
           "Open Food Facts: the barcode number of a drink you scan, sent from your phone.",
           "Google (Firebase Cloud Messaging) and Apple: deliver push notifications.",
           "RevenueCat: purchase records.",
-          "Open-Meteo: rounded coordinates, only when you ask for current weather or turn on Weather texts from Bubbles.",
+          "Open-Meteo: rounded coordinates, only while you use current weather or Weather texts from Bubbles.",
         ],
       },
       {
@@ -351,7 +352,7 @@ export const WATER_CHECK_LEGAL = {
     title: "Consumer Health Data Privacy Policy",
     intro:
       "Some states, including Washington, Nevada and Connecticut, give extra protection to information about your health. This policy explains how The Water Check, made by EXPECTEDEND LLC, handles that kind of information. It adds to our Privacy Policy.",
-    effectiveDate: WINNER_PUSH_UPDATE,
+    effectiveDate: SEASON_GOAL_UPDATE,
     related: [
       { label: "Privacy Policy", href: "/thewatercheck/privacy" },
       { label: "Delete your account", href: "/thewatercheck/delete-account" },
@@ -395,7 +396,7 @@ export const WATER_CHECK_LEGAL = {
           "Google's Gemini API, which reads Drink Check photos for us, for adults 18 and over.",
           "Google's Firebase Cloud Messaging and Apple, which deliver notifications if you allow them. Lead and streak messages come from your daily totals.",
           "Open Food Facts, which receives the barcode number of a drink you scan, sent from your phone.",
-          "Open-Meteo, which receives rounded coordinates when you ask for current weather or turn on Weather texts from Bubbles.",
+          "Open-Meteo, which receives rounded coordinates while you use current weather or Weather texts from Bubbles.",
           "People in your Crew, who see your percent of goal and streak, never your measurements or answers.",
           "Authorities, only when the law requires it.",
         ],
