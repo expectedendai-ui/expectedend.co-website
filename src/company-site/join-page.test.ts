@@ -2,14 +2,17 @@ import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error The Pages Function is plain JavaScript with no type declarations.
 import { joinPage } from "../../functions/join/[code].js";
+// @ts-expect-error Plain JavaScript too.
+import { JOIN_TEXT } from "../../functions/join/strings.js";
 
 /** Loads the Crew invite page with its script running, as a browser with these languages and this storage would. */
-function open(code: string | null, { saved, languages = ["en-US"] }: { saved?: string; languages?: string[] } = {}) {
+function open(code: string | null, { saved, languages = ["en-US"], userAgent }: { saved?: string; languages?: string[]; userAgent?: string } = {}) {
   const dom = new JSDOM(joinPage(code), {
     url: "https://expectedend.co/join/ABCD-EFG",
     runScripts: "dangerously",
     beforeParse(window) {
       Object.defineProperty(window.navigator, "languages", { value: languages });
+      if (userAgent) Object.defineProperty(window.navigator, "userAgent", { value: userAgent });
       window.HTMLElement.prototype.scrollIntoView = () => {};
       if (saved) window.localStorage.setItem("ee_lang", saved);
     },
@@ -45,5 +48,20 @@ describe("Crew invite page languages", () => {
     const { document, chooser } = open(null, { saved: "en" });
     expect(chooser.hidden).toBe(true);
     expect(document.querySelector("h1")?.textContent).toBe("That invite link is not complete");
+  });
+
+  it("gives a friend without the app the App Store, in every language, and never says the app is still to come there", () => {
+    const { document } = open("ABCD-EFG", { saved: "es" });
+    const store = document.getElementById("store") as HTMLAnchorElement;
+    expect(store.hidden).toBe(false);
+    expect(store.href).toBe("https://apps.apple.com/us/app/the-water-check/id6799461651");
+    expect(document.querySelector('[data-t="noApp"]')?.textContent).toContain("ya está en el App Store");
+    expect(Object.values(JOIN_TEXT as Record<string, { store: string; storeLead: string }>).every((words) => words.store && words.storeLead)).toBe(true);
+    expect(open(null, { saved: "en" }).document.getElementById("store")).not.toBeNull();
+  });
+
+  it("leaves the App Store button off an Android phone", () => {
+    const { document } = open("ABCD-EFG", { saved: "en", userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 9) Chrome/140" });
+    expect((document.getElementById("store") as HTMLAnchorElement).hidden).toBe(true);
   });
 });

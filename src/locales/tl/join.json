@@ -5,7 +5,9 @@
   "open": "Buksan ang The Water Check",
   "copy": "Kopyahin ang code",
   "copied": "Nakopya",
-  "noApp": "Wala ka pang app? Malapit nang dumating ang The Water Check sa App Store at Google Play. Kapag mayroon ka na, buksan ulit ang link na ito o sumali gamit ang code.",
+  "storeLead": "I-download sa",
+  "store": "App Store",
+  "noApp": "Wala ka pang app? Nasa App Store na ang The Water Check, at malapit nang dumating sa Google Play. Kapag mayroon ka na, buksan ulit ang link na ito o sumali gamit ang code.",
   "incomplete": "Kulang ang invite link na iyan",
   "incompleteBody": "Hilingin sa kaibigan mo na i-share ulit ang imbitasyon, o sumali gamit ang code na ipinadala nila sa Barkada sa app."
 }

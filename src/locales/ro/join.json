@@ -5,7 +5,9 @@
   "open": "Deschideți The Water Check",
   "copy": "Copiați codul",
   "copied": "Copiat",
-  "noApp": "Nu aveți încă aplicația? The Water Check vine în curând pe App Store și Google Play. După ce o instalați, deschideți din nou acest link sau intrați cu codul.",
+  "storeLead": "Descărcați din",
+  "store": "App Store",
+  "noApp": "Nu aveți încă aplicația? The Water Check este în App Store și vine în curând pe Google Play. După ce o instalați, deschideți din nou acest link sau intrați cu codul.",
   "incomplete": "Acest link de invitație nu este complet",
   "incompleteBody": "Rugați-vă prietenul să trimită din nou invitația sau intrați în aplicație, la Gașcă, cu codul pe care vi l-a trimis."
 }

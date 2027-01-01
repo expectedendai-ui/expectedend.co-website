@@ -5,7 +5,9 @@
   "open": "打开 The Water Check",
   "copy": "复制邀请码",
   "copied": "已复制",
-  "noApp": "还没有安装应用？The Water Check 即将登陆 App Store 和 Google Play。安装后，再次打开这个链接，或使用邀请码加入。",
+  "storeLead": "下载于",
+  "store": "App Store",
+  "noApp": "还没有安装应用？The Water Check 已在 App Store 上架，即将登陆 Google Play。安装后，再次打开这个链接，或使用邀请码加入。",
   "incomplete": "这个邀请链接不完整",
   "incompleteBody": "请让朋友重新分享邀请，或在应用的“小队”中输入他们发给你的邀请码加入。"
 }

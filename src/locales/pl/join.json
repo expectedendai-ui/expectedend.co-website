@@ -5,7 +5,9 @@
   "open": "Otwórz The Water Check",
   "copy": "Skopiuj kod",
   "copied": "Skopiowano",
-  "noApp": "Nie masz jeszcze aplikacji? The Water Check już wkrótce pojawi się w App Store i Google Play. Gdy ją zainstalujesz, otwórz ten link ponownie albo dołącz za pomocą kodu.",
+  "storeLead": "Pobierz w",
+  "store": "App Store",
+  "noApp": "Nie masz jeszcze aplikacji? The Water Check jest w App Store, a wkrótce pojawi się też w Google Play. Gdy ją zainstalujesz, otwórz ten link ponownie albo dołącz za pomocą kodu.",
   "incomplete": "Ten link z zaproszeniem jest niekompletny",
   "incompleteBody": "Poproś znajomego, aby udostępnił zaproszenie jeszcze raz, albo dołącz w aplikacji w zakładce Ekipa, używając otrzymanego kodu."
 }

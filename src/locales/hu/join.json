@@ -5,7 +5,9 @@
   "open": "A The Water Check megnyitása",
   "copy": "Kód másolása",
   "copied": "Másolva",
-  "noApp": "Még nincs meg az alkalmazás? A The Water Check hamarosan elérhető az App Store-ban és a Google Play áruházban. Ha megvan, nyissa meg újra ezt a linket, vagy csatlakozzon a kóddal.",
+  "storeLead": "Töltse le:",
+  "store": "App Store",
+  "noApp": "Még nincs meg az alkalmazás? A The Water Check elérhető az App Store-ban, és hamarosan a Google Play áruházban is. Ha megvan, nyissa meg újra ezt a linket, vagy csatlakozzon a kóddal.",
   "incomplete": "Ez a meghívólink hiányos",
   "incompleteBody": "Kérje meg ismerősét, hogy küldje el újra a meghívót, vagy csatlakozzon az alkalmazás Csapat menüpontjában azzal a kóddal, amelyet Önnek küldött."
 }

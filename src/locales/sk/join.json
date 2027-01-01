@@ -5,7 +5,9 @@
   "open": "Otvoriť The Water Check",
   "copy": "Skopírovať kód",
   "copied": "Skopírované",
-  "noApp": "Ešte nemáte aplikáciu? The Water Check prichádza do App Store a Google Play. Keď ju budete mať, otvorte tento odkaz znova alebo sa pridajte pomocou kódu.",
+  "storeLead": "Stiahnite si v",
+  "store": "App Store",
+  "noApp": "Ešte nemáte aplikáciu? The Water Check je v App Store a čoskoro príde aj do Google Play. Keď ju budete mať, otvorte tento odkaz znova alebo sa pridajte pomocou kódu.",
   "incomplete": "Tento odkaz na pozvánku nie je úplný",
   "incompleteBody": "Požiadajte priateľa, aby vám pozvánku poslal znova, alebo sa pridajte pomocou kódu, ktorý vám poslal, v časti Crew v aplikácii."
 }

@@ -5,7 +5,9 @@
   "open": "Öppna The Water Check",
   "copy": "Kopiera koden",
   "copied": "Kopierad",
-  "noApp": "Har du inte appen än? The Water Check kommer till App Store och Google Play. När du har den kan du öppna den här länken igen eller gå med via koden.",
+  "storeLead": "Hämta i",
+  "store": "App Store",
+  "noApp": "Har du inte appen än? The Water Check finns i App Store och kommer snart till Google Play. När du har den kan du öppna den här länken igen eller gå med via koden.",
   "incomplete": "Inbjudningslänken är inte komplett",
   "incompleteBody": "Be din vän att dela inbjudan igen, eller gå med via koden du fick under Gäng i appen."
 }
