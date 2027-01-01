@@ -9,6 +9,7 @@ import cyber from "./cyber.module.css";
 import { type ArcStat, CyberHero, Ticker } from "./cyber-hero";
 import styles from "./home.module.css";
 import { AndroidMark, AppStoreMark, ServiceArt, tiltHandlers, useHomeMotion } from "./home-motion";
+import { LINK_TOOLS_HASH, LinkToolsDialog, LinkToolsOrbit } from "./link-tools";
 import { ProofOfWork } from "./proof-of-work";
 
 type HomePageProps = {
@@ -26,6 +27,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const { project: projectText, service: serviceText } = useContentText();
   const [bioOpener, setBioOpener] = React.useState<HTMLButtonElement | null>(null);
   const [activeService, setActiveService] = React.useState<{ reason: string; opener: HTMLButtonElement } | null>(null);
+  const [linkTools, setLinkTools] = React.useState<{ opener: HTMLElement | null } | null>(() =>
+    window.location.hash === LINK_TOOLS_HASH ? { opener: null } : null,
+  );
   const [previewIndex, setPreviewIndex] = React.useState(0);
   const mainRef = React.useRef<HTMLElement>(null);
   useHomeMotion(mainRef);
@@ -37,6 +41,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
   // A trailing slash is a page of its own in public/, so the browser loads it; the rest are routes of this app.
   const linkProps = (href: string) =>
     href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href.endsWith("/") ? {} : { onClick: onNavigate };
+
+  // A plain tap on the Link Decoder card opens its tools; a new-tab click still goes to the page itself.
+  const cardProps = (href: string) =>
+    href === "/link-decoder/"
+      ? {
+          onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            setLinkTools({ opener: event.currentTarget });
+          },
+        }
+      : linkProps(href);
+  const closeLinkTools = () => {
+    setLinkTools(null);
+    if (window.location.hash === LINK_TOOLS_HASH) window.history.replaceState(null, "", window.location.pathname);
+  };
 
   return (
     <main className={cyber.page} ref={mainRef}>
@@ -61,7 +81,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className={cyber.section} id="projects" aria-labelledby="projects-title">
         <div className={cyber.wrap}>
           <div data-reveal>
-            <h2 className={cyber.eyebrow} id="projects-title">
+            <h2 className={`${cyber.eyebrow} ${styles.projectsTitle}`} id="projects-title">
               {t("projects.eyebrow")}
             </h2>
           </div>
@@ -80,21 +100,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     className={styles.stage}
                     {...tilt}
                     href={project.destination.href}
-                    {...linkProps(project.destination.href)}
+                    {...cardProps(project.destination.href)}
                     aria-label={t("projects.visit", { name: project.name })}
                   >
                     <span className={styles.stageTag} aria-hidden="true">
                       EE / {String(index + 1).padStart(3, "0")}
                     </span>
-                    <img
-                      className={styles.icon}
-                      src={project.image}
-                      alt=""
-                      width="148"
-                      height="148"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {project.artVariant === "link-decoder" ? (
+                      <LinkToolsOrbit />
+                    ) : (
+                      <img
+                        className={styles.icon}
+                        src={project.image}
+                        alt=""
+                        width="148"
+                        height="148"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                     <span className={styles.stageGlow} aria-hidden="true" />
                   </a>
                   <div className={styles.body}>
@@ -127,7 +151,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <a
                         className={`${cyber.btn} ${cyber.btnLight}`}
                         href={project.destination.href}
-                        {...linkProps(project.destination.href)}
+                        {...cardProps(project.destination.href)}
                       >
                         {project.destination.actionLabel}
                         <ArrowUpRightIcon />
@@ -286,6 +310,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         />
       )}
 
+      {linkTools ? <LinkToolsDialog returnFocusTo={linkTools.opener} onClose={closeLinkTools} /> : null}
       {bioOpener && <BioDialog returnFocusTo={bioOpener} onClose={() => setBioOpener(null)} />}
     </main>
   );

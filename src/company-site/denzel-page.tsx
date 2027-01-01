@@ -186,9 +186,7 @@ export function DenzelPage({ onNavigate }: DenzelPageProps) {
       <CyberHero
         variant="founder"
         labelledBy="denzel-hero-title"
-        photoAlt={t("hero.photoAlt")}
         stats={turningPoints}
-        scan
         hud={
           <>
             <span>

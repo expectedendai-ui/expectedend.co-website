@@ -36,8 +36,8 @@
       "action": "Kunjungi File Decoder"
     },
     "link-decoder": {
-      "category": "Pribadi",
-      "tagline": "Ambil isi dari tautanmu.",
+      "category": "Alat",
+      "tagline": "Simpan dari tautan. Buat kode, tanda tangan, dan peta.",
       "action": "Kunjungi Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Perbaiki, modernisasi, atau bangun ulang perangkat lunak yang tidak lagi cocok untuk bisnis Anda.",
       "interest": "Penyelamatan Digital"
     }
+  },
+  "linkTools": {
+    "question": "Kamu mau melakukan apa?",
+    "link": "Ambil video, suara, sampul, atau kata-kata dari tautan.",
+    "qr": "Buat kode dengan warna dan logomu.",
+    "signature": "Akhiri setiap email dengan nama, tautan, dan logomu.",
+    "maps": "Ubah kota mana pun jadi poster yang bisa dicetak.",
+    "passcode": "Perlu kode sandi",
+    "open": "Terbuka untuk semua",
+    "close": "Tutup"
   }
 }

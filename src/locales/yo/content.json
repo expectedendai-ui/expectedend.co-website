@@ -36,8 +36,8 @@
       "action": "Ṣàbẹ̀wò sí File Decoder"
     },
     "link-decoder": {
-      "category": "Ìkọ̀kọ̀",
-      "tagline": "Gba ohun tó wà nínú àwọn ìjápọ̀ rẹ.",
+      "category": "Irinṣẹ́",
+      "tagline": "Fi nǹkan pamọ́ láti inú ìjápọ̀. Ṣe kóòdù, ìbuwọ́lù àti àwòrán ilẹ̀.",
       "action": "Ṣàbẹ̀wò sí Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Tún ṣe, sọ di òde òní, tàbí tún kọ́ sọ́fútúwọ̀ tí kò ṣiṣẹ́ fún òwò rẹ mọ́.",
       "interest": "Ìgbàlà Oní-nọ́ńbà"
     }
+  },
+  "linkTools": {
+    "question": "Kí lo fẹ́ ṣe?",
+    "link": "Gba fídíò, ohùn, àwòrán iwájú tàbí ọ̀rọ̀ láti inú ìjápọ̀.",
+    "qr": "Ṣe kóòdù pẹ̀lú àwọn àwọ̀ àti àmì rẹ.",
+    "signature": "Fi orúkọ rẹ, ìjápọ̀ rẹ àti àmì rẹ parí gbogbo ímeèlì.",
+    "maps": "Sọ ìlú èyíkéyìí di pósítà tí o lè tẹ̀ jáde.",
+    "passcode": "Ó nílò kóòdù ìwọlé",
+    "open": "Ó ṣí sílẹ̀ fún gbogbo ènìyàn",
+    "close": "Pa á dé"
   }
 }

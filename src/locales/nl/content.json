@@ -36,8 +36,8 @@
       "action": "Bezoek File Decoder"
     },
     "link-decoder": {
-      "category": "Privé",
-      "tagline": "Haal eruit wat er in je links zit.",
+      "category": "Hulpmiddelen",
+      "tagline": "Sla op uit links. Maak codes, handtekeningen en kaarten.",
       "action": "Bezoek Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Herstel, moderniseer of herbouw software die niet meer werkt voor je bedrijf.",
       "interest": "Digitale redding"
     }
+  },
+  "linkTools": {
+    "question": "Wat wil je doen?",
+    "link": "Haal de video, het geluid, de cover of de tekst uit een link.",
+    "qr": "Maak een code met je eigen kleuren en logo.",
+    "signature": "Sluit elke e-mail af met je naam, links en logo.",
+    "maps": "Maak van elke stad een poster om te printen.",
+    "passcode": "Toegangscode nodig",
+    "open": "Open voor iedereen",
+    "close": "Sluiten"
   }
 }

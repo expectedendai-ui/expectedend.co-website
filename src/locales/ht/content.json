@@ -36,8 +36,8 @@
       "action": "Vizite File Decoder"
     },
     "link-decoder": {
-      "category": "Prive",
-      "tagline": "Pran sa ki andedan lyen ou yo.",
+      "category": "Zouti",
+      "tagline": "Sove sa ki nan lyen yo. Fè kòd, siyati ak kat.",
       "action": "Vizite Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Repare, modènize, oswa rebati lojisyèl ki pa mache ankò pou biznis ou.",
       "interest": "Sovtaj dijital"
     }
+  },
+  "linkTools": {
+    "question": "Kisa ou vle fè?",
+    "link": "Pran videyo a, son an, kouvèti a oswa mo yo nan yon lyen.",
+    "qr": "Fè yon kòd ak koulè ou ak logo ou.",
+    "signature": "Fini chak imèl ak non ou, lyen ou ak logo ou.",
+    "maps": "Fè nenpòt vil tounen yon afich ou ka enprime.",
+    "passcode": "Ou bezwen kòd aksè a",
+    "open": "Louvri pou tout moun",
+    "close": "Fèmen"
   }
 }

@@ -36,8 +36,8 @@
       "action": "Gaa na File Decoder"
     },
     "link-decoder": {
-      "category": "Nke onwe",
-      "tagline": "Nweta ihe dị n'ime njikọ gị.",
+      "category": "Ngwá ọrụ",
+      "tagline": "Chekwaa site na njikọ. Mepụta koodu, mbinye aka na maapụ.",
       "action": "Gaa na Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Rụzie, mee ka ọ dị ọhụrụ, ma ọ bụ wughachi software na-adịghị arụrụ azụmahịa gị ọrụ ọzọ.",
       "interest": "Nzọpụta Dijitalụ"
     }
+  },
+  "linkTools": {
+    "question": "Gịnị ka ị chọrọ ime?",
+    "link": "Nweta vidiyo, ụda, ihu ihe ma ọ bụ okwu site na njikọ.",
+    "qr": "Mepụta koodu nwere agba gị na akara gị.",
+    "signature": "Jiri aha gị, njikọ gị na akara gị mechie ozi-e ọ bụla.",
+    "maps": "Mee ka obodo ọ bụla bụrụ posta ị ga-ebipụta.",
+    "passcode": "Ọ chọrọ koodu nnweta",
+    "open": "O meghere mmadụ niile",
+    "close": "Mechie"
   }
 }

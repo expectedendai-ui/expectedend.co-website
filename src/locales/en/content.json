@@ -36,8 +36,8 @@
       "action": "Visit File Decoder"
     },
     "link-decoder": {
-      "category": "Private",
-      "tagline": "Get what's inside your links.",
+      "category": "Tools",
+      "tagline": "Save from links. Make codes, signatures and maps.",
       "action": "Visit Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Repair, modernize, or rebuild software that no longer works for your business.",
       "interest": "Digital Rescue"
     }
+  },
+  "linkTools": {
+    "question": "What do you want to do?",
+    "link": "Get the video, sound, cover or words from a link.",
+    "qr": "Make a code with your colors and logo.",
+    "signature": "End every email with your name, links and logo.",
+    "maps": "Turn any city into a poster you can print.",
+    "passcode": "Needs the passcode",
+    "open": "Open to everyone",
+    "close": "Close"
   }
 }

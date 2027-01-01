@@ -22,3 +22,9 @@
 # The games' files import each other by plain name, so a browser must check for new ones each visit or it mixes versions. "private" keeps Cloudflare from putting its own 4 hours on top.
 /mrpopular/*
   Cache-Control: private, no-cache
+
+# Map Maker and QR Maker have a "where I am" button, so these pages may ask for the visitor's location. Files check for new ones each visit, like the games.
+/link-tools/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=()
+  Cache-Control: private, no-cache

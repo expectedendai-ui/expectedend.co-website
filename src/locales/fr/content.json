@@ -36,8 +36,8 @@
       "action": "Visiter File Decoder"
     },
     "link-decoder": {
-      "category": "Privé",
-      "tagline": "Récupérez ce que contiennent vos liens.",
+      "category": "Outils",
+      "tagline": "Enregistrez depuis des liens. Créez des codes, des signatures et des cartes.",
       "action": "Visiter Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Réparez, modernisez ou reconstruisez un logiciel qui ne répond plus aux besoins de votre entreprise.",
       "interest": "Sauvetage numérique"
     }
+  },
+  "linkTools": {
+    "question": "Que voulez-vous faire ?",
+    "link": "Récupérez la vidéo, le son, la couverture ou le texte d'un lien.",
+    "qr": "Créez un code avec vos couleurs et votre logo.",
+    "signature": "Terminez chaque e-mail avec votre nom, vos liens et votre logo.",
+    "maps": "Transformez n'importe quelle ville en affiche à imprimer.",
+    "passcode": "Code d'accès requis",
+    "open": "Ouvert à tous",
+    "close": "Fermer"
   }
 }

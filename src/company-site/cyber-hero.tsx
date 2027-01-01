@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./cyber.module.css";
+import { LogoAtom } from "./logo-atom";
 
 export type ArcStat = { value: string; suffix?: string; label: string };
 
@@ -23,9 +24,6 @@ type Photo = { src: string; width: number; height: number; ax: number; ay: numbe
 type Placement = { photo: Photo; x: number; y: number; w: number; h: number; feather: boolean };
 
 const PORTRAIT: Photo = { src: "/media/denzel-rigaud-founder-hero.jpg", width: 1058, height: 1487, ax: 0.51, ay: 0.33 };
-// The founder page close-up, with the lenses toned to a natural dark tint (the home page keeps the original poster).
-const CLOSEUP: Photo = { src: "/media/denzel-founder-closeup-shades.jpg", width: 2560, height: 1136, ax: 0.5, ay: 0.47 };
-const CLOSEUP_MEDIA = "(min-width: 640px) and (min-aspect-ratio: 11/10)";
 
 const ARCS = [
   { r: 330, from: -92, to: 16, dot: -46 },
@@ -60,10 +58,9 @@ function cover(photo: Photo, width: number, height: number, fx: number, fy: numb
   };
 }
 
-function placePhoto(variant: Variant, photo: Photo, width: number, height: number): Placement {
+function placePhoto(width: number, height: number): Placement {
   const [cx, cy] = arcsCentre(width, height);
-  if (photo === CLOSEUP) return cover(CLOSEUP, width, height, cx, cy);
-  if (variant === "founder" || width < 640 || width / height < 0.9) return cover(PORTRAIT, width, height, width * 0.5, height * 0.3);
+  if (width < 640 || width / height < 0.9) return cover(PORTRAIT, width, height, width * 0.5, height * 0.3);
   const h = height * 1.3;
   const w = (h * PORTRAIT.width) / PORTRAIT.height;
   return { photo: PORTRAIT, w, h, feather: true, x: cx - PORTRAIT.ax * w, y: Math.min(0, cy - PORTRAIT.ay * h) };
@@ -223,18 +220,17 @@ function ArcStats({ stats, id }: { stats: readonly ArcStat[]; id: string }) {
 type CyberHeroProps = {
   variant: Variant;
   labelledBy: string;
-  photoAlt: string;
+  /** Describes the portrait. Leave it out to get the atom of project logos instead. */
+  photoAlt?: string;
   stats: readonly ArcStat[];
   /** The cursor lens that turns the photo into code. */
   lens?: boolean;
-  /** An ember scan line that sweeps down the photo. */
-  scan?: boolean;
   hud?: React.ReactNode;
   children: React.ReactNode;
 };
 
-// Full-screen hero: photo with a slow zoom-in, a grid that drifts with the mouse, optional code lens, and stats on arcs.
-export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, scan = false, hud, children }: CyberHeroProps) {
+// Full-screen hero: the portrait (or the logo atom), a grid that drifts with the mouse, optional code lens, and stats on arcs.
+export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, hud, children }: CyberHeroProps) {
   const { t } = useTranslation("home");
   const rootRef = React.useRef<HTMLElement>(null);
   const photoRef = React.useRef<HTMLImageElement>(null);
@@ -248,7 +244,7 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
     const root = rootRef.current;
     const photo = photoRef.current;
     const pattern = patternRef.current;
-    if (!root || !photo || !pattern) return;
+    if (!root || !pattern) return;
     const lensLayer = lensRef.current;
     const canvas = canvasRef.current;
     const hint = hintRef.current;
@@ -280,7 +276,7 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
 
     const paintCode = async () => {
       const placement = state.placement;
-      if (!canvas || !placement) return;
+      if (!canvas || !photo || !placement) return;
       const signature = `${state.width}x${state.height}:${placement.photo.src}`;
       if (state.drawn === signature) return;
       state.drawn = signature;
@@ -298,8 +294,8 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
       if (!rect.width || !rect.height) return false;
       state.width = rect.width;
       state.height = rect.height;
-      const shown = (photo.currentSrc || photo.src).includes(CLOSEUP.src) ? CLOSEUP : PORTRAIT;
-      const placement = placePhoto(variant, shown, rect.width, rect.height);
+      if (!photo) return true;
+      const placement = placePhoto(rect.width, rect.height);
       state.placement = placement;
       Object.assign(photo.style, {
         left: `${placement.x}px`,
@@ -408,7 +404,7 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
     }
     window.addEventListener("pointermove", onWindowPointer);
     window.addEventListener("resize", onResize);
-    photo.addEventListener("load", onPhotoLoad);
+    photo?.addEventListener("load", onPhotoLoad);
     const observer =
       typeof IntersectionObserver === "function"
         ? new IntersectionObserver(([entry]) => {
@@ -429,31 +425,27 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
       root.removeEventListener("touchmove", onTouch);
       window.removeEventListener("pointermove", onWindowPointer);
       window.removeEventListener("resize", onResize);
-      photo.removeEventListener("load", onPhotoLoad);
+      photo?.removeEventListener("load", onPhotoLoad);
     };
-  }, [variant]);
-
-  const photoProps = {
-    ref: photoRef,
-    className: `${styles.photo} ${styles.kenBurns}`,
-    "data-hero-photo": "",
-    src: PORTRAIT.src,
-    width: PORTRAIT.width,
-    height: PORTRAIT.height,
-    fetchPriority: "high",
-    decoding: "async",
-  } as const;
+  }, []);
 
   return (
     <section ref={rootRef} className={styles.hero} data-cyber-hero={variant} aria-labelledby={labelledBy}>
       <div className={styles.glow} aria-hidden="true" />
-      {variant === "founder" ? (
-        <picture>
-          <source media={CLOSEUP_MEDIA} srcSet={CLOSEUP.src} width={CLOSEUP.width} height={CLOSEUP.height} />
-          <img {...photoProps} alt={photoAlt} />
-        </picture>
+      {photoAlt ? (
+        <img
+          ref={photoRef}
+          className={`${styles.photo} ${styles.kenBurns}`}
+          data-hero-photo=""
+          src={PORTRAIT.src}
+          width={PORTRAIT.width}
+          height={PORTRAIT.height}
+          fetchPriority="high"
+          decoding="async"
+          alt={photoAlt}
+        />
       ) : (
-        <img {...photoProps} alt={photoAlt} />
+        <LogoAtom className={styles.atom} />
       )}
       <svg className={styles.grid} aria-hidden="true" focusable="false">
         <defs>
@@ -463,7 +455,6 @@ export function CyberHero({ variant, labelledBy, photoAlt, stats, lens = false, 
         </defs>
         <rect width="100%" height="100%" fill={`url(#${gridId})`} />
       </svg>
-      {scan && <div className={styles.scan} aria-hidden="true" />}
       {lens && (
         <div ref={lensRef} className={styles.lens} aria-hidden="true">
           <canvas ref={canvasRef} className={`${styles.code} ${styles.kenBurns}`} />

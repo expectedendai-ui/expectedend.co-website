@@ -36,8 +36,8 @@
       "action": "Tembelea File Decoder"
     },
     "link-decoder": {
-      "category": "Binafsi",
-      "tagline": "Pata kilichomo ndani ya viungo vyako.",
+      "category": "Zana",
+      "tagline": "Hifadhi kutoka kwenye viungo. Tengeneza misimbo, sahihi na ramani.",
       "action": "Tembelea Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Rekebisha, boresha, au jenga upya programu ambayo haifanyi kazi tena kwa biashara yako.",
       "interest": "Uokoaji wa Kidijitali"
     }
+  },
+  "linkTools": {
+    "question": "Unataka kufanya nini?",
+    "link": "Pata video, sauti, jalada au maneno kutoka kwenye kiungo.",
+    "qr": "Tengeneza msimbo wenye rangi zako na nembo yako.",
+    "signature": "Maliza kila barua pepe kwa jina lako, viungo vyako na nembo yako.",
+    "maps": "Geuza mji wowote kuwa bango unaloweza kuchapisha.",
+    "passcode": "Inahitaji nambari ya siri",
+    "open": "Wazi kwa wote",
+    "close": "Funga"
   }
 }

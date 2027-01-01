@@ -92,10 +92,8 @@ describe("Expected End About page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "The Mind Behind Expected End" })).toBeInTheDocument();
     expect(screen.getByText("March 3, 2026")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Hi, my name is Denzel Rigaud." })).toBeInTheDocument();
-    const founderPortrait = screen.getByRole("img", { name: "Denzel Rigaud in orange-tinted glasses" });
-    expect(founderPortrait).toHaveAttribute("src", "/media/denzel-rigaud-founder-hero.jpg");
-    expect(founderPortrait.closest("picture")?.querySelector("source")).toHaveAttribute("srcset", "/media/denzel-founder-closeup-shades.jpg");
-    expect(founderPortrait.closest("section")).toHaveAttribute("data-cyber-hero", "founder");
+    expect(document.querySelector("[data-cyber-hero='founder'] canvas[data-logo-atom]")).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Denzel Rigaud in orange-tinted glasses" })).not.toBeInTheDocument();
     expect(document.querySelector("video[data-scroll-scrub='founder']")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Read the story" })).toHaveAttribute("href", "#memoir");
     expect(screen.queryByText("Scroll to enter the memoir")).not.toBeInTheDocument();

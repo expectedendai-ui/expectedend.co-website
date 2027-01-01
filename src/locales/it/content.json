@@ -36,8 +36,8 @@
       "action": "Visita File Decoder"
     },
     "link-decoder": {
-      "category": "Privato",
-      "tagline": "Prendi quello che c'è nei tuoi link.",
+      "category": "Strumenti",
+      "tagline": "Salva dai link. Crea codici, firme e mappe.",
       "action": "Visita Link Decoder"
     },
     "mr-popular": {
@@ -194,5 +194,15 @@
       "body": "Ripara, modernizza o ricostruisci il software che non funziona più per la tua attività.",
       "interest": "Salvataggio digitale"
     }
+  },
+  "linkTools": {
+    "question": "Cosa vuoi fare?",
+    "link": "Prendi video, audio, copertina o testo da un link.",
+    "qr": "Crea un codice con i tuoi colori e il tuo logo.",
+    "signature": "Chiudi ogni email con il tuo nome, i tuoi link e il tuo logo.",
+    "maps": "Trasforma qualsiasi città in un poster da stampare.",
+    "passcode": "Serve il codice di accesso",
+    "open": "Aperto a tutti",
+    "close": "Chiudi"
   }
 }
