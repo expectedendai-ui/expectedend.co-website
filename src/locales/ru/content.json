@@ -35,6 +35,11 @@
       "tagline": "Узнайте, о чём на самом деле говорят ваши файлы.",
       "action": "Открыть File Decoder"
     },
+    "link-decoder": {
+      "category": "Личное",
+      "tagline": "Достаньте то, что внутри ваших ссылок.",
+      "action": "Открыть Link Decoder"
+    },
     "mr-popular": {
       "category": "Игры",
       "tagline": "Игры, которые я так и не доделал в детстве.",

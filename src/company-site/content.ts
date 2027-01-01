@@ -65,6 +65,19 @@ export const PROJECTS = [
     titleClassName: "",
   },
   {
+    name: "Link Decoder",
+    category: "Private",
+    destination: {
+      href: "/link-decoder/",
+      actionLabel: "Visit Link Decoder",
+    },
+    image: "/brand/link-decoder.webp",
+    tagline: "Get what's inside your links.",
+    badge: "",
+    artVariant: "link-decoder",
+    titleClassName: "",
+  },
+  {
     name: "Mr. Popular",
     category: "Games",
     destination: {

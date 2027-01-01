@@ -35,6 +35,11 @@
       "tagline": "আপনার ফাইলগুলো আসলে কী বলছে, দেখুন।",
       "action": "File Decoder দেখুন"
     },
+    "link-decoder": {
+      "category": "ব্যক্তিগত",
+      "tagline": "আপনার লিংকের ভেতরে যা আছে, বের করে নিন।",
+      "action": "Link Decoder দেখুন"
+    },
     "mr-popular": {
       "category": "গেম",
       "tagline": "ছোটবেলায় যে গেমগুলো বানানো শেষ করা হয়নি।",

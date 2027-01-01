@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Link Decoder</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><img src="logo.svg" alt="" width="38" height="38"><h1>Link Decoder</h1><span id="engine" role="status"></span><button id="info" aria-label="How it works" title="How it works">i</button><a href="leave">Lock</a></header>
+<main><section class="pane">
+ <div class="seg" id="mode"><button data-v="one" aria-pressed="true">One link</button><button data-v="many" aria-pressed="false">Many links</button></div>
+ <div id="one"><form class="row" id="look"><input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a link" aria-label="Link"><button class="btn">Look</button></form><p id="say" class="say" role="status">YouTube, Instagram, TikTok, Facebook, X and many more.</p>
+  <div id="found" hidden>
+   <div class="post"><img id="thumb" alt=""><div><h2 id="title"></h2><small id="who"></small><small id="best"></small></div></div>
+   <div class="opt"><b>What do you want?</b><div class="seg" id="kind"><button data-v="Video">Video</button><button data-v="Audio">Audio</button><button data-v="Cover">Cover</button><button data-v="Words">Words</button></div></div>
+   <div data-k="Video" class="opt"><b>Quality</b><div class="picks" id="sizes"></div><small id="hint"></small><label id="calmrow"><input type="checkbox" id="calm"> Use 30 frames a second when there's a choice</label></div>
+   <div data-k="Audio" class="opt"><b>Sound file</b><div class="picks" id="audio"><button data-v="mp3" aria-pressed="true">MP3</button><button data-v="m4a" aria-pressed="false">M4A, closest to the original</button><button data-v="wav" aria-pressed="false">WAV, for editing</button></div><small id="sound"></small></div>
+   <div data-k="Cover" class="opt"><b>Picture file</b><div class="picks" id="cover"><button data-v="jpg" aria-pressed="true">JPG</button><button data-v="png" aria-pressed="false">PNG</button></div></div>
+   <div data-k="Words"><div class="opt"><b>Caption</b><p class="cap" id="cap"></p><button class="soft" id="copy">Copy text</button></div><div class="opt" id="subrow"><b>What they say in it</b><div class="picks" id="subs"><button data-v="txt" aria-pressed="true">Clean text</button><button data-v="srt" aria-pressed="false">SRT with times</button></div><select id="lang" aria-label="Caption language"></select></div><p class="say" id="nosubs">This post has no captions to take.</p></div>
+   <div class="opt" id="cut"><b>Only a piece of it</b><div class="time"><input id="from" placeholder="0:00" inputmode="numeric" aria-label="Start"> to <input id="to" inputmode="numeric" aria-label="End"></div></div>
+   <div class="opt" id="sponrow"><label><input type="checkbox" id="spon"> Skip sponsors, intros and outros</label><small id="sponhint">Works when viewers have marked them on YouTube.</small></div>
+   <button class="btn wide" id="add">Add to downloads</button>
+  </div></div>
+ <div id="many" hidden><div class="row"><textarea id="urls" spellcheck="false" aria-label="Links, one on each line" placeholder="Paste your links, one on each line"></textarea></div><div class="opt"><b>Get all of them as</b><div class="seg" id="all"><button data-v="mp4" aria-pressed="true">MP4</button><button data-v="mp3" aria-pressed="false">MP3</button></div></div><button class="btn wide" id="addall">Add all</button><p id="saymany" class="say" role="status"></p></div>
+</section><section class="pane"><div class="top"><h2>Downloads</h2><button class="soft" id="clear" hidden>Clear finished</button><a class="soft" id="zip" href="api/zip" download hidden>Get all as ZIP</a></div><div id="q"></div><p id="none" class="say">Nothing here yet. Files stay here for two hours after they finish.</p></section></main>
+<dialog id="guide" aria-labelledby="gt"><div class="gtop"><img src="logo.svg" alt="" width="46" height="46"><h2 id="gt">How Link Decoder works</h2><button class="soft" id="shut">Close</button></div>
+<p>It takes a link to a post and gives you the files inside it: the video, the sound, the cover picture, or the words.</p>
+<ol><li><b>Paste a link and press Look.</b> You'll see the post and every size it comes in.</li><li><b>Pick what you want.</b> You can also take only a piece, like 0:15 to 0:45.</li><li><b>Press Add to downloads, then Save.</b> You can add more while one is running.</li></ol>
+<p><b>Have a list?</b> Press Many links, paste them one on each line, and get them all at once or as one ZIP.</p>
+<p><b>Good to know.</b> 1080p plays on everything. 4K is sharper, but some phones can't open it. Files are cleared two hours after they finish. Private posts and services like Netflix and Spotify won't work.</p>
+<p><b>Be fair.</b> Use it for your own posts, free-to-use videos, and creators who gave you their yes.</p></dialog>
+<script src="app.js"></script></body></html>

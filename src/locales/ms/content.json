@@ -35,6 +35,11 @@
       "tagline": "Lihat apa yang sebenarnya dikatakan oleh fail anda.",
       "action": "Lawati File Decoder"
     },
+    "link-decoder": {
+      "category": "Peribadi",
+      "tagline": "Dapatkan apa yang ada dalam pautan anda.",
+      "action": "Lawati Link Decoder"
+    },
     "mr-popular": {
       "category": "Permainan",
       "tagline": "Permainan yang tidak pernah siap saya cipta semasa kecil.",

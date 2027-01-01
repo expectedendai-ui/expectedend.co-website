@@ -35,6 +35,11 @@
       "tagline": "あなたのファイルが本当に伝えていることを見てみよう。",
       "action": "File Decoderを見る"
     },
+    "link-decoder": {
+      "category": "プライベート",
+      "tagline": "リンクの中身を取り出そう。",
+      "action": "Link Decoderを見る"
+    },
     "mr-popular": {
       "category": "ゲーム",
       "tagline": "子どもの頃、作りかけのままだったゲーム。",

@@ -35,6 +35,11 @@
       "tagline": "See what your files are really saying.",
       "action": "Visit File Decoder"
     },
+    "link-decoder": {
+      "category": "Private",
+      "tagline": "Get what's inside your links.",
+      "action": "Visit Link Decoder"
+    },
     "mr-popular": {
       "category": "Games",
       "tagline": "The games I never finished as a kid.",

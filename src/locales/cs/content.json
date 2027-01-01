@@ -35,6 +35,11 @@
       "tagline": "Podívej se, co tvoje soubory opravdu říkají.",
       "action": "Navštívit File Decoder"
     },
+    "link-decoder": {
+      "category": "Soukromé",
+      "tagline": "Získej to, co je uvnitř tvých odkazů.",
+      "action": "Navštívit Link Decoder"
+    },
     "mr-popular": {
       "category": "Hry",
       "tagline": "Hry, které jsem jako dítě nikdy nedodělal.",

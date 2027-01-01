@@ -56,6 +56,7 @@ describe("Expected End public site", () => {
     for (const [name, href] of [
       ["Song Decoder", "/song-decoder/"],
       ["File Decoder", "/file-decoder/"],
+      ["Link Decoder", "/link-decoder/"],
       ["Mr. Popular", "/mrpopular/"],
     ]) {
       const links = screen.getAllByRole("link", { name: `Visit ${name}` });
@@ -116,7 +117,7 @@ describe("Expected End public site", () => {
 
     expect(container.textContent).not.toMatch(/[↗↓]/);
     const actionIcons = container.querySelectorAll("svg[data-action-icon]");
-    expect(actionIcons).toHaveLength(7);
+    expect(actionIcons).toHaveLength(8);
     actionIcons.forEach((icon) => {
       expect(icon).toHaveAttribute("aria-hidden", "true");
       expect(icon).toHaveAttribute("focusable", "false");

@@ -35,6 +35,11 @@
       "tagline": "Wo ohun tí àwọn fáìlì rẹ ń sọ ní tòótọ́.",
       "action": "Ṣàbẹ̀wò sí File Decoder"
     },
+    "link-decoder": {
+      "category": "Ìkọ̀kọ̀",
+      "tagline": "Gba ohun tó wà nínú àwọn ìjápọ̀ rẹ.",
+      "action": "Ṣàbẹ̀wò sí Link Decoder"
+    },
     "mr-popular": {
       "category": "Eré",
       "tagline": "Àwọn eré tí mi ò parí ṣíṣe rí nígbà tí mo wà ní ọmọdé.",

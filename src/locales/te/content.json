@@ -35,6 +35,11 @@
       "tagline": "మీ ఫైళ్లు నిజంగా ఏమి చెబుతున్నాయో చూడండి.",
       "action": "File Decoder చూడండి"
     },
+    "link-decoder": {
+      "category": "ప్రైవేట్",
+      "tagline": "మీ లింక్‌లలో ఉన్నదాన్ని పొందండి.",
+      "action": "Link Decoder చూడండి"
+    },
     "mr-popular": {
       "category": "గేమ్‌లు",
       "tagline": "చిన్నప్పుడు నేను తయారు చేయడం పూర్తి చేయని ఆటలు.",

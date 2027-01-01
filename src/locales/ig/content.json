@@ -35,6 +35,11 @@
       "tagline": "Hụ ihe faịlụ gị na-ekwu n'ezie.",
       "action": "Gaa na File Decoder"
     },
+    "link-decoder": {
+      "category": "Nke onwe",
+      "tagline": "Nweta ihe dị n'ime njikọ gị.",
+      "action": "Gaa na Link Decoder"
+    },
     "mr-popular": {
       "category": "Egwuregwu",
       "tagline": "Egwuregwu ndị m na-emechaghị imepụta mgbe m bụ nwata.",
