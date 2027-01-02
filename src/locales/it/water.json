@@ -151,6 +151,14 @@
       "widgets": "Ooh, widget!",
       "crew": "Porta la tua squadra!",
       "days": "Ogni giorno conta."
+    },
+    "dive": {
+      "surf": "Surf",
+      "roundup": "Lazo ai lamantini",
+      "raceCar": "Auto da corsa",
+      "djSet": "DJ set",
+      "prideRave": "Rave del Pride",
+      "zombies": "Lotta con zombie"
     }
   },
   "app": {

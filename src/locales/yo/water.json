@@ -151,6 +151,14 @@
       "widgets": "Ooh, àwọn widget!",
       "crew": "Mú ẹgbẹ́ rẹ wá!",
       "days": "Gbogbo ọjọ́ ló ṣe pàtàkì."
+    },
+    "dive": {
+      "surf": "Eré ìgbì òkun",
+      "roundup": "Kó màlúù òkun",
+      "raceCar": "Ọkọ̀ ìje",
+      "djSet": "Eré DJ",
+      "prideRave": "Àríyá Pride",
+      "zombies": "Bá zombie jà"
     }
   },
   "app": {

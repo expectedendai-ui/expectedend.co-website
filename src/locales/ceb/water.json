@@ -151,6 +151,14 @@
       "widgets": "Ooh, mga widget!",
       "crew": "Dad-a imong barkada!",
       "days": "Matag adlaw importante."
+    },
+    "dive": {
+      "surf": "Surfing",
+      "roundup": "Gukod sa manatee",
+      "raceCar": "Kotse pangkarera",
+      "djSet": "DJ set",
+      "prideRave": "Pride rave",
+      "zombies": "Away sa zombie"
     }
   },
   "app": {

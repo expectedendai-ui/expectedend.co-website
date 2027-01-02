@@ -1,6 +1,8 @@
 import * as React from "react";
+import type { BubblesLook } from "./bubbles/look";
 import type { BubblesMood } from "./bubbles/moods";
 import { type Dress, draw } from "./bubbles/puppet/draw";
+import { stillPose } from "./bubbles/puppet/moves";
 import { type Node, patch, toMarkup } from "./bubbles/puppet/node";
 import { aim, type Body, busy, held, newBody, type PuppetTrick, step, TRICKS } from "./bubbles/puppet/pose";
 import { isScene, SCENE_MOOD, SCENE_STILL } from "./bubbles/puppet/scenes";
@@ -15,6 +17,8 @@ function onMotionChange(changed: () => void) {
   query?.addEventListener?.("change", changed);
   return () => query?.removeEventListener?.("change", changed);
 }
+/** False when the reader asked for less motion, or the browser cannot say. */
+export const useMotionWanted = () => React.useSyncExternalStore(onMotionChange, motionWanted, () => false);
 
 /**
  * Bubbles, the pufferfish who shows people around The Water Check. The very same character as in the app since
@@ -22,21 +26,36 @@ function onMotionChange(changed: () => void) {
  * the folder), so the site and the app feel like one place. Every part of him is a number on a spring. A new
  * `trickKey` replays the trick, and with reduced motion he holds his pose. Decorative: the words carry the meaning.
  */
-export function Bubbles({ trick, trickKey, size = 120 }: { trick: BubblesTrick; trickKey: number; size?: number }) {
+export function Bubbles({
+  trick,
+  trickKey,
+  size = 120,
+  look = null,
+  mood: face = "normal",
+}: {
+  trick: BubblesTrick;
+  trickKey: number;
+  size?: number;
+  /** What he wears. Without one he comes as he is. */
+  look?: BubblesLook | null;
+  mood?: BubblesMood;
+}) {
   // Gradient and clip ids must be unique: the page shows him more than once.
   const id = `wcb${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}-`;
   const scene = isScene(trick) ? trick : null;
-  const mood: BubblesMood = scene ? SCENE_MOOD[scene] : "normal";
-  const moving = React.useSyncExternalStore(onMotionChange, motionWanted, () => false);
+  const mood: BubblesMood = scene ? SCENE_MOOD[scene] : face !== "normal" ? face : (look?.face ?? "normal");
+  const moving = useMotionWanted();
   const dress = React.useMemo<Dress>(
-    () => ({ id, mood, rank: null, hat: "none", size, scene, look: null }),
-    [id, mood, size, scene]
+    () => ({ id, mood, rank: null, hat: look?.hat ?? "none", size, scene, look, move: trick }),
+    [id, mood, size, scene, look, trick]
   );
   // The first paint, and the whole of a still picture. All of it is drawn by us.
-  const markup = React.useMemo(
-    () => ({ __html: toMarkup(draw(dress, { ...held(mood), ...(scene ? TRICKS[scene](SCENE_STILL[scene]) : null) }, 0)) }),
-    [dress, mood, scene]
-  );
+  const markup = React.useMemo(() => {
+    const still = scene
+      ? { ...held(mood), ...TRICKS[scene](SCENE_STILL[scene]) }
+      : ((moving ? null : stillPose(trick, mood)) ?? held(mood));
+    return { __html: toMarkup(draw(dress, still, 0)) };
+  }, [dress, mood, scene, trick, moving]);
 
   const root = React.useRef<HTMLSpanElement>(null);
   const stage = React.useRef<HTMLSpanElement>(null);
@@ -64,7 +83,13 @@ export function Bubbles({ trick, trickKey, size = 120 }: { trick: BubblesTrick; 
     const { dress: wearing, trick: doing } = now.current;
     const target = aim(him, wearing.mood, doing);
     step(him, target, dt);
-    const next = draw(wearing, { ...him.p, spin: target.spin, turn: target.turn, act: target.act }, him.clock, him.pop);
+    const moveT = TRICKS[doing](him.trickT) ? him.trickT : null;
+    const next = draw(
+      wearing,
+      { ...him.p, spin: target.spin, turn: target.turn, act: target.act, step: target.step, moveT },
+      him.clock,
+      him.pop
+    );
     patch(svg, next, shown.current);
     shown.current = next;
   }, []);

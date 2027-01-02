@@ -151,6 +151,14 @@
       "widgets": "Ó, widgetek!",
       "crew": "Hozd a csapatod!",
       "days": "Minden nap számít."
+    },
+    "dive": {
+      "surf": "Szörfözés",
+      "roundup": "Lamantinterelés",
+      "raceCar": "Versenyautó",
+      "djSet": "DJ-szett",
+      "prideRave": "Pride-buli",
+      "zombies": "Zombiharc"
     }
   },
   "app": {

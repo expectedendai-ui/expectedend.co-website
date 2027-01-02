@@ -151,6 +151,14 @@
       "widgets": "Ωω, widgets!",
       "crew": "Φέρε την παρέα σου!",
       "days": "Κάθε μέρα μετράει."
+    },
+    "dive": {
+      "surf": "Σερφ",
+      "roundup": "Μανάτοι με λάσο",
+      "raceCar": "Αγωνιστικό",
+      "djSet": "Σετ DJ",
+      "prideRave": "Πάρτι Pride",
+      "zombies": "Μάχη με ζόμπι"
     }
   },
   "app": {

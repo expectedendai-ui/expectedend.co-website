@@ -151,6 +151,14 @@
       "widgets": "Ó, widgety!",
       "crew": "Priveď svoju partiu!",
       "days": "Každý deň sa počíta."
+    },
+    "dive": {
+      "surf": "Surfovanie",
+      "roundup": "Naháňanie lamantínov",
+      "raceCar": "Pretekárske auto",
+      "djSet": "DJ set",
+      "prideRave": "Pride párty",
+      "zombies": "Boj so zombíkmi"
     }
   },
   "app": {

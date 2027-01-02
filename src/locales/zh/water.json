@@ -151,6 +151,14 @@
       "widgets": "哇，小组件！",
       "crew": "带上你的伙伴！",
       "days": "每一天都算数。"
+    },
+    "dive": {
+      "surf": "冲浪",
+      "roundup": "追赶海牛",
+      "raceCar": "赛车",
+      "djSet": "DJ 现场",
+      "prideRave": "骄傲狂欢",
+      "zombies": "大战僵尸"
     }
   },
   "app": {

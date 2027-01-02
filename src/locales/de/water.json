@@ -151,6 +151,14 @@
       "widgets": "Ooh, Widgets!",
       "crew": "Bring deine Crew mit!",
       "days": "Jeder Tag zählt."
+    },
+    "dive": {
+      "surf": "Surfen",
+      "roundup": "Seekuh-Rodeo",
+      "raceCar": "Rennwagen",
+      "djSet": "DJ-Set",
+      "prideRave": "Pride-Rave",
+      "zombies": "Zombiekampf"
     }
   },
   "app": {

@@ -1,6 +1,8 @@
 import type { BubblesMood } from "../moods";
 import { ramp } from "./node";
 import { type Act, type BubblesScene, SCENES } from "./scenes";
+import { SHOW_MOVES, type ShowMove } from "./shows";
+import { type DRILLS, drillPose, SPORT_MOVES, SPORTS, type Sport, type SportMove } from "./sports";
 
 /**
  * How Bubbles moves (1 January 2027). He is one puppet: every part has a number (how open an eye is, where a
@@ -23,6 +25,12 @@ export type Pose = {
   aR: number;
   bL: number;
   bR: number;
+  /** How much further than usual each arm stretches. */
+  lL: number;
+  lR: number;
+  /** Each arm flexed (the flex only): 0 is his fin, 1 is an elbow, a fist and a big round muscle. */
+  mL: number;
+  mR: number;
   /** What trails behind, and how far his spikes are out. */
   tail: number;
   crest: number;
@@ -56,7 +64,13 @@ export type Pose = {
 };
 export type PoseKey = keyof Pose;
 /** A target: the numbers, plus turns that are followed exactly (no spring): round his own middle, or head over tail. */
-export type Target = Pose & { spin?: number; turn?: number /** The props of a scene (scenes.ts). */; act?: Act };
+export type Target = Pose & {
+  spin?: number;
+  turn?: number /** Which foot is up, in his sneakers. */;
+  step?: number /** How long the move has run, for what it brings with it; null once over. */;
+  moveT?: number | null /** The props of a scene (scenes.ts). */;
+  act?: Act;
+};
 
 export const REST: Readonly<Pose> = {
   x: 0,
@@ -70,6 +84,10 @@ export const REST: Readonly<Pose> = {
   aR: -38,
   bL: 12,
   bR: 12,
+  lL: 0,
+  lR: 0,
+  mL: 0,
+  mR: 0,
   tail: 0,
   crest: 0,
   cape: 0,
@@ -111,6 +129,10 @@ const SOFT: Partial<Record<PoseKey, readonly [number, number]>> = {
   aR: [150, 11],
   bL: [90, 8],
   bR: [90, 8],
+  lL: [240, 17],
+  lR: [240, 17],
+  mL: [300, 14],
+  mR: [300, 14],
   tail: [80, 7],
   crest: [120, 6],
   cape: [50, 6],
@@ -470,10 +492,42 @@ export type PuppetTrick =
   | "peek"
   | "shimmy"
   | "roll"
+  | NewTrick
+  | SportMove
+  | ShowMove
+  | Sport
+  | "noseSwim"
   | "swim"
   | "dart"
   | "balloon"
   | BubblesScene;
+
+/** Moves shown in the closet (2 January 2027). Motion only: each goes to the music in his head. */
+export const NEW_TRICKS = [
+  "dance",
+  "floss",
+  "robot",
+  "disco",
+  "jacks",
+  "flex",
+  "clap",
+  "bow",
+  "dizzy",
+  "sneeze",
+  "hiccup",
+  "giggle",
+  "karate",
+  "moonwalk",
+  "facepalm",
+  "kisses",
+  "juggle",
+  "stretch",
+  "dj",
+  "headbang",
+  "noseDance",
+  "vibe",
+] as const;
+export type NewTrick = (typeof NEW_TRICKS)[number];
 
 /** Blown up: spikes out, cheeks full, eyes wide, a little "o", fins flapping for balance. */
 const puffed = (t: number, puff: number): Partial<Target> => ({
@@ -519,6 +573,44 @@ const wave = (t: number): Partial<Target> => ({
   bR: Math.sin(t * 13 - 1) * 26,
 });
 
+/** One hand on his nose, the other waving over his head: 1.6 seconds a side, sinking as he goes. */
+const noseMove = (t: number): Partial<Target> => {
+  const turn = 1.6;
+  const right = Math.floor(t / turn) % 2 === 0;
+  const k = (t % turn) / turn;
+  const s = Math.sin(t * 7.85 * 1.25);
+  const sway = 54 + s * 24;
+  const pinch = { a: NOSE_A, b: NOSE_B, l: NOSE_L };
+  return {
+    aR: right ? pinch.a : sway,
+    bR: right ? pinch.b : s * 34,
+    lR: right ? pinch.l : 16,
+    aL: right ? sway : pinch.a,
+    bL: right ? s * 34 : pinch.b,
+    lL: right ? 16 : pinch.l,
+    rot: s * 8,
+    x: s * 10,
+    y: -14 + k * 44,
+    sq: -Math.abs(s) * 0.03,
+    yaw: 0,
+    pitch: 0.04,
+    eL: 0,
+    eR: 0,
+    arc: k < 0.5 ? 1 : -1,
+    by: 9,
+    mw: 13,
+    ms: 0.5,
+    mo: 0,
+    mt: 0,
+    ch: 2,
+    tail: s * 24,
+    step: s * 9,
+  };
+};
+const NOSE_A = 132;
+const NOSE_B = 70;
+const NOSE_L = 36;
+
 /**
  * The tricks, in seconds since each began: what changes, and null once it is over. They crouch first, then
  * go, then settle. bubbles.css carries the ones that travel (hops, the zoom, the float); here is what his
@@ -526,7 +618,525 @@ const wave = (t: number): Partial<Target> => ({
  */
 export const TRICKS: Readonly<Record<PuppetTrick, (t: number) => Partial<Target> | null>> = {
   ...SCENES,
+  ...SPORT_MOVES,
+  ...SHOW_MOVES,
+  ...(Object.fromEntries(SPORTS.map((sport) => [sport, (t: number) => drillPose(sport, t)])) as Record<
+    keyof typeof DRILLS,
+    (t: number) => Partial<Target> | null
+  >),
   swim: () => null,
+  // Side to side on the beat, one arm up, then the other.
+  dance: (t) => {
+    if (t > 4) return null;
+    const b = t * 7.4;
+    const s = Math.sin(b);
+    const up = Math.sin(b / 2) > 0;
+    return {
+      x: s * 15,
+      rot: s * 9,
+      y: -Math.abs(Math.cos(b)) * 15,
+      sq: Math.cos(b * 2) * 0.06,
+      aL: up ? 74 : -34,
+      aR: up ? -34 : 74,
+      bL: up ? 12 : -95,
+      bR: up ? -95 : 12,
+      yaw: s * 0.24,
+      tail: s * 24,
+      step: s * 11,
+      mw: 35,
+      ms: 1,
+      mo: 0.6,
+      by: 9,
+    };
+  },
+  // Both arms swing across together while he leans the other way.
+  floss: (t) => {
+    if (t > 3.6) return null;
+    const s = Math.sin(t * 11.5);
+    const k = Math.tanh(s * 3);
+    return {
+      rot: -k * 8,
+      x: -k * 11,
+      aL: -52 + k * 42,
+      aR: -52 - k * 42,
+      bL: 10,
+      bR: 10,
+      yaw: k * 0.1,
+      sq: Math.abs(s) * 0.03,
+      step: k * 9,
+      mw: 29,
+      ms: 0.9,
+      mo: 0.2,
+      by: 7,
+      tail: k * 20,
+    };
+  },
+  // Stops dead on each beat, like a machine.
+  robot: (t) => {
+    if (t > 4) return null;
+    const n = Math.floor(t / 0.42) % 6;
+    const at = [
+      [0, 86, -0.5, 0],
+      [90, 0, 0.35, -7],
+      [0, 0, 0.35, 0],
+      [-80, 0, -0.5, 7],
+      [0, -80, -0.1, 0],
+      [86, 86, -0.1, 0],
+    ][n];
+    return {
+      aL: at[0],
+      aR: at[1],
+      bL: n % 2 ? 88 : 0,
+      bR: n % 2 ? 0 : 88,
+      yaw: at[2],
+      rot: at[3],
+      sq: t % 0.42 < 0.07 ? -0.05 : 0,
+      mw: 25,
+      ms: 0,
+      mo: n % 2 ? 0.26 : 0,
+      mt: 1,
+      eL: 0.8,
+      eR: 0.8,
+      by: 3,
+      low: 0,
+      step: n % 2 ? 9 : -9,
+    };
+  },
+  // One finger to the ceiling, then down across his body.
+  disco: (t) => {
+    if (t > 3.8) return null;
+    const up = Math.sin(t * 6.6) > 0;
+    return {
+      aR: up ? 58 : -150,
+      bR: 0,
+      lR: up ? 22 : 8,
+      aL: -40,
+      bL: -105,
+      rot: up ? -9 : 7,
+      x: up ? -7 : 7,
+      y: up ? -13 : 0,
+      yaw: up ? 0.24 : -0.36,
+      px: up ? 0.6 : -0.3,
+      py: up ? -0.6 : 0.35,
+      sq: up ? 0.07 : -0.05,
+      step: up ? 10 : -10,
+      mw: 34,
+      ms: 1,
+      mo: 0.55,
+      by: 10,
+    };
+  },
+  jacks: (t) => {
+    if (t > 3.2) return null;
+    const k = (1 - Math.cos(t * 9.5)) / 2;
+    return {
+      y: -34 * Math.sin(k * Math.PI) * 0.8,
+      aL: -66 + k * 142,
+      aR: -66 + k * 142,
+      sq: -0.07 + k * 0.13,
+      mw: 27,
+      ms: 0.5,
+      mo: 0.35 + k * 0.3,
+      ch: 1.9,
+      by: 5,
+      step: 0,
+    };
+  },
+  // Winds up, then both arms pop out and pump; then he turns and shows off one, looking right at it.
+  flex: (t) => {
+    if (t > 4.4) return null;
+    if (t < 0.4) return { sq: -0.15, y: 12, aL: -60, aR: -60, ch: 1.7, eL: 0.5, eR: 0.5, lid: 12, mw: 18, ms: -0.1, by: -5 };
+    const pump = Math.max(0, Math.sin((t - 0.4) * 8.2));
+    const strong = { bL: 20, bR: 20, spk: 1.25, eL: 0.62, eR: 0.66, lid: 9, by: -3, step: 0 };
+    if (t < 2.3)
+      return {
+        ...strong,
+        aL: 2 + pump * 7,
+        aR: 2 + pump * 7,
+        mL: 0.7 + pump * 0.5,
+        mR: 0.7 + pump * 0.5,
+        sq: 0.04 + pump * 0.045,
+        puff: 0.03,
+        yaw: 0,
+        mw: 30,
+        ms: 0.5,
+        mo: 0.35,
+        tg: 0,
+        mt: 2,
+      };
+    return {
+      ...strong,
+      aL: -46,
+      mL: 0,
+      aR: 4 + pump * 9,
+      mR: 0.9 + pump * 0.65,
+      yaw: 0.3,
+      px: 0.85,
+      py: -0.1,
+      rot: -7,
+      sq: 0.03 + pump * 0.04,
+      mw: 29,
+      ms: 0.9,
+      mk: 9,
+      bs: 10,
+    };
+  },
+  // Pinches his nose, one arm up and swaying, and wiggles down as if going under; then up, and the other hand.
+  noseDance: (t) => (t > 6.4 ? null : noseMove(t)),
+  // Head back, rocking side to side to the music in his headphones, eyes mostly shut.
+  vibe: (t) => {
+    if (t > 8.1) return null;
+    const b = (t / 0.81) * Math.PI;
+    const s = Math.sin(b);
+    const side = Math.tanh(s * 2.2);
+    const nod = Math.abs(Math.cos(b));
+    const open = t % 3.24 > 2.1;
+    return {
+      rot: side * 13,
+      x: side * 13,
+      yaw: -0.08 + side * 0.2,
+      pitch: 0.24 - nod * 0.07,
+      y: nod * 9,
+      sq: -nod * 0.035,
+      eL: open ? 0.52 : 0,
+      eR: open ? 0.52 : 0,
+      arc: -1,
+      low: 0,
+      px: side * 0.25,
+      py: -0.75,
+      by: 9 + nod * 3,
+      ba: -5,
+      mw: 27,
+      ms: 0.75,
+      mk: side * 4,
+      mo: 0,
+      ch: 1.2,
+      aL: -46 + side * 14,
+      aR: -46 - side * 14,
+      bL: 34,
+      bR: 34,
+      tail: side * 16,
+      step: side * 7,
+    };
+  },
+  clap: (t) => {
+    if (t > 2.6) return null;
+    const k = Math.abs(Math.sin(t * 9.5));
+    return {
+      aL: -164 + (1 - k) * 34,
+      aR: -164 + (1 - k) * 34,
+      bL: -12,
+      bR: -12,
+      lL: 10 * k,
+      lR: 10 * k,
+      y: -k * 9,
+      sq: k * 0.035,
+      yaw: 0,
+      mw: 33,
+      ms: 1,
+      mo: 0.28,
+      by: 10,
+      ch: 1.5,
+      pitch: 0.16,
+      step: k * 8,
+    };
+  },
+  bow: (t) =>
+    t > 2.3
+      ? null
+      : t < 0.4
+        ? { aR: 60, aL: 20, sq: 0.05, by: 8 }
+        : t < 1.5
+          ? {
+              rot: 13,
+              pitch: -0.3,
+              aR: -166,
+              bR: -8,
+              aL: 14,
+              bL: -20,
+              lL: 8,
+              eL: 0,
+              eR: 0,
+              arc: 1,
+              sq: -0.09,
+              mw: 28,
+              ms: 0.9,
+              mo: 0,
+            }
+          : { aL: 30, aR: 30, mw: 34, ms: 1, mo: 0.5, by: 9 },
+  dizzy: (t) => {
+    if (t > 3.2) return null;
+    const k = 1 - t / 3.2;
+    return {
+      rot: Math.sin(t * 5) * 17 * k,
+      x: Math.sin(t * 5 + 1) * 15 * k,
+      yaw: -0.1 + Math.sin(t * 5) * 0.3 * k,
+      px: Math.cos(t * 13) * 0.75 * k,
+      py: Math.sin(t * 13) * 0.75 * k,
+      ps: 0.6,
+      zL: 1.14,
+      zR: 1.14,
+      eL: 1,
+      eR: 1,
+      mw: 21,
+      ms: -0.1,
+      mo: 0.35,
+      mk: Math.sin(t * 7) * 8,
+      tg: 0.5,
+      by: 9,
+      ba: -13,
+      aL: 12 + Math.sin(t * 9) * 20,
+      aR: 12 - Math.sin(t * 9) * 20,
+    };
+  },
+  sneeze: (t) =>
+    t > 2.5
+      ? null
+      : t < 1.15
+        ? {
+            pitch: 0.1 + t * 0.14,
+            sq: t * 0.09,
+            eL: 1 - t * 0.75,
+            eR: 1 - t * 0.75,
+            mw: 17,
+            mo: 0.2 + t * 0.55,
+            ms: -0.1,
+            by: 9 + t * 7,
+            ba: -14,
+            aL: -22,
+            aR: -22,
+            puff: t * 0.07,
+            ch: 1.5,
+          }
+        : t < 1.4
+          ? {
+              pitch: -0.34,
+              sq: -0.24,
+              y: 17,
+              eL: 0,
+              eR: 0,
+              arc: -1,
+              mw: 27,
+              mo: 1,
+              tg: 0.6,
+              spk: 2.5,
+              aL: 46,
+              aR: 46,
+              by: -6,
+              puff: -0.1,
+            }
+          : { sq: Math.sin(t * 20) * 0.02, mw: 15, ms: -0.1, mo: 0.1, eL: 0.7, eR: 0.7, by: 7, ba: -8, ch: 2 },
+  hiccup: (t) => {
+    if (t > 3.1) return null;
+    const k = t % 1.02;
+    return k < 0.15
+      ? {
+          y: -36,
+          sq: 0.15,
+          eL: 1,
+          eR: 1,
+          zL: 1.14,
+          zR: 1.14,
+          ps: 0.6,
+          mw: 10,
+          mo: 0.24,
+          ms: -0.1,
+          mt: 0,
+          by: 20,
+          aL: 22,
+          aR: 22,
+          spk: 1.5,
+        }
+      : { y: 0, mw: 17, ms: -0.1, mo: 0, px: k > 0.5 ? -0.5 : 0, by: 4, ba: -9, aL: -10, bL: 0, lL: 0, aR: -150, bR: -10 };
+  },
+  giggle: (t) => {
+    if (t > 2.5) return null;
+    return {
+      eL: 0,
+      eR: 0,
+      arc: 1,
+      aR: 142,
+      bR: 40,
+      lR: 4,
+      aL: -150,
+      bL: -12,
+      sq: Math.sin(t * 25) * 0.032,
+      y: Math.sin(t * 25) * 4,
+      rot: 5 + Math.sin(t * 5) * 3,
+      mw: 17,
+      ms: 0.9,
+      mo: 0.15,
+      ch: 2,
+      by: 7,
+      yaw: -0.05,
+    };
+  },
+  karate: (t) => {
+    if (t > 2.9) return null;
+    const k = Math.floor(t / 0.48) % 2;
+    return t < 0.4
+      ? { sq: -0.11, aL: 30, aR: 30, bL: 90, bR: 90, eL: 0.7, eR: 0.7, lid: 14, ms: -0.2 }
+      : {
+          rot: k ? -13 : 13,
+          x: k ? 15 : -15,
+          aR: k ? 12 : 40,
+          bR: k ? 0 : 105,
+          aL: k ? 40 : 12,
+          bL: k ? 105 : 0,
+          yaw: k ? 0.35 : -0.5,
+          sq: t % 0.48 < 0.1 ? 0.08 : 0,
+          eL: 0.76,
+          eR: 0.76,
+          lid: 15,
+          ba: 18,
+          by: -4,
+          mw: 22,
+          ms: -0.1,
+          mo: 0.6,
+          spk: 1.1,
+          step: k ? 14 : -14,
+        };
+  },
+  // Slides back while his feet walk forward.
+  moonwalk: (t) => {
+    if (t > 4) return null;
+    const k = Math.sin((t / 4) * Math.PI * 2);
+    return {
+      x: k * 44,
+      yaw: -0.58,
+      rot: -7,
+      aL: -52 + Math.sin(t * 9) * 26,
+      aR: -52 - Math.sin(t * 9) * 26,
+      step: Math.sin(t * 9) * 15,
+      sq: Math.sin(t * 18) * 0.016,
+      eL: 0.55,
+      eR: 0.55,
+      mw: 27,
+      ms: 0.85,
+      mk: 10,
+      by: 3,
+      bs: 8,
+      tail: Math.sin(t * 9) * 16,
+    };
+  },
+  facepalm: (t) =>
+    t > 2.8
+      ? null
+      : t < 0.3
+        ? { aR: 60, by: -2, mw: 20, ms: -0.3 }
+        : {
+            aR: 104,
+            bR: 62,
+            lR: 46,
+            pitch: -0.1,
+            rot: 6 + (t > 1 && t < 2 ? Math.sin(t * 9) * 5 : 0),
+            eL: 0,
+            eR: 0,
+            arc: -1,
+            mw: 19,
+            ms: -0.55,
+            mo: 0,
+            by: 0,
+            ba: -9,
+            sq: -0.04,
+            aL: -74,
+            yaw: 0.06,
+          },
+  kisses: (t) => {
+    if (t > 2.9) return null;
+    const k = (t % 1.4) / 1.4;
+    return k < 0.38
+      ? { aR: 148, bR: 40, lR: 2, mw: 8, ms: 0, mo: 0.13, mt: 0, eL: 0.4, eR: 0.4, ch: 1.9, pitch: 0.1, yaw: 0.05 }
+      : { aR: 34, bR: -10, lR: 12, mw: 31, ms: 1, mo: 0.4, eR: 0, arc: 1, rot: -6, ch: 1.9, by: 8, yaw: 0.04 };
+  },
+  juggle: (t) => {
+    if (t > 4) return null;
+    const s = Math.sin(t * 9);
+    return {
+      aL: 2 + s * 27,
+      aR: 2 - s * 27,
+      bL: 34,
+      bR: 34,
+      px: Math.sin(t * 4.5) * 0.7,
+      py: -0.75,
+      pitch: 0.13,
+      yaw: -0.05,
+      mw: 25,
+      ms: 0.7,
+      mo: 0.3,
+      by: 12,
+      rot: s * 2.4,
+      step: s * 6,
+    };
+  },
+  stretch: (t) =>
+    t > 2.9
+      ? null
+      : t < 1.35
+        ? {
+            sq: 0.17,
+            y: -11,
+            aL: 78,
+            aR: 78,
+            eL: 0,
+            eR: 0,
+            arc: -1,
+            mw: 19,
+            mo: 0.6,
+            ms: 0,
+            pitch: 0.15,
+            by: 10,
+            rot: Math.sin(t * 4) * 5,
+          }
+        : t < 1.8
+          ? { sq: -0.13, aL: -62, aR: -62, mw: 27, ms: 1, mo: 0, eL: 0, eR: 0, arc: 1 }
+          : { mw: 31, ms: 1, mo: 0.35, by: 7, aL: -10, aR: -10 },
+  dj: (t) => {
+    if (t > 4) return null;
+    const s = Math.sin(t * 8.2);
+    return {
+      aR: 18,
+      bR: 140 + Math.sin(t * 16.4) * 12,
+      aL: -22 + Math.sin(t * 19) * 11,
+      bL: 46,
+      pitch: s * 0.1,
+      y: -Math.abs(s) * 9,
+      rot: s * 5,
+      yaw: -0.16 + s * 0.12,
+      eL: 0.6,
+      eR: 0.6,
+      mw: 31,
+      ms: 0.95,
+      mk: 7,
+      by: 4,
+      bs: 6,
+      step: s * 8,
+    };
+  },
+  headbang: (t) => {
+    if (t > 3.2) return null;
+    const s = Math.sin(t * 13.5);
+    return {
+      pitch: s * 0.33,
+      y: s * 15,
+      sq: s * 0.06,
+      aR: 64,
+      aL: -36,
+      bL: 82,
+      eL: 0,
+      eR: 0,
+      arc: -1,
+      lid: 10,
+      mw: 34,
+      ms: 0.4,
+      mo: 0.9,
+      tg: 0.5,
+      ba: 17,
+      by: -2,
+      crest: s * 32,
+      rot: -4,
+    };
+  },
   hello: (t) => (t > 2.1 ? null : t < 0.45 ? { aL: 20, aR: 30 } : { ...wave(t), mw: 33, mo: 0.55, ms: 0.95 }),
   wave: (t) => (t > 1.9 ? null : t < 0.16 ? { sq: -0.1, aR: -60 } : wave(t)),
   puff: (t) =>
@@ -593,6 +1203,12 @@ export const TRICKS: Readonly<Record<PuppetTrick, (t: number) => Partial<Target>
         },
   roll: (t) => (t > 1.4 ? null : t < 1.1 ? { aL: -84, aR: -84, sq: -0.04, eL: 0, eR: 0 } : { aL: 50, aR: 50 }),
   /** Swimming hard, for the background cameos: seen from the side, tail going, fins back. */
+  /** The same dance while he swims by: turned a little the way he is going, so each hand reaches that much more or less. */
+  noseSwim: (t) => {
+    const p = noseMove(t);
+    const right = (p.aR ?? 0) === NOSE_A;
+    return { ...p, y: 0, yaw: -0.2, tail: Math.sin(t * 13) * 24, lR: right ? NOSE_L + 20 : p.lR, lL: right ? p.lL : NOSE_L - 18 };
+  },
   dart: (t) => ({ yaw: -0.62, tail: Math.sin(t * 13) * 20, aL: -62 + Math.sin(t * 13) * 10, aR: -62 - Math.sin(t * 13) * 10 }),
   /** The cameo where he blows up, drifts like a balloon and lets go (bubblesCameo.css, 'puff'): timed as its parts are. */
   balloon: (t) => {

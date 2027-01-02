@@ -151,6 +151,14 @@
       "widgets": "Ewoo, widget!",
       "crew": "Kpọta ndị otu gị!",
       "days": "Ụbọchị ọ bụla dị mkpa."
+    },
+    "dive": {
+      "surf": "Ịgba ebili",
+      "roundup": "Chịkọta ehi mmiri",
+      "raceCar": "Ụgbọ ọsọ",
+      "djSet": "Egwu DJ",
+      "prideRave": "Oriri Pride",
+      "zombies": "Ọgụ zombie"
     }
   },
   "app": {

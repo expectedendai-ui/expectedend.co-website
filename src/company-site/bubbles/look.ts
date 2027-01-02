@@ -1,8 +1,8 @@
 import type { BubblesMood } from "./moods";
 
 /**
- * Every look Bubbles has in the app: the part of src/lib/bubblesLook.ts there that the drawing needs. The site
- * shows him as he comes, in his classic yellow.
+ * Every look Bubbles has in the app: the part of src/lib/bubblesLook.ts there that the drawing needs (copied
+ * January 2, 2027, with the whole closet). Saving and unlocking stay in the app.
  */
 
 /** Sixteen colours, each a full set of his shades. Sunny is his own yellow, exactly as drawn before. */
@@ -42,6 +42,14 @@ export const BUBBLES_HATS = [
   "pirate",
   "wizard",
   "visor",
+  "chefHat",
+  "gradCap",
+  "propeller",
+  "flowerCrown",
+  "bunnyEars",
+  "santa",
+  "strawHat",
+  "snorkel",
   "king",
   "princess",
 ] as const;
@@ -87,6 +95,16 @@ export const BUBBLES_SPIKES = [
   "bob",
   "braids",
   "longSleek",
+  "locs",
+  "waves",
+  "spaceBuns",
+  "edgar",
+  "durag",
+  "bigCurls",
+  "sleekPony",
+  "blowout",
+  "boxBraids",
+  "halfUp",
 ] as const;
 export type BubblesSpikes = (typeof BUBBLES_SPIKES)[number];
 
@@ -101,6 +119,16 @@ export const BUBBLES_HAIRSTYLES = [
   "bob",
   "braids",
   "longSleek",
+  "locs",
+  "waves",
+  "spaceBuns",
+  "edgar",
+  "durag",
+  "bigCurls",
+  "sleekPony",
+  "blowout",
+  "boxBraids",
+  "halfUp",
 ] as const satisfies readonly BubblesSpikes[];
 
 /** Hair colours: four natural ones, then four for fun. */
@@ -153,6 +181,94 @@ export const BUBBLES_EXTRAS = [
 ] as const;
 export type BubblesExtra = (typeof BUBBLES_EXTRAS)[number];
 
+/** Clothes for his body, one at a time (2 January 2027). */
+export const BUBBLES_OUTFITS = [
+  "hoodie",
+  "jersey",
+  "varsity",
+  "tuxedo",
+  "diver",
+  "astronaut",
+  "hero",
+  "raincoat",
+  "hawaiian",
+  "puffer",
+  "pajamas",
+  "karate",
+  "overalls",
+  "chef",
+  "football",
+  "champ",
+  "business",
+  "businessLady",
+  "cowboy",
+] as const;
+export type BubblesOutfit = (typeof BUBBLES_OUTFITS)[number];
+/** Worn over the clothes (the Clothes tab), and the newer extras (the Extras tab). Any number at once, but see BUBBLES_SPOTS. */
+export const BUBBLES_CLOTHES = [
+  "gloves",
+  "sneakers",
+  "medal",
+  "starGlasses",
+  "lei",
+  "watch",
+  "twoWatches",
+  "goldChains",
+  "tutu",
+] as const;
+export const BUBBLES_ADDONS = [
+  "wings",
+  "jetpack",
+  "bubbleGum",
+  "shrimpPal",
+  "eyeBlack",
+  "whistle",
+  "swimGoggles",
+  "glam",
+  "eyePatches",
+  "rollers",
+] as const;
+export const BUBBLES_WEAR = [...BUBBLES_CLOTHES, ...BUBBLES_ADDONS] as const;
+export type BubblesWear = (typeof BUBBLES_WEAR)[number];
+/** Held in his fin, one at a time. */
+export const BUBBLES_GEAR = [
+  "basketball",
+  "football",
+  "soccerBall",
+  "volleyball",
+  "baseballBat",
+  "tennisRacket",
+  "pickleballPaddle",
+  "golfClub",
+  "hockeyStick",
+  "lacrosseStick",
+  "cricketBat",
+  "dumbbell",
+  "raceFlag",
+  "sword",
+  "microphone",
+  "cash",
+  "remote",
+  "lipstick",
+  "mascara",
+] as const;
+export type BubblesGear = (typeof BUBBLES_GEAR)[number];
+/** The paint on his car, jet, plane and board. Red when none is picked. */
+export const BUBBLES_PAINTS = {
+  red: "#e5293f",
+  orange: "#ff7a1a",
+  yellow: "#ffc91f",
+  green: "#22b35c",
+  teal: "#14b8c4",
+  blue: "#2468e5",
+  purple: "#8e2bd9",
+  pink: "#ff4fa0",
+  white: "#f4f6fa",
+  black: "#1d2230",
+} as const;
+export type BubblesPaint = keyof typeof BUBBLES_PAINTS;
+export const BUBBLES_PAINT_NAMES = Object.keys(BUBBLES_PAINTS) as BubblesPaint[];
+
 export type BubblesExtras = Record<BubblesExtra, boolean> & { finColor: BubblesFinColor | null };
 
 export type BubblesLook = {
@@ -163,14 +279,18 @@ export type BubblesLook = {
   extras: BubblesExtras;
   /** Null or missing: the hair colour he always had. */
   hairColor?: BubblesHairColor | null;
+  /** These four are missing when there is nothing on. `wear` keeps the order of BUBBLES_WEAR. */
+  outfit?: BubblesOutfit | null;
+  gear?: BubblesGear | null;
+  wear?: readonly BubblesWear[];
+  paint?: BubblesPaint | null;
 };
 
+/** Classic Bubbles: yellow, no hat, his own face and spikes, nothing extra. Drawn exactly as he always was. */
 const NO_EXTRAS = Object.freeze(Object.fromEntries(BUBBLES_EXTRAS.map((extra) => [extra, false]))) as Record<
   BubblesExtra,
   boolean
 >;
-
-/** Classic Bubbles: yellow, no hat, his own face and spikes, nothing extra. Drawn exactly as he always was. */
 export const CLASSIC_LOOK: BubblesLook = Object.freeze({
   color: "sunny",
   hat: "none",

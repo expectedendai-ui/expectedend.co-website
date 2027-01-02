@@ -89,7 +89,7 @@ const STARS: readonly (readonly [number, number, number])[] = [
 ];
 
 /** What is behind him. */
-export function behind(scene: BubblesScene, t: number, url: string): Node[] {
+export function behind(scene: BubblesScene, _act: Act, t: number, url: string): Node[] {
   if (scene === "bedtime") {
     return [
       g({ class: "bubbles__room" }, [

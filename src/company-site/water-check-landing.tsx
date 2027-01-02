@@ -1,11 +1,14 @@
 import * as React from "react";
 import { Trans, useTranslation } from "react-i18next";
+import type { Across } from "./bubbles/puppet/moves";
 import { WATER_CHECK_APP_STORE_URL } from "./content";
-import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
+import { BubblesAcross } from "./water-check-across";
+import { Bubbles, type BubblesTrick, useMotionWanted } from "./water-check-bubbles";
+import { WaterDive } from "./water-check-dive";
 import "./water-check-landing.css";
-import { BubblesShow } from "./water-check-show";
 import { WaterSunbeams } from "./water-check-sunbeams";
 import { WaterSwimmer } from "./water-check-swimmer";
+import { useWaterMotion, WaterSeam } from "./water-check-waves";
 
 type Props = { onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void };
 
@@ -48,7 +51,10 @@ const Check = () => (
   </svg>
 );
 
-const TRICKS: BubblesTrick[] = ["puff", "spin", "flip", "wave", "cheer"];
+const TRICKS: BubblesTrick[] = ["puff", "flex", "noseDance", "spin", "moonwalk", "cheer"];
+/** How he comes across the hero: surfing in first, then one more now and then while the reader is still up here. */
+const CROSSINGS: readonly Across[] = ["surf", "jet", "soccer", "noseSwim", "horse", "plane"];
+const CROSSING_GAP_MS = 15_000;
 const FREE_ITEMS = ["number", "log", "barcode", "guide", "widgets", "crew"] as const;
 const FOREVER_ITEMS = ["widgets", "bars", "journal", "summaries", "crews", "later"] as const;
 const FAQ = ["medical", "phone", "audience", "deleteAccount"] as const;
@@ -72,18 +78,46 @@ export function WaterCheckLanding({ onNavigate }: Props) {
   const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "swim", key: 0 });
   const next = () => setTrick((current) => ({ trick: TRICKS[current.key % TRICKS.length], key: current.key + 1 }));
 
-  // He says hello once the page has settled.
-  React.useEffect(() => {
-    const timer = window.setTimeout(() => setTrick((current) => ({ trick: "puff", key: current.key + 1 })), 900);
-    return () => window.clearTimeout(timer);
+  const moving = useMotionWanted();
+  const page = React.useRef<HTMLDivElement>(null);
+  const hero = React.useRef<HTMLElement>(null);
+  useWaterMotion(page);
+
+  // He surfs in when the page opens, then lands by the phone with a puff. While he crosses, his place there is empty.
+  const [crossing, setCrossing] = React.useState<{ kind: Across; key: number } | null>(null);
+  const crossed = React.useRef(0);
+  const cross = React.useCallback(() => {
+    if (document.hidden || (hero.current?.getBoundingClientRect().bottom ?? 0) < window.innerHeight * 0.45) return;
+    const key = crossed.current;
+    crossed.current += 1;
+    setCrossing({ kind: CROSSINGS[key % CROSSINGS.length], key });
   }, []);
+  const landed = React.useCallback(() => {
+    setCrossing(null);
+    setTrick((current) => ({ trick: "puff", key: current.key + 1 }));
+  }, []);
+  React.useEffect(() => {
+    if (!moving) return;
+    const first = window.setTimeout(cross, 450);
+    return () => window.clearTimeout(first);
+  }, [moving, cross]);
+  React.useEffect(() => {
+    if (!moving || crossing) return;
+    const timer = window.setInterval(cross, CROSSING_GAP_MS);
+    return () => window.clearInterval(timer);
+  }, [moving, crossing, cross]);
 
   return (
-    <div className="waterLanding">
+    <div className="waterLanding" ref={page}>
       <WaterSwimmer />
       <main>
-        <header className="wcs-hero">
+        <header className="wcs-hero" ref={hero}>
           <WaterSunbeams />
+          {crossing && (
+            <div className="wcs-hero-cross" aria-hidden="true">
+              <BubblesAcross key={crossing.key} kind={crossing.kind} onDone={landed} />
+            </div>
+          )}
           <div className="wrap">
             <div className="wcs-hero-copy">
               <p className="wcs-brand">
@@ -150,7 +184,13 @@ export function WaterCheckLanding({ onNavigate }: Props) {
             </div>
             <div className="wcs-stage">
               <Phone screen="today" alt={t("landing.hero.todayAlt")} />
-              <button type="button" className="wcs-hero-fish" onClick={next} aria-label={t("landing.hero.bubblesLabel")}>
+              <button
+                type="button"
+                className="wcs-hero-fish"
+                data-away={crossing ? "true" : undefined}
+                onClick={next}
+                aria-label={t("landing.hero.bubblesLabel")}
+              >
                 <Bubbles trick={trick.trick} trickKey={trick.key} size={150} />
                 <span className="wcs-say" aria-hidden="true">
                   {t("landing.hero.bubblesSay")}
@@ -158,6 +198,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               </button>
             </div>
           </div>
+          <WaterSeam into="pacific" />
         </header>
 
         <section className="wcs-band wcs-band--pacific" id="number">
@@ -178,9 +219,10 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               </a>
             </div>
           </div>
+          <WaterSeam into="deep" />
         </section>
 
-        {FEATURES.map(({ id, tone, screen }) => (
+        {FEATURES.map(({ id, tone, screen }, index) => (
           <section key={id} className={`wcs-band wcs-band--${tone}`} id={id}>
             <div className="wrap">
               {id === "workout" && <span className="wcs-tag">{t("landing.workout.tag")}</span>}
@@ -197,16 +239,11 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               {id === "scan" && <p className="wcs-small">{t("landing.scan.fine")}</p>}
               <Phone screen={screen} alt={t(`landing.${id}.alt`)} />
             </div>
+            <WaterSeam into={FEATURES[index + 1]?.tone ?? "sea"} />
           </section>
         ))}
 
-        <section className="wcs-band wcs-band--aqua" id="bubbles">
-          <div className="wrap">
-            <h2>{t("landing.bubbles.title")}</h2>
-            <p>{t("landing.bubbles.p1")}</p>
-            <BubblesShow label={t("landing.hero.bubblesLabel")} />
-          </div>
-        </section>
+        <WaterDive />
 
         <section className="wcs-band wcs-band--paper" id="pricing">
           <div className="wrap">
@@ -253,6 +290,7 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               ))}
             </div>
           </div>
+          <WaterSeam into="foot" />
         </section>
       </main>
 
