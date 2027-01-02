@@ -1,0 +1,158 @@
+/* Running: a running shoe kicked up mid-stride, a stopwatch sticker and the road under a sunrise sky. */
+.sk-run {
+  --bg:
+    radial-gradient(circle 1.6px, var(--dot) 0 90%, transparent 100%) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* The big sticker with its white die-cut edge, and what is drawn on it. */
+.sk-run::before {
+  content: "";
+  z-index: -1;
+  display: block;
+  right: 4px;
+  top: 2px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-10deg);
+  background: var(--outline);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.6 17.4C0.63 16.7 2.13 14.47 2.2 13.4C2.27 12.33 2.6 11.53 3 11C3.4 10.47 4.03 10.17 4.6 10.2C5.17 10.23 5.83 11.17 6.4 11.2C6.97 11.23 7.5 10.83 8 10.4C8.5 9.97 8.87 8.87 9.4 8.6C9.93 8.33 10.67 8.57 11.2 8.8C11.73 9.03 11.87 9.53 12.6 10C13.33 10.47 14.57 11.13 15.6 11.6C16.63 12.07 17.83 12.43 18.8 12.8C19.77 13.17 20.7 13.37 21.4 13.8C22.1 14.23 22.8 14.9 23 15.4C23.2 15.9 24.1 16.43 22.6 16.8C21.1 17.17 17.33 17.5 14 17.6C10.67 17.7 4.57 18.1 2.6 17.4ZM1.8 18.4C1.6 17.83 1.5 17 2.2 16.8C2.9 16.6 4.37 17.07 6 17.2C7.63 17.33 10.07 17.6 12 17.6C13.93 17.6 16.03 17.5 17.6 17.2C19.17 16.9 20.43 16.07 21.4 15.8C22.37 15.53 23.13 15.3 23.4 15.6C23.67 15.9 23.4 16.97 23 17.6C22.6 18.23 22.17 18.97 21 19.4C19.83 19.83 18.17 20.03 16 20.2C13.83 20.37 10.1 20.4 8 20.4C5.9 20.4 4.43 20.53 3.4 20.2C2.37 19.87 2 18.97 1.8 18.4ZM2.5 10.98L1.3 8.78L2.7 8.02L3.9 10.22ZM4 10.6A0.8 0.8 0 1 1 2.4 10.6A0.8 0.8 0 1 1 4 10.6ZM2.8 8.4A0.8 0.8 0 1 1 1.2 8.4A0.8 0.8 0 1 1 2.8 8.4Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.6 17.4C0.63 16.7 2.13 14.47 2.2 13.4C2.27 12.33 2.6 11.53 3 11C3.4 10.47 4.03 10.17 4.6 10.2C5.17 10.23 5.83 11.17 6.4 11.2C6.97 11.23 7.5 10.83 8 10.4C8.5 9.97 8.87 8.87 9.4 8.6C9.93 8.33 10.67 8.57 11.2 8.8C11.73 9.03 11.87 9.53 12.6 10C13.33 10.47 14.57 11.13 15.6 11.6C16.63 12.07 17.83 12.43 18.8 12.8C19.77 13.17 20.7 13.37 21.4 13.8C22.1 14.23 22.8 14.9 23 15.4C23.2 15.9 24.1 16.43 22.6 16.8C21.1 17.17 17.33 17.5 14 17.6C10.67 17.7 4.57 18.1 2.6 17.4ZM1.8 18.4C1.6 17.83 1.5 17 2.2 16.8C2.9 16.6 4.37 17.07 6 17.2C7.63 17.33 10.07 17.6 12 17.6C13.93 17.6 16.03 17.5 17.6 17.2C19.17 16.9 20.43 16.07 21.4 15.8C22.37 15.53 23.13 15.3 23.4 15.6C23.67 15.9 23.4 16.97 23 17.6C22.6 18.23 22.17 18.97 21 19.4C19.83 19.83 18.17 20.03 16 20.2C13.83 20.37 10.1 20.4 8 20.4C5.9 20.4 4.43 20.53 3.4 20.2C2.37 19.87 2 18.97 1.8 18.4ZM2.5 10.98L1.3 8.78L2.7 8.02L3.9 10.22ZM4 10.6A0.8 0.8 0 1 1 2.4 10.6A0.8 0.8 0 1 1 4 10.6ZM2.8 8.4A0.8 0.8 0 1 1 1.2 8.4A0.8 0.8 0 1 1 2.8 8.4Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.a {
+  display: block;
+  right: 4px;
+  top: 2px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-10deg);
+  background: var(--fill);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.6 17.4C0.63 16.7 2.13 14.47 2.2 13.4C2.27 12.33 2.6 11.53 3 11C3.4 10.47 4.03 10.17 4.6 10.2C5.17 10.23 5.83 11.17 6.4 11.2C6.97 11.23 7.5 10.83 8 10.4C8.5 9.97 8.87 8.87 9.4 8.6C9.93 8.33 10.67 8.57 11.2 8.8C11.73 9.03 11.87 9.53 12.6 10C13.33 10.47 14.57 11.13 15.6 11.6C16.63 12.07 17.83 12.43 18.8 12.8C19.77 13.17 20.7 13.37 21.4 13.8C22.1 14.23 22.8 14.9 23 15.4C23.2 15.9 24.1 16.43 22.6 16.8C21.1 17.17 17.33 17.5 14 17.6C10.67 17.7 4.57 18.1 2.6 17.4ZM1.8 18.4C1.6 17.83 1.5 17 2.2 16.8C2.9 16.6 4.37 17.07 6 17.2C7.63 17.33 10.07 17.6 12 17.6C13.93 17.6 16.03 17.5 17.6 17.2C19.17 16.9 20.43 16.07 21.4 15.8C22.37 15.53 23.13 15.3 23.4 15.6C23.67 15.9 23.4 16.97 23 17.6C22.6 18.23 22.17 18.97 21 19.4C19.83 19.83 18.17 20.03 16 20.2C13.83 20.37 10.1 20.4 8 20.4C5.9 20.4 4.43 20.53 3.4 20.2C2.37 19.87 2 18.97 1.8 18.4ZM2.5 10.98L1.3 8.78L2.7 8.02L3.9 10.22ZM4 10.6A0.8 0.8 0 1 1 2.4 10.6A0.8 0.8 0 1 1 4 10.6ZM2.8 8.4A0.8 0.8 0 1 1 1.2 8.4A0.8 0.8 0 1 1 2.8 8.4Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.6 17.4C0.63 16.7 2.13 14.47 2.2 13.4C2.27 12.33 2.6 11.53 3 11C3.4 10.47 4.03 10.17 4.6 10.2C5.17 10.23 5.83 11.17 6.4 11.2C6.97 11.23 7.5 10.83 8 10.4C8.5 9.97 8.87 8.87 9.4 8.6C9.93 8.33 10.67 8.57 11.2 8.8C11.73 9.03 11.87 9.53 12.6 10C13.33 10.47 14.57 11.13 15.6 11.6C16.63 12.07 17.83 12.43 18.8 12.8C19.77 13.17 20.7 13.37 21.4 13.8C22.1 14.23 22.8 14.9 23 15.4C23.2 15.9 24.1 16.43 22.6 16.8C21.1 17.17 17.33 17.5 14 17.6C10.67 17.7 4.57 18.1 2.6 17.4ZM1.8 18.4C1.6 17.83 1.5 17 2.2 16.8C2.9 16.6 4.37 17.07 6 17.2C7.63 17.33 10.07 17.6 12 17.6C13.93 17.6 16.03 17.5 17.6 17.2C19.17 16.9 20.43 16.07 21.4 15.8C22.37 15.53 23.13 15.3 23.4 15.6C23.67 15.9 23.4 16.97 23 17.6C22.6 18.23 22.17 18.97 21 19.4C19.83 19.83 18.17 20.03 16 20.2C13.83 20.37 10.1 20.4 8 20.4C5.9 20.4 4.43 20.53 3.4 20.2C2.37 19.87 2 18.97 1.8 18.4ZM2.5 10.98L1.3 8.78L2.7 8.02L3.9 10.22ZM4 10.6A0.8 0.8 0 1 1 2.4 10.6A0.8 0.8 0 1 1 4 10.6ZM2.8 8.4A0.8 0.8 0 1 1 1.2 8.4A0.8 0.8 0 1 1 2.8 8.4Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--small);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.4 18.6C2.27 18.27 2.2 17.72 2.8 17.6C3.4 17.48 4.47 17.78 6 17.9C7.53 18.02 10.07 18.3 12 18.3C13.93 18.3 16.07 18.18 17.6 17.9C19.13 17.62 20.37 16.82 21.2 16.6C22.03 16.38 22.43 16.42 22.6 16.6C22.77 16.78 22.53 17.3 22.2 17.7C21.87 18.1 21.63 18.68 20.6 19C19.57 19.32 18.1 19.47 16 19.6C13.9 19.73 10.07 19.8 8 19.8C5.93 19.8 4.53 19.8 3.6 19.6C2.67 19.4 2.53 18.93 2.4 18.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2.4 18.6C2.27 18.27 2.2 17.72 2.8 17.6C3.4 17.48 4.47 17.78 6 17.9C7.53 18.02 10.07 18.3 12 18.3C13.93 18.3 16.07 18.18 17.6 17.9C19.13 17.62 20.37 16.82 21.2 16.6C22.03 16.38 22.43 16.42 22.6 16.6C22.77 16.78 22.53 17.3 22.2 17.7C21.87 18.1 21.63 18.68 20.6 19C19.57 19.32 18.1 19.47 16 19.6C13.9 19.73 10.07 19.8 8 19.8C5.93 19.8 4.53 19.8 3.6 19.6C2.67 19.4 2.53 18.93 2.4 18.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--speed);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M6.11 15.13L10.31 12.53L10.89 13.47L6.69 16.07ZM10.55 12.45L14.55 12.05L14.65 13.15L10.65 13.55ZM6.95 15.6A0.55 0.55 0 1 1 5.85 15.6A0.55 0.55 0 1 1 6.95 15.6ZM11.15 13A0.55 0.55 0 1 1 10.05 13A0.55 0.55 0 1 1 11.15 13ZM15.15 12.6A0.55 0.55 0 1 1 14.05 12.6A0.55 0.55 0 1 1 15.15 12.6ZM8.37 15.7L12.37 13.9L12.83 14.9L8.83 16.7ZM12.55 13.85L16.95 13.45L17.05 14.55L12.65 14.95ZM9.15 16.2A0.55 0.55 0 1 1 8.05 16.2A0.55 0.55 0 1 1 9.15 16.2ZM13.15 14.4A0.55 0.55 0 1 1 12.05 14.4A0.55 0.55 0 1 1 13.15 14.4ZM17.55 14A0.55 0.55 0 1 1 16.45 14A0.55 0.55 0 1 1 17.55 14ZM10.88 9.52L12.08 10.72L11.52 11.28L10.32 10.08ZM11 9.8A0.4 0.4 0 1 1 10.2 9.8A0.4 0.4 0 1 1 11 9.8ZM12.2 11A0.4 0.4 0 1 1 11.4 11A0.4 0.4 0 1 1 12.2 11ZM12.88 10.52L14.08 11.72L13.52 12.28L12.32 11.08ZM13 10.8A0.4 0.4 0 1 1 12.2 10.8A0.4 0.4 0 1 1 13 10.8ZM14.2 12A0.4 0.4 0 1 1 13.4 12A0.4 0.4 0 1 1 14.2 12Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M6.11 15.13L10.31 12.53L10.89 13.47L6.69 16.07ZM10.55 12.45L14.55 12.05L14.65 13.15L10.65 13.55ZM6.95 15.6A0.55 0.55 0 1 1 5.85 15.6A0.55 0.55 0 1 1 6.95 15.6ZM11.15 13A0.55 0.55 0 1 1 10.05 13A0.55 0.55 0 1 1 11.15 13ZM15.15 12.6A0.55 0.55 0 1 1 14.05 12.6A0.55 0.55 0 1 1 15.15 12.6ZM8.37 15.7L12.37 13.9L12.83 14.9L8.83 16.7ZM12.55 13.85L16.95 13.45L17.05 14.55L12.65 14.95ZM9.15 16.2A0.55 0.55 0 1 1 8.05 16.2A0.55 0.55 0 1 1 9.15 16.2ZM13.15 14.4A0.55 0.55 0 1 1 12.05 14.4A0.55 0.55 0 1 1 13.15 14.4ZM17.55 14A0.55 0.55 0 1 1 16.45 14A0.55 0.55 0 1 1 17.55 14ZM10.88 9.52L12.08 10.72L11.52 11.28L10.32 10.08ZM11 9.8A0.4 0.4 0 1 1 10.2 9.8A0.4 0.4 0 1 1 11 9.8ZM12.2 11A0.4 0.4 0 1 1 11.4 11A0.4 0.4 0 1 1 12.2 11ZM12.88 10.52L14.08 11.72L13.52 12.28L12.32 11.08ZM13 10.8A0.4 0.4 0 1 1 12.2 10.8A0.4 0.4 0 1 1 13 10.8ZM14.2 12A0.4 0.4 0 1 1 13.4 12A0.4 0.4 0 1 1 14.2 12Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+/* The small sticker on the left, halfway down. */
+.sk-run::after {
+  content: "";
+  z-index: -1;
+  display: block;
+  left: 9px;
+  top: 50%;
+  margin-top: -11px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(-8deg);
+  background: var(--outline);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M20.4 14A8.4 8.4 0 1 1 3.6 14A8.4 8.4 0 1 1 20.4 14ZM10.4 2.6L13.6 2.6L13.6 6.4L10.4 6.4ZM17.42 6.82L19.02 5.22L20.58 6.78L18.98 8.38ZM19.3 7.6A1.1 1.1 0 1 1 17.1 7.6A1.1 1.1 0 1 1 19.3 7.6ZM20.9 6A1.1 1.1 0 1 1 18.7 6A1.1 1.1 0 1 1 20.9 6Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M20.4 14A8.4 8.4 0 1 1 3.6 14A8.4 8.4 0 1 1 20.4 14ZM10.4 2.6L13.6 2.6L13.6 6.4L10.4 6.4ZM17.42 6.82L19.02 5.22L20.58 6.78L18.98 8.38ZM19.3 7.6A1.1 1.1 0 1 1 17.1 7.6A1.1 1.1 0 1 1 19.3 7.6ZM20.9 6A1.1 1.1 0 1 1 18.7 6A1.1 1.1 0 1 1 20.9 6Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.b {
+  display: block;
+  left: 9px;
+  top: 50%;
+  margin-top: -11px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(-8deg);
+  background: var(--small);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M20.4 14A8.4 8.4 0 1 1 3.6 14A8.4 8.4 0 1 1 20.4 14ZM10.4 2.6L13.6 2.6L13.6 6.4L10.4 6.4ZM17.42 6.82L19.02 5.22L20.58 6.78L18.98 8.38ZM19.3 7.6A1.1 1.1 0 1 1 17.1 7.6A1.1 1.1 0 1 1 19.3 7.6ZM20.9 6A1.1 1.1 0 1 1 18.7 6A1.1 1.1 0 1 1 20.9 6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M20.4 14A8.4 8.4 0 1 1 3.6 14A8.4 8.4 0 1 1 20.4 14ZM10.4 2.6L13.6 2.6L13.6 6.4L10.4 6.4ZM17.42 6.82L19.02 5.22L20.58 6.78L18.98 8.38ZM19.3 7.6A1.1 1.1 0 1 1 17.1 7.6A1.1 1.1 0 1 1 19.3 7.6ZM20.9 6A1.1 1.1 0 1 1 18.7 6A1.1 1.1 0 1 1 20.9 6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--face);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.3 14A6.3 6.3 0 1 1 5.7 14A6.3 6.3 0 1 1 18.3 14Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.3 14A6.3 6.3 0 1 1 5.7 14A6.3 6.3 0 1 1 18.3 14Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run .wg__deco.b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M11.25 14L11.25 9.6L12.75 9.6L12.75 14ZM12.75 14A0.75 0.75 0 1 1 11.25 14A0.75 0.75 0 1 1 12.75 14ZM12.75 9.6A0.75 0.75 0 1 1 11.25 9.6A0.75 0.75 0 1 1 12.75 9.6ZM12.37 13.35L15.57 15.15L14.83 16.45L11.63 14.65ZM12.75 14A0.75 0.75 0 1 1 11.25 14A0.75 0.75 0 1 1 12.75 14ZM15.95 15.8A0.75 0.75 0 1 1 14.45 15.8A0.75 0.75 0 1 1 15.95 15.8ZM13.2 14A1.2 1.2 0 1 1 10.8 14A1.2 1.2 0 1 1 13.2 14Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M11.25 14L11.25 9.6L12.75 9.6L12.75 14ZM12.75 14A0.75 0.75 0 1 1 11.25 14A0.75 0.75 0 1 1 12.75 14ZM12.75 9.6A0.75 0.75 0 1 1 11.25 9.6A0.75 0.75 0 1 1 12.75 9.6ZM12.37 13.35L15.57 15.15L14.83 16.45L11.63 14.65ZM12.75 14A0.75 0.75 0 1 1 11.25 14A0.75 0.75 0 1 1 12.75 14ZM15.95 15.8A0.75 0.75 0 1 1 14.45 15.8A0.75 0.75 0 1 1 15.95 15.8ZM13.2 14A1.2 1.2 0 1 1 10.8 14A1.2 1.2 0 1 1 13.2 14Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+/* The ground along the bottom edge. */
+.sk-run .wg__panel {
+  display: block;
+  inset: auto 0 0 0;
+  height: 36px;
+  z-index: -1;
+  background: var(--ground);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V17H100V30ZM5 22.5V25H17V22.5ZM29 22.5V25H41V22.5ZM53 22.5V25H65V22.5ZM77 22.5V25H89V22.5Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V17H100V30ZM5 22.5V25H17V22.5ZM29 22.5V25H41V22.5ZM53 22.5V25H65V22.5ZM77 22.5V25H89V22.5Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-run.wg--large::after,
+.sk-run.wg--large .wg__deco.b {
+  top: 89px;
+  margin-top: 0;
+}
+/* It only sits beside a ring or the buddy, where there is room: on the faces full of figures it steps aside. */
+.sk-run:not(.lay-buddy):not(.lay-progress.shp-ring)::after,
+.sk-run:not(.lay-buddy):not(.lay-progress.shp-ring) .wg__deco.b {
+  display: none;
+}
+.sk-run .wg__meta {
+  margin-right: 68px;
+}
+.sk-run .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

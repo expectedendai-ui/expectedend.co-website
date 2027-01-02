@@ -1,0 +1,109 @@
+/* Hockey: the rink's blue lines and red line, the faceoff circle and the crease, and a puck in the corner. */
+.sk-hockey {
+  --bg: radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 5px 5px, linear-gradient(135deg, var(--bg1), var(--bg2));
+  --font: "DM Sans", sans-serif;
+  --num-font: "Bebas Neue", "Arial Narrow", sans-serif;
+  --ring-w: 10;
+  --ring-cap: butt;
+  --ring-size: 80px;
+  --bar-r: 0px;
+  --bar-h: 10px;
+}
+/* The two blue lines and the red centre line. */
+.sk-hockey::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--blueLine), var(--blueLine)) 0 30px / 100% 4px no-repeat,
+    linear-gradient(var(--blueLine), var(--blueLine)) 0 calc(100% - 40px) / 100% 4px no-repeat,
+    linear-gradient(var(--redLine), var(--redLine)) 0 50% / 100% 3px no-repeat;
+}
+/* The centre faceoff circle. */
+.sk-hockey::after {
+  content: "";
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border: 2px solid var(--redLine);
+  border-radius: 50%;
+}
+/* The crease, rising from the bottom edge. Border-box, as the showroom drew it. */
+.sk-hockey .wg__deco.a {
+  display: block;
+  box-sizing: border-box;
+  left: 50%;
+  bottom: 0;
+  width: 74px;
+  height: 34px;
+  margin-left: -37px;
+  border-radius: 74px 74px 0 0;
+  background: var(--crease);
+  border: 2px solid var(--redLine);
+  border-bottom: 0;
+}
+/* The puck: its rubber with the top face lit, then the ring on the top face, as masked layers so every colour stays a variable. */
+.sk-hockey .wg__deco.b {
+  display: block;
+  right: 11px;
+  top: 11px;
+  width: 30px;
+  height: 26px;
+  filter: drop-shadow(0 2px 2px var(--puckShadow)) drop-shadow(0 0 1px var(--puckGlow));
+}
+.sk-hockey .wg__deco.b::before,
+.sk-hockey .wg__deco.b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.sk-hockey .wg__deco.b::before {
+  background: radial-gradient(11.44px 4.68px at 50% 40%, var(--puckTop) 97%, var(--puck) 100%);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='62' rx='44' ry='18'/%3E%3Crect x='6' y='40' width='88' height='22'/%3E%3Cellipse cx='50' cy='40' rx='44' ry='18'/%3E%3C/svg%3E");
+}
+.sk-hockey .wg__deco.b::after {
+  background: var(--puckRing);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='40' rx='30' ry='11' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+}
+.sk-hockey .wg__meta {
+  margin-right: 36px;
+}
+.sk-hockey .wg__label {
+  background: var(--accent);
+  color: var(--chipInk);
+  padding: 3px 7px;
+  border-radius: 3px;
+}
+.sk-hockey .wg__pct {
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: 0.02em;
+}
+.sk-hockey .wg__pct--xl {
+  font-size: 46px;
+}
+.sk-hockey .wg__amount {
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: 0.02em;
+}
+.sk-hockey .wg__amount--xl {
+  font-size: 56px;
+}
+.sk-hockey .wg__amount--lg {
+  font-size: 38px;
+}
+.sk-hockey .wg__row b {
+  font-size: 18px;
+  font-weight: 400;
+}
+.sk-hockey .wg__chip {
+  background: var(--accent);
+  color: var(--chipInk);
+  border-radius: 4px;
+}

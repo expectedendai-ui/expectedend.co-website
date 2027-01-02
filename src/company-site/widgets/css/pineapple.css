@@ -1,0 +1,55 @@
+/* Pineapple: golden with its criss-cross skin, the spiky crown in the corner. */
+.sk-pineapple {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* The skin: two sets of 1.5px diagonals every 18px, crossing into diamonds. */
+.sk-pineapple::before {
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, var(--hatch) 0 1.5px, transparent 1.5px 18px),
+    repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 18px);
+}
+/* The crown: an eight-point star of long leaves centred 14px in from the corner. */
+.sk-pineapple .wg__deco.a {
+  display: block;
+  right: -18px;
+  top: -18px;
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(circle, var(--leafDark) 0 7px, var(--leaf) 7.5px);
+  clip-path: polygon(
+    50% 0%,
+    56.5% 34.3%,
+    85.4% 14.6%,
+    65.7% 43.5%,
+    100% 50%,
+    65.7% 56.5%,
+    85.4% 85.4%,
+    56.5% 65.7%,
+    50% 100%,
+    43.5% 65.7%,
+    14.6% 85.4%,
+    34.3% 56.5%,
+    0% 50%,
+    34.3% 43.5%,
+    14.6% 14.6%,
+    43.5% 34.3%
+  );
+}
+.sk-pineapple .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-pineapple .wg__meta {
+  margin-right: 36px;
+}
+.sk-pineapple .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

@@ -1,0 +1,65 @@
+/* Y2K: chrome, gloss and sparkle. */
+.sk-y2k {
+  --bg: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  --font: "DM Sans", sans-serif;
+  --num-font: Rubik, "Arial Black", sans-serif;
+  --ring-w: 12;
+  --ring-size: 86px;
+}
+/* The grid, then the gloss blooming from the top left corner. */
+.sk-y2k::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 21px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 21px);
+}
+.sk-y2k::after {
+  content: "";
+  z-index: -1;
+  left: -20%;
+  top: -35%;
+  width: 90%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--gloss), transparent);
+}
+/* Two four-point sparkles in the top right corner. */
+.sk-y2k .wg__deco {
+  display: block;
+  background: var(--sparkle);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.sk-y2k .wg__deco.a {
+  right: 13px;
+  top: 11px;
+  width: 20px;
+  height: 20px;
+}
+.sk-y2k .wg__deco.b {
+  right: 37px;
+  top: 29px;
+  width: 10px;
+  height: 10px;
+}
+.sk-y2k .wg__pct,
+.sk-y2k .wg__amount {
+  font-style: italic;
+  font-weight: 900;
+  color: var(--numInk);
+  text-shadow:
+    -1.5px 0 var(--outline),
+    1.5px 0 var(--outline),
+    0 -1.5px var(--outline),
+    0 1.5px var(--outline),
+    3px 3px 0 var(--numShadow);
+}
+.sk-y2k .wg__ring svg {
+  filter: drop-shadow(0 2px 5px var(--glow));
+}
+.sk-y2k .wg__chip {
+  background: linear-gradient(var(--chipTop), var(--chipBottom));
+  color: var(--numInk);
+  border: 1.5px solid var(--chipBorder);
+}

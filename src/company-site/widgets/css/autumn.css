@@ -1,0 +1,63 @@
+/* Autumn: falling leaves on warm flannel. */
+.sk-autumn {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Fraunces, Georgia, serif;
+  --ring-w: 10;
+  --ring-size: 84px;
+  --bar-h: 10px;
+}
+/* The flannel: two crossed sets of soft bands, darker where they meet. */
+.sk-autumn::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, var(--plaid) 0 10px, transparent 10px 26px),
+    repeating-linear-gradient(90deg, var(--plaid) 0 10px, transparent 10px 26px);
+}
+/* Leaves: a square with two opposite corners rounded right round, so it comes to a point at the other two. */
+.sk-autumn::after {
+  content: "";
+  z-index: -1;
+  right: 12px;
+  bottom: 44px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 100% 0 100%;
+  background: var(--leaf3);
+  transform: rotate(60deg);
+}
+.sk-autumn .wg__deco {
+  display: block;
+  border-radius: 0 100% 0 100%;
+}
+.sk-autumn .wg__deco.a {
+  right: 12px;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  background: var(--leaf1);
+  transform: rotate(18deg);
+}
+.sk-autumn .wg__deco.b {
+  right: 34px;
+  top: 27px;
+  width: 13px;
+  height: 13px;
+  background: var(--leaf2);
+  transform: rotate(-30deg);
+}
+.sk-autumn .wg__meta {
+  margin-right: 28px;
+}
+.sk-autumn .wg__pct {
+  font-weight: 600;
+  font-size: 22px;
+}
+.sk-autumn .wg__amount {
+  font-weight: 600;
+}
+.sk-autumn .wg__chip {
+  background: var(--leaf1);
+  color: var(--chipInk);
+}

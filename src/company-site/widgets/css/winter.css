@@ -1,0 +1,64 @@
+/* Winter: falling snow, a soft snowbank along the bottom, and a snowflake in the corner. */
+.sk-winter {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 70%, var(--bg3) 100%);
+  --font: Manrope, "DM Sans", sans-serif;
+  --ring-w: 9;
+  --ring-size: 84px;
+}
+/* Falling snow: two offset grids of soft flakes. */
+.sk-winter::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(var(--flake) 0 1.6px, transparent 2.2px) 8px 12px / 38px 44px,
+    radial-gradient(var(--flake) 0 1px, transparent 1.6px) 26px 30px / 30px 36px;
+}
+/* The snowbank: three drifts rising out of the bottom edge. */
+.sk-winter::after {
+  content: "";
+  z-index: -1;
+  left: -6%;
+  right: -6%;
+  bottom: -10px;
+  height: 36px;
+  background:
+    radial-gradient(circle at 20% 150%, var(--snow) 0 44px, transparent 45px),
+    radial-gradient(circle at 62% 170%, var(--snow) 0 58px, transparent 59px),
+    radial-gradient(circle at 96% 140%, var(--snow) 0 38px, transparent 39px);
+}
+/*
+ * The snowflake. The showroom set the ❄ character in an 18px symbol font at right 13px, top 9px; this is
+ * that glyph's outline (thickened by a stroke to the weight the showroom renders it at) as a mask over the
+ * accent, placed where the glyph's ink sat, so it draws the same on a phone that has no such font. The box is whole pixels so the mask stays sharp.
+ */
+.sk-winter .wg__deco.b {
+  display: block;
+  right: 14px;
+  top: 10px;
+  width: 13px;
+  height: 14px;
+  background: var(--accent);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6.84 -2.84 72.22 77.78'%3E%3Cpath stroke='%23000' stroke-width='2.2' stroke-linejoin='round' d='M62.1 50.4L60.1 53.7L50 47.7L50.7 58.5L47.4 57.9L46.8 45.8L32.6 37.4L32.8 53.9L43 60.5L41.8 63.6L32.9 57.6L33 69.4L29.1 69.4L29.2 57.6L20.3 63.6L19.1 60.5L29.3 53.9L29.5 37.4L15.3 45.8L14.7 57.9L11.4 58.5L12.1 47.7L2 53.7L0 50.4L10.3 44.6L0.6 39.8L2.7 37.3L13.6 42.8L27.9 34.7L13.6 26.6L2.7 32.1L0.6 29.6L10.3 24.8L0 19L2 15.7L12.1 21.7L11.4 10.9L14.7 11.5L15.3 23.6L29.5 32L29.3 15.5L19.1 8.9L20.3 5.8L29.2 11.8L29.1 0L33 0L32.9 11.8L41.8 5.8L43 8.9L32.8 15.5L32.6 32L46.8 23.6L47.4 11.5L50.7 10.9L50 21.7L60.1 15.7L62.1 19L51.8 24.8L61.5 29.6L59.4 32.1L48.5 26.6L34.2 34.7L48.5 42.8L59.4 37.3L61.5 39.8L51.8 44.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6.84 -2.84 72.22 77.78'%3E%3Cpath stroke='%23000' stroke-width='2.2' stroke-linejoin='round' d='M62.1 50.4L60.1 53.7L50 47.7L50.7 58.5L47.4 57.9L46.8 45.8L32.6 37.4L32.8 53.9L43 60.5L41.8 63.6L32.9 57.6L33 69.4L29.1 69.4L29.2 57.6L20.3 63.6L19.1 60.5L29.3 53.9L29.5 37.4L15.3 45.8L14.7 57.9L11.4 58.5L12.1 47.7L2 53.7L0 50.4L10.3 44.6L0.6 39.8L2.7 37.3L13.6 42.8L27.9 34.7L13.6 26.6L2.7 32.1L0.6 29.6L10.3 24.8L0 19L2 15.7L12.1 21.7L11.4 10.9L14.7 11.5L15.3 23.6L29.5 32L29.3 15.5L19.1 8.9L20.3 5.8L29.2 11.8L29.1 0L33 0L32.9 11.8L41.8 5.8L43 8.9L32.8 15.5L32.6 32L46.8 23.6L47.4 11.5L50.7 10.9L50 21.7L60.1 15.7L62.1 19L51.8 24.8L61.5 29.6L59.4 32.1L48.5 26.6L34.2 34.7L48.5 42.8L59.4 37.3L61.5 39.8L51.8 44.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-winter .wg__meta {
+  margin-right: 24px;
+}
+/* The amount line sits on the snowbank, so it takes the deep colour; so do the small faces' hour marks. */
+.sk-winter .wg__bottom,
+.sk-winter .wg__bottom .wg__sub,
+.sk-winter:not(.wg--large) .wg__axis {
+  color: var(--deep);
+}
+.sk-winter.wg--large .wg__body {
+  padding-bottom: 32px;
+}
+.sk-winter .wg__chip {
+  background: var(--deep);
+  color: var(--chipInk);
+}

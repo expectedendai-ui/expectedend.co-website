@@ -1,0 +1,40 @@
+/* Groovy 70s: warm stripes round a cream card, and big curvy numbers. */
+.sk-groovy {
+  --bg: repeating-linear-gradient(180deg, var(--band1) 0 14px, var(--band2) 14px 28px, var(--band3) 28px 42px);
+  --font: "DM Sans", sans-serif;
+  --num-font: Shrikhand, Georgia, serif;
+  --pad: 20px;
+  --ring-w: 12;
+  --ring-size: 68px;
+  --bar-h: 11px;
+}
+/* The cream card the face sits on, 10px in from every edge so the stripes show round it. */
+.sk-groovy .wg__panel {
+  display: block;
+  inset: 10px;
+  background: var(--paper);
+  border-radius: 22px;
+}
+.sk-groovy .wg__pct {
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.sk-groovy .wg__pct--xl {
+  font-size: 32px;
+}
+.sk-groovy .wg__amount {
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.sk-groovy .wg__amount--xl {
+  font-size: 38px;
+}
+.sk-groovy .wg__amount--lg {
+  font-size: 26px;
+}
+.sk-groovy .wg__chip {
+  background: var(--accent);
+  color: var(--paper);
+}

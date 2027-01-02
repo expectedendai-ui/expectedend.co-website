@@ -1,0 +1,53 @@
+/* Tennis: the ball's felt and its two seams, or the lines of a real court in hard-court blue or clay. */
+.sk-tennis {
+  --bg: radial-gradient(var(--grain) 0.8px, transparent 1.2px) 0 0 / 4px 4px, var(--bg1);
+  --font: Manrope, "DM Sans", sans-serif;
+  --ring-w: 10;
+  --ring-size: 84px;
+}
+.sk-tennis[data-variant="court"] {
+  --bg: radial-gradient(var(--grain) 1px, transparent 1.5px) 0 0 / 5px 5px, var(--bg1);
+}
+/* The ball's two seams, curving in from either side. Content-box, as the showroom drew them. */
+.sk-tennis::before,
+.sk-tennis::after {
+  content: "";
+  z-index: -1;
+  top: -40px;
+  width: 200px;
+  height: 250px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  border: 5px solid var(--seam);
+}
+.sk-tennis::before {
+  left: -168px;
+}
+.sk-tennis::after {
+  right: -168px;
+}
+.sk-tennis[data-variant="court"]::before,
+.sk-tennis[data-variant="court"]::after {
+  display: none;
+}
+/* The court from above: the outer lines, the two service lines and the centre service line between them. */
+.sk-tennis[data-variant="court"] .wg__panel {
+  display: block;
+  inset: 9px 16px;
+  border: 2px solid var(--line);
+  background:
+    linear-gradient(var(--line), var(--line)) 50% 50% / 2px 56% no-repeat,
+    linear-gradient(var(--line), var(--line)) 50% 22% / 100% 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 50% 78% / 100% 2px no-repeat;
+}
+.sk-tennis .wg__label {
+  background: var(--labelBg);
+  color: var(--labelInk);
+  padding: 3px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+.sk-tennis .wg__chip {
+  background: var(--accent);
+  color: var(--chipInk);
+}

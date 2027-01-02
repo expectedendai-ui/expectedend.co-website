@@ -1,0 +1,115 @@
+/* Football: a striped field with yard lines and hash marks, the ball, and a yard number. */
+.sk-gridiron {
+  --bg: repeating-linear-gradient(90deg, var(--bg1) 0 34px, var(--bg2) 34px 68px);
+  --font: "DM Sans", sans-serif;
+  --num-font: Graduate, Rockwell, Georgia, serif;
+  --pad: 16px;
+  --ring-w: 10;
+  --ring-cap: butt;
+  --ring-size: 80px;
+  --bar-r: 0px;
+  --bar-h: 10px;
+}
+/* Hash marks along the top and bottom edges, and the yard lines. */
+.sk-gridiron::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 1.5px, transparent 1.5px 6.8px) 0 7px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1.5px, transparent 1.5px 6.8px) 0 calc(100% - 7px) / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 33px, var(--line) 33px 35px);
+}
+/* The yard number, on its side along the left edge. */
+.sk-gridiron::after {
+  content: "4 0";
+  right: auto;
+  left: -3px;
+  top: 50%;
+  margin-top: -14px;
+  transform: rotate(90deg);
+  color: var(--yard);
+  font:
+    400 24px / 1 Graduate,
+    Georgia,
+    serif;
+  letter-spacing: 2px;
+}
+/* The ball: its leather and its outline as masked layers on one corner element (with the drop shadow),
+   and the stripes and laces on a second element laid exactly over it, so every colour stays a variable. */
+.sk-gridiron .wg__deco.a,
+.sk-gridiron .wg__deco.b {
+  display: block;
+  right: 11px;
+  top: 9px;
+  width: 34px;
+  height: 34px;
+}
+.sk-gridiron .wg__deco.a {
+  filter: drop-shadow(0 2px 2px var(--ballShadow));
+}
+.sk-gridiron .wg__deco.a::before,
+.sk-gridiron .wg__deco.a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.sk-gridiron .wg__deco.a::before {
+  background: var(--ball);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate%28-35 50 50%29'%3E%3Cellipse cx='50' cy='50' rx='46' ry='28'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sk-gridiron .wg__deco.a::after {
+  background: var(--ballLine);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate%28-35 50 50%29'%3E%3Cellipse cx='50' cy='50' rx='46' ry='28' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sk-gridiron .wg__deco.b {
+  background: var(--lace);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate%28-35 50 50%29' fill='none' stroke='%23000'%3E%3Cpath d='M18 37v26M82 37v26' stroke-width='4'/%3E%3Cpath d='M35 50h30M39 44v12M45 44v12M51 44v12M57 44v12M63 44v12' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate%28-35 50 50%29' fill='none' stroke='%23000'%3E%3Cpath d='M18 37v26M82 37v26' stroke-width='4'/%3E%3Cpath d='M35 50h30M39 44v12M45 44v12M51 44v12M57 44v12M63 44v12' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.sk-gridiron .wg__meta {
+  margin-right: 40px;
+}
+.sk-gridiron .wg__label {
+  background: var(--labelBg);
+  color: var(--labelInk);
+  padding: 3px 7px;
+  border-radius: 3px;
+  text-shadow: none;
+  letter-spacing: 0.08em;
+}
+.sk-gridiron .wg__body {
+  padding-left: 24px;
+  text-shadow: 0 1px 2px var(--textShadow);
+}
+.sk-gridiron .wg__pct {
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.sk-gridiron .wg__pct--xl {
+  font-size: 32px;
+}
+.sk-gridiron .wg__amount {
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.sk-gridiron .wg__amount--xl {
+  font-size: 38px;
+}
+.sk-gridiron .wg__amount--lg {
+  font-size: 26px;
+}
+.sk-gridiron .wg__chip {
+  background: var(--chip);
+  color: var(--bg2);
+  border-radius: 4px;
+  text-shadow: none;
+}

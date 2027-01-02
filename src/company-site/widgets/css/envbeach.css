@@ -1,0 +1,62 @@
+/* Beach: sun, sea and warm sand, with the sun (or the moon) in the corner. */
+.sk-envbeach {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Manrope, "DM Sans", sans-serif;
+  --ring-w: 10;
+  --ring-size: 80px;
+}
+/* The sea and the sand along the bottom: each a 70px strip stretched to the full width, as a mask over its colour. */
+.sk-envbeach::before,
+.sk-envbeach::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  -webkit-mask: var(--mk) center / 100% 100% no-repeat;
+  mask: var(--mk) center / 100% 100% no-repeat;
+}
+/* The sea: a band with small even waves along its top. */
+.sk-envbeach::before {
+  --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V20Q21 14 42 20T85 20T128 20T170 20V70Z'/%3E%3C/svg%3E");
+  background: var(--sea);
+}
+/* The sand in front of it, in one long gentle swell. */
+.sk-envbeach::after {
+  --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V40Q50 30 100 38T170 34V70Z'/%3E%3C/svg%3E");
+  background: var(--sand);
+}
+.sk-envbeach .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-envbeach .wg__chip {
+  box-sizing: border-box;
+  background: var(--chipFill);
+  border: 1px solid var(--chipBorder);
+  color: var(--sandInk);
+  text-shadow: none;
+}
+/* The sun (the moon at night) in the corner, with a soft halo round it. */
+.sk-envbeach .wg__deco.a {
+  display: block;
+  right: 15px;
+  top: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--orb);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--orb) 28%, transparent);
+}
+.sk-envbeach .wg__meta {
+  margin-right: 36px;
+}
+/* Whatever sits down on the sand is set in its dark ink, without the shadow. */
+.sk-envbeach .wg__bottom,
+.sk-envbeach .wg__bottom .wg__sub,
+.sk-envbeach:not(.wg--large) .wg__axis,
+.sk-envbeach .wg__foot,
+.sk-envbeach .wg__foot b {
+  color: var(--sandInk);
+  text-shadow: none;
+}

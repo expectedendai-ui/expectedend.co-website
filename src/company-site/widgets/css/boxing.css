@@ -1,0 +1,105 @@
+/* Boxing: a glove in the corner, fight-night type and the ropes along the bottom. */
+.sk-boxing {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: "DM Sans", sans-serif;
+  --num-font: Anton, "Arial Narrow", sans-serif;
+  --pad: 14px 14px 23px;
+  --ring-w: 10;
+  --ring-cap: butt;
+  --ring-size: 78px;
+  --bar-r: 0px;
+  --bar-h: 10px;
+}
+/* The ropes: three bands along the bottom edge. */
+.sk-boxing::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 13px;
+  background:
+    linear-gradient(var(--rope1), var(--rope1)) 0 0 / 100% 2.5px no-repeat,
+    linear-gradient(var(--rope2), var(--rope2)) 0 5px / 100% 2.5px no-repeat,
+    linear-gradient(var(--rope3), var(--rope3)) 0 10px / 100% 2.5px no-repeat;
+}
+.sk-boxing .wg__label {
+  background: var(--tag);
+  color: var(--tagInk);
+  padding: 2px 6px;
+  letter-spacing: 0.08em;
+}
+.sk-boxing .wg__pct {
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+.sk-boxing .wg__pct--xl {
+  font-size: 42px;
+}
+.sk-boxing .wg__amount {
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: 0.01em;
+}
+.sk-boxing .wg__amount--xl {
+  font-size: 50px;
+}
+.sk-boxing .wg__amount--lg {
+  font-size: 34px;
+}
+.sk-boxing .wg__row b {
+  font-size: 17px;
+  font-weight: 400;
+}
+.sk-boxing .wg__chip {
+  background: var(--accent);
+  color: var(--tagInk);
+  border-radius: 3px;
+}
+/*
+ * The glove, tilted in the top corner. Its colours as masked layers, so every colour stays a variable:
+ * the fills (thumb, glove and cuff, split by hard stops), then the outlines over them, both under one
+ * drop shadow; the shine on a second element above, outside the shadow.
+ */
+.sk-boxing .wg__deco.a,
+.sk-boxing .wg__deco.b {
+  display: block;
+  right: 9px;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(14deg);
+}
+.sk-boxing .wg__deco.a {
+  filter: drop-shadow(0 2px 3px var(--shadow));
+}
+.sk-boxing .wg__deco.a::before,
+.sk-boxing .wg__deco.a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.sk-boxing .wg__deco.a::before {
+  background:
+    linear-gradient(180deg, transparent 82%, var(--cuff) 82%), linear-gradient(90deg, var(--gloveShade) 28%, var(--glove) 28%);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 40q-14 0-14 12t14 12V40Z'/%3E%3Cpath d='M28 28q0-22 26-22h8q28 0 28 30v24q0 14-12 18v8H34v-8q-6-4-6-14Z'/%3E%3Crect x='32' y='82' width='48' height='14' rx='3'/%3E%3C/svg%3E");
+}
+.sk-boxing .wg__deco.a::after {
+  background: var(--gloveLine);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M0 0H100V82H0Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M28 40q-14 0-14 12t14 12V40Z'/%3E%3Cpath d='M28 28q0-22 26-22h8q28 0 28 30v24q0 14-12 18v8H34v-8q-6-4-6-14Z'/%3E%3C/g%3E%3Crect x='32' y='82' width='48' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sk-boxing .wg__deco.b {
+  background: var(--gloveShine);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 30q10-8 30-4' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 30q10-8 30-4' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.sk-boxing .wg__meta {
+  margin-right: 38px;
+}

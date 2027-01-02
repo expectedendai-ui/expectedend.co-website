@@ -1,0 +1,51 @@
+/* Mountains: two ridgelines under a big sky, with the sun (or the moon) in the corner. */
+.sk-envmtn {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Manrope, "DM Sans", sans-serif;
+  --ring-w: 10;
+  --ring-size: 80px;
+}
+/* The two ridgelines along the bottom: each a 70px strip stretched to the full width, as a mask over its colour. */
+.sk-envmtn::before,
+.sk-envmtn::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  -webkit-mask: var(--mk) center / 100% 100% no-repeat;
+  mask: var(--mk) center / 100% 100% no-repeat;
+}
+/* The far ridge, paler, with the higher peaks. */
+.sk-envmtn::before {
+  --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V40L28 14 50 36 78 4 112 40 134 22 170 46V70Z'/%3E%3C/svg%3E");
+  background: var(--ridgeFar);
+}
+/* The near ridge, darker and lower, in front of it. */
+.sk-envmtn::after {
+  --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V52L36 30 62 50 98 26 136 54 170 38V70Z'/%3E%3C/svg%3E");
+  background: var(--ridgeNear);
+}
+.sk-envmtn .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-envmtn .wg__chip {
+  box-sizing: border-box;
+  background: var(--chipFill);
+  border: 1px solid var(--chipBorder);
+}
+/* The sun (the moon at night) in the corner, with a soft halo round it. */
+.sk-envmtn .wg__deco.a {
+  display: block;
+  right: 15px;
+  top: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--orb);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--orb) 28%, transparent);
+}
+.sk-envmtn .wg__meta {
+  margin-right: 36px;
+}

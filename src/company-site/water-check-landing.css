@@ -244,6 +244,74 @@
 .waterLanding .wcs-dive-gauge i { position: absolute; left: -4.5px; top: calc(var(--down, 0) * 100%); width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 14px rgba(255, 201, 60, 0.8); }
 .waterLanding .wcs-dive-gauge span { position: absolute; right: 16px; top: calc(var(--down, 0) * 100%); transform: translateY(-50%); white-space: nowrap; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
+/* ---------- widgets (water-check-widgets.tsx) ----------
+   Real widgets, drawn by the app's own code in ./widgets. Pointing at one lifts it and leans it at the pointer. */
+.waterLanding .wcw-room { position: relative; width: 100%; }
+.waterLanding .wcw-room--play { min-height: 560px; margin-top: 64px; padding-bottom: 150px; }
+.waterLanding .wcw-room--wall { width: 100vw; min-height: 660px; margin: 34px calc(50% - 50vw) 0; padding-bottom: 130px; }
+.waterLanding .wcw-tile { position: relative; flex: none; display: block; width: 170px; height: 170px; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; perspective: 700px; text-align: start; -webkit-tap-highlight-color: transparent; }
+.waterLanding .wcw-pop { position: relative; display: block; border-radius: 26px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 380ms cubic-bezier(0.2, 1.7, 0.4, 1), box-shadow 300ms ease; }
+.waterLanding .wcw-tile .wg { pointer-events: none; }
+.waterLanding .wcw-shine { position: absolute; inset: 0; border-radius: inherit; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.5), transparent 52%); transition: opacity 250ms ease; pointer-events: none; }
+.waterLanding .wcw-name { position: absolute; left: 50%; bottom: -30px; z-index: 3; padding: 4px 12px; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; opacity: 0; transform: translate(-50%, -12px) scale(0.8); transition: opacity 160ms ease, transform 300ms cubic-bezier(0.2, 1.7, 0.4, 1); pointer-events: none; }
+.waterLanding .wcw-tile:is(:focus-visible, :active) { z-index: 5; outline: none; }
+.waterLanding .wcw-tile:is(:focus-visible, :active) .wcw-pop { transform: translateY(-10px) scale(1.12); }
+.waterLanding .wcw-tile:focus-visible .wcw-pop { outline: 3px solid var(--white); outline-offset: 4px; }
+.waterLanding .wcw-tile:focus-visible .wcw-name { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .waterLanding .wcw-tile:hover { z-index: 6; }
+  .waterLanding .wcw-tile:hover .wcw-pop { transform: translateY(-12px) scale(1.16) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 34px 50px -18px rgba(0, 0, 0, 0.6); }
+  .waterLanding .wcw-tile:active .wcw-pop { transform: translateY(-4px) scale(1.06); }
+  .waterLanding .wcw-tile:hover .wcw-name { opacity: 1; transform: translate(-50%, 0); }
+  .waterLanding :is(.wcw-tile, .wcw-big):hover .wcw-shine { opacity: 1; }
+  .waterLanding .wcw-big:hover .wcw-pop { transform: scale(1.03) rotateX(calc(var(--rx, 0deg) * 0.5)) rotateY(calc(var(--ry, 0deg) * 0.5)); }
+}
+
+.waterLanding .wcw-play { display: flex; flex-direction: column; align-items: center; gap: 46px; }
+.waterLanding .wcw-big { --zoom: 1.6; position: relative; width: calc(364px * var(--zoom)); height: calc(170px * var(--zoom)); perspective: 1200px; }
+.waterLanding .wcw-big .wcw-pop { width: 100%; height: 100%; border-radius: calc(26px * var(--zoom)); animation: wcw-land 700ms cubic-bezier(0.2, 1.6, 0.4, 1); box-shadow: 0 40px 70px -24px rgba(0, 0, 0, 0.6); }
+.waterLanding .wcw-big .wg { zoom: var(--zoom); }
+.waterLanding .wcw-big .wg__chip { padding: 0; border: 0; cursor: pointer; font-family: inherit; transition: transform 250ms cubic-bezier(0.2, 1.8, 0.4, 1), filter 200ms ease; }
+.waterLanding .wcw-big .wg__chip:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.waterLanding .wcw-big .wg__chip:active { transform: scale(0.92); }
+@media (hover: hover) { .waterLanding .wcw-big .wg__chip:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.1); } }
+@keyframes wcw-land { from { transform: scale(0.86) rotateX(28deg); } }
+.waterLanding .wcw-drops { position: absolute; inset: 0; pointer-events: none; }
+.waterLanding .wcw-drops i { position: absolute; left: calc(56% + var(--n) * 5%); bottom: 22%; width: 13px; height: 13px; border-radius: 0 60% 60% 60%; rotate: 45deg; background: #8fe6ff; opacity: 0; animation: wcw-drop 900ms ease-out calc(var(--n) * 35ms); }
+@keyframes wcw-drop { 0% { opacity: 1; translate: 0 0; } 45% { translate: 0 -120px; opacity: 1; } 100% { translate: 0 30px; opacity: 0; } }
+.waterLanding .wcw-fish { position: absolute; right: -34px; top: -62px; z-index: 2; transform: scale(0); transition: transform 500ms cubic-bezier(0.2, 1.7, 0.4, 1); pointer-events: none; }
+.waterLanding .wcw-fish[data-on="true"] { transform: scale(1); }
+.waterLanding .wcw-done { position: absolute; left: 50%; top: -50px; z-index: 2; padding: 8px 18px; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: 16px; font-weight: 800; white-space: nowrap; opacity: 0; transform: translate(-50%, 12px) scale(0.7); transition: opacity 200ms ease, transform 450ms cubic-bezier(0.2, 1.7, 0.4, 1); pointer-events: none; }
+.waterLanding .wcw-done[data-on="true"] { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.waterLanding .wcw-around { --zoom: 0.8; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.waterLanding .wcw-around .wcw-tile { width: calc(170px * var(--zoom)); height: calc(170px * var(--zoom)); }
+.waterLanding .wcw-around .wg { zoom: var(--zoom); }
+.waterLanding .wcw-around :is(.wcw-tile, .wcw-pop) { border-radius: calc(26px * var(--zoom)); }
+.waterLanding .wcw-around [aria-pressed="true"] .wcw-pop { box-shadow: 0 0 0 4px var(--white), 0 18px 30px -12px rgba(0, 0, 0, 0.5); }
+
+.waterLanding .wcw-wall { display: grid; gap: 0; overflow: hidden; margin-top: -10px; }
+.waterLanding .wcw-row { padding: 30px 0 4px; margin-bottom: -12px; }
+.waterLanding .wcw-row:last-child { padding-bottom: 44px; }
+.waterLanding .wcw-row:hover { position: relative; z-index: 4; }
+.waterLanding .wcw-belt { display: flex; width: max-content; gap: 20px; animation: wcw-drift calc(var(--many) * 5.5s) linear infinite var(--way) paused; }
+.waterLanding .wcw-wall[data-on="true"] .wcw-belt { animation-play-state: running; }
+.waterLanding .wcw-row:is(:hover, :focus-within) .wcw-belt { animation-play-state: paused !important; }
+@keyframes wcw-drift { to { transform: translateX(calc(var(--many) * -190px)); } }
+.waterLanding .wcw-wall[data-still="true"] .wcw-row { overflow-x: auto; padding-inline: 20px; }
+.waterLanding .wcw-wall[data-still="true"] .wcw-belt { animation: none; }
+@media (max-width: 860px) {
+  .waterLanding .wcw-big { --zoom: 1.2; }
+  .waterLanding .wcw-play { gap: 34px; }
+  .waterLanding .wcw-around { --zoom: 0.58; gap: 12px; }
+}
+@media (max-width: 520px) { .waterLanding .wcw-big { --zoom: 0.95; } .waterLanding .wcw-fish { right: -10px; top: -74px; } }
+@media (max-width: 380px) { .waterLanding .wcw-big { --zoom: 0.84; } }
+@media (prefers-reduced-motion: reduce) {
+  .waterLanding :is(.wcw-pop, .wcw-name, .wcw-fish, .wcw-done, .wcw-big .wg__chip) { transition: none; animation: none; }
+  .waterLanding .wcw-tile:hover .wcw-pop { transform: none; }
+  .waterLanding .wcw-drops { display: none; }
+}
+
 /* ---------- phone width ---------- */
 @media (max-width: 820px) {
   .waterLanding .wcs-hero .wrap { grid-template-columns: 1fr; text-align: center; padding-block: 48px 0; }

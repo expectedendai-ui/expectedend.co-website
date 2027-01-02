@@ -9,6 +9,7 @@ import "./water-check-landing.css";
 import { WaterSunbeams } from "./water-check-sunbeams";
 import { WaterSwimmer } from "./water-check-swimmer";
 import { useWaterMotion, WaterSeam } from "./water-check-waves";
+import { WidgetsSoon } from "./water-check-widgets-soon";
 
 type Props = { onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void };
 
@@ -237,7 +238,11 @@ export function WaterCheckLanding({ onNavigate }: Props) {
               <p>{t(`landing.${id}.p2`)}</p>
               {id === "workout" && <p className="wcs-small">{t("landing.workout.small")}</p>}
               {id === "scan" && <p className="wcs-small">{t("landing.scan.fine")}</p>}
-              <Phone screen={screen} alt={t(`landing.${id}.alt`)} />
+              {id === "workout" || id === "widgets" ? (
+                <WidgetsSoon kind={id === "workout" ? "play" : "wall"} />
+              ) : (
+                <Phone screen={screen} alt={t(`landing.${id}.alt`)} />
+              )}
             </div>
             <WaterSeam into={FEATURES[index + 1]?.tone ?? "sea"} />
           </section>

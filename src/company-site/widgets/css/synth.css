@@ -1,0 +1,54 @@
+/* Synthwave: a striped neon sun over a glowing grid horizon. */
+.sk-synth {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+  --font: "DM Sans", sans-serif;
+  --num-font: Audiowide, "Arial Black", sans-serif;
+  --ring-w: 6;
+}
+.sk-synth::before {
+  content: "";
+  z-index: -1;
+  left: -30%;
+  right: -30%;
+  bottom: 0;
+  height: 46px;
+  background:
+    repeating-linear-gradient(90deg, var(--glow) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(0deg, var(--glow) 0 1px, transparent 1px 9px);
+  opacity: 0.5;
+  transform: perspective(70px) rotateX(55deg);
+  transform-origin: 50% 100%;
+}
+.sk-synth .wg__ring::before {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--sun1) 0%, var(--sun2) 48%, var(--sun3) 100%);
+  -webkit-mask: linear-gradient(#000 0 52%, transparent 52%), repeating-linear-gradient(180deg, #000 0 5px, transparent 5px 8px);
+  mask: linear-gradient(#000 0 52%, transparent 52%), repeating-linear-gradient(180deg, #000 0 5px, transparent 5px 8px);
+}
+.sk-synth .wg__pct,
+.sk-synth .wg__amount {
+  text-shadow:
+    0 0 8px var(--glow),
+    0 1px 2px var(--shade);
+  font-weight: 400;
+}
+.sk-synth .wg__pct {
+  font-size: 16px;
+}
+.sk-synth .wg__amount {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.sk-synth .wg__amount--xl {
+  font-size: 36px;
+}
+.sk-synth .wg__ring svg {
+  filter: drop-shadow(0 0 4px var(--glow));
+}
+.sk-synth .wg__chip {
+  background: var(--chip);
+  border: 1px solid var(--glow);
+}

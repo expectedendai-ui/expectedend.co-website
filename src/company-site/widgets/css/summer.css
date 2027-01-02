@@ -1,0 +1,68 @@
+/* Summer: a big sun, blue sky and two rows of rolling waves. */
+.sk-summer {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: "DM Sans", sans-serif;
+  --num-font: Righteous, "Arial Black", sans-serif;
+  --ring-w: 11;
+  --ring-size: 80px;
+  --bar-h: 11px;
+}
+/* The back row of waves: crests every 24px, solid below their middles. */
+.sk-summer::before {
+  content: "";
+  z-index: -1;
+  left: -12px;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  background:
+    radial-gradient(circle at 12px 12px, var(--waveBack) 0 12px, transparent 12.5px) 0 0 / 24px 24px repeat-x,
+    linear-gradient(transparent 12px, var(--waveBack) 12px);
+}
+/* The front row, lower and half a crest along. */
+.sk-summer::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 23px;
+  background:
+    radial-gradient(circle at 12px 12px, var(--waveFront) 0 12px, transparent 12.5px) 0 0 / 24px 24px repeat-x,
+    linear-gradient(transparent 12px, var(--waveFront) 12px);
+}
+/* The sun in the corner, with two soft halos. */
+.sk-summer .wg__deco.a {
+  display: block;
+  right: -16px;
+  top: -16px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow:
+    0 0 0 9px color-mix(in srgb, var(--sun) 35%, transparent),
+    0 0 0 20px color-mix(in srgb, var(--sun) 16%, transparent);
+}
+.sk-summer .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-summer .wg__meta {
+  margin-right: 36px;
+}
+.sk-summer .wg__pct {
+  font-weight: 400;
+  font-size: 18px;
+}
+.sk-summer .wg__pct--xl {
+  font-size: 34px;
+}
+.sk-summer .wg__amount {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.sk-summer .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

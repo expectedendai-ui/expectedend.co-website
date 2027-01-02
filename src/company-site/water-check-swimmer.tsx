@@ -50,7 +50,9 @@ export function WaterSwimmer() {
     if (!root || !fish || !trail) return;
 
     const homes = Array.from(
-      document.querySelectorAll<HTMLElement>(".waterLanding .wcs-hero-fish, .waterLanding .wcs-bigfish, .waterLanding .wcs-dive")
+      document.querySelectorAll<HTMLElement>(
+        `.waterLanding .wcs-hero-fish, .waterLanding .wcs-bigfish, .waterLanding .wcs-dive${window.innerWidth <= 860 ? ", .waterLanding .wcw-room" : ""}`
+      )
     );
     const onScreen = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {

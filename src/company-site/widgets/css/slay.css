@@ -1,0 +1,110 @@
+/* Slay: hot pink with glitter, a gold crown and a SLAY sticker. girlypopslay. */
+.sk-slay {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* Tiny hearts all over: a 28px tile with a heart 8px across at (3,3) and another at (17,17). */
+.sk-slay .wg__panel {
+  display: block;
+  inset: 0;
+  z-index: -1;
+  background: var(--glitter);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(3 3) scale(0.3333)' d='M12 21.5L10.55 20.2C5.4 15.55 2 12.5 2 8.6C2 5.4 4.4 3 7.5 3C9.25 3 10.9 3.8 12 5.1C13.1 3.8 14.75 3 16.5 3C19.6 3 22 5.4 22 8.6C22 12.5 18.6 15.55 13.45 20.2Z'/%3E%3Cpath transform='translate(17 17) scale(0.3333)' d='M12 21.5L10.55 20.2C5.4 15.55 2 12.5 2 8.6C2 5.4 4.4 3 7.5 3C9.25 3 10.9 3.8 12 5.1C13.1 3.8 14.75 3 16.5 3C19.6 3 22 5.4 22 8.6C22 12.5 18.6 15.55 13.45 20.2Z'/%3E%3C/svg%3E")
+    0 0 / 28px 28px repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(3 3) scale(0.3333)' d='M12 21.5L10.55 20.2C5.4 15.55 2 12.5 2 8.6C2 5.4 4.4 3 7.5 3C9.25 3 10.9 3.8 12 5.1C13.1 3.8 14.75 3 16.5 3C19.6 3 22 5.4 22 8.6C22 12.5 18.6 15.55 13.45 20.2Z'/%3E%3Cpath transform='translate(17 17) scale(0.3333)' d='M12 21.5L10.55 20.2C5.4 15.55 2 12.5 2 8.6C2 5.4 4.4 3 7.5 3C9.25 3 10.9 3.8 12 5.1C13.1 3.8 14.75 3 16.5 3C19.6 3 22 5.4 22 8.6C22 12.5 18.6 15.55 13.45 20.2Z'/%3E%3C/svg%3E")
+    0 0 / 28px 28px repeat;
+}
+/* The crown sticker, white die-cut edge behind it. */
+.sk-slay::before {
+  content: "";
+  z-index: -1;
+  display: block;
+  right: 8px;
+  top: 6px;
+  width: 38px;
+  height: 38px;
+  transform: rotate(14deg);
+  background: var(--outline);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2 17L3.6 6.5L8.6 11.2L12 3.5L15.4 11.2L20.4 6.5L22 17Z M2.4 18.6H21.6V21.6H2.4Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2 17L3.6 6.5L8.6 11.2L12 3.5L15.4 11.2L20.4 6.5L22 17Z M2.4 18.6H21.6V21.6H2.4Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-slay .wg__deco.a {
+  display: block;
+  right: 8px;
+  top: 6px;
+  width: 38px;
+  height: 38px;
+  transform: rotate(14deg);
+  background: var(--crown);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2 17L3.6 6.5L8.6 11.2L12 3.5L15.4 11.2L20.4 6.5L22 17Z M2.4 18.6H21.6V21.6H2.4Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M2 17L3.6 6.5L8.6 11.2L12 3.5L15.4 11.2L20.4 6.5L22 17Z M2.4 18.6H21.6V21.6H2.4Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+/* The SLAY sticker: bubble letters with a white edge. */
+.sk-slay::after {
+  content: "SLAY";
+  z-index: -1;
+  right: 5px;
+  top: 44px;
+  font:
+    400 18px / 1 Shrikhand,
+    sans-serif;
+  color: var(--slayInk);
+  transform: rotate(-10deg);
+  text-shadow:
+    1.2px 0 var(--outline),
+    -1.2px 0 var(--outline),
+    0 1.2px var(--outline),
+    0 -1.2px var(--outline),
+    1px 1px var(--outline),
+    -1px -1px var(--outline),
+    1px -1px var(--outline),
+    -1px 1px var(--outline);
+}
+/* A white sparkle on the left, halfway down. */
+.sk-slay .wg__deco.b {
+  display: block;
+  left: 9px;
+  top: 50%;
+  margin-top: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--sparkle);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1C12.8 7.6 16.4 11.2 23 12C16.4 12.8 12.8 16.4 12 23C11.2 16.4 7.6 12.8 1 12C7.6 11.2 11.2 7.6 12 1Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1C12.8 7.6 16.4 11.2 23 12C16.4 12.8 12.8 16.4 12 23C11.2 16.4 7.6 12.8 1 12C7.6 11.2 11.2 7.6 12 1Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-slay .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-slay.wg--large .wg__deco.b {
+  top: 92px;
+  margin-top: 0;
+}
+/* It only sits beside a ring or the buddy, where there is room: on the faces full of figures it steps aside. */
+.sk-slay:not(.lay-buddy):not(.lay-progress.shp-ring) .wg__deco.b {
+  display: none;
+}
+.sk-slay .wg__meta {
+  margin-right: 54px;
+}
+.sk-slay .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

@@ -1,0 +1,51 @@
+/* Strawberry: berry red scattered with seeds, the leafy crown in the corner. */
+.sk-strawberry {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* Seeds: two offset grids of small upright ovals, every 22px. */
+.sk-strawberry::before {
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(1.6px 2.6px at 50% 50%, var(--seed) 0 90%, transparent 100%) 0 0 / 22px 22px,
+    radial-gradient(1.6px 2.6px at 50% 50%, var(--seed) 0 90%, transparent 100%) 11px 11px / 22px 22px;
+}
+/* The crown: a six-point green star centred 14px in from the corner, with a darker middle. */
+.sk-strawberry .wg__deco.a {
+  display: block;
+  right: -18px;
+  top: -18px;
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(circle, var(--leafDark) 0 6px, var(--leaf) 6.5px);
+  clip-path: polygon(
+    50% 0%,
+    61% 31%,
+    93.3% 25%,
+    72% 50%,
+    93.3% 75%,
+    61% 69%,
+    50% 100%,
+    39% 69%,
+    6.7% 75%,
+    28% 50%,
+    6.7% 25%,
+    39% 31%
+  );
+}
+.sk-strawberry .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-strawberry .wg__meta {
+  margin-right: 36px;
+}
+.sk-strawberry .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

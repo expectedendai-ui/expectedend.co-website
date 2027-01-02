@@ -1,0 +1,63 @@
+import type { SkinSpec } from "../skins";
+
+/** Basketball: hardwood, the key and free-throw circle, the ball, and a scoreboard label. */
+export const hoops: SkinSpec = {
+  id: "hoops",
+  group: "sport",
+  build: "font",
+  colors: {
+    bg1: "#d9a25f",
+    bg2: "#d9a25f",
+    ink: "#2a1608",
+    inkMuted: "#3d2410",
+    accent: "#f2611d",
+    track: "#2a160826",
+    line: "#ffffff8c",
+    grain: "#00000014",
+    joint: "#0000000f",
+    sheen: "#ffffff0d",
+    labelBg: "#15171c",
+    labelInk: "#ff8a3d",
+    chipInk: "#ffffff",
+    ball: "#f2611d",
+    ballLine: "#2a1608",
+    ballShine: "#ffffff38",
+    shadow: "#00000040",
+  },
+  colorways: [
+    { id: "hardwood", swatch: "#d9a25f", colors: {} },
+    {
+      id: "blacktop",
+      swatch: "#232427",
+      variant: "blacktop",
+      colors: {
+        bg1: "#232427",
+        bg2: "#232427",
+        ink: "#ffffff",
+        inkMuted: "#e8e8ea",
+        accent: "#ff7a2b",
+        track: "#ffffff2b",
+        line: "#ffffff47",
+        grain: "#ffffff14",
+        labelBg: "#ff7a2b",
+        labelInk: "#15171c",
+      },
+    },
+    {
+      id: "ball",
+      swatch: "#e8742a",
+      variant: "ball",
+      colors: {
+        bg1: "#f58a3a",
+        bg2: "#d9601a",
+        ink: "#1a0d05",
+        inkMuted: "#1a0d05",
+        accent: "#1a0d05",
+        track: "#1a0d0526",
+        line: "#1a0d0538",
+        grain: "#0000001f",
+        shadow: "#00000059",
+      },
+    },
+  ],
+};
