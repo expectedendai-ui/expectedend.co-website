@@ -1,0 +1,88 @@
+/* Volleyball: the ball in the air above the net, indoors, on the beach or under the lights. */
+.sk-volley {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --pad: 14px 14px 26px;
+  --ring-w: 10;
+  --ring-size: 78px;
+  --bar-h: 10px;
+}
+/* The beach: sky over sand, split at the horizon. */
+.sk-volley[data-variant="beach"] {
+  --bg: linear-gradient(180deg, var(--bg1) 0 52%, var(--bg2) 52%);
+}
+/* The net along the bottom edge: its top band, then the mesh. */
+.sk-volley::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  background:
+    linear-gradient(var(--net), var(--net)) 0 0 / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--net) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(0deg, var(--net) 0 1.5px, transparent 1.5px 8px);
+}
+/* The ball, as four masked layers so every colour stays a variable: the white leather and the yellow
+   panel on .a, which casts the shadow, then the blue panel and the seams on .b, laid exactly over it. */
+.sk-volley .wg__deco.a,
+.sk-volley .wg__deco.b {
+  display: block;
+  right: 9px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  transform: rotate(-12deg);
+}
+.sk-volley .wg__deco.a {
+  filter: drop-shadow(0 2px 3px var(--ballShadow));
+}
+.sk-volley .wg__deco.a::before,
+.sk-volley .wg__deco.a::after,
+.sk-volley .wg__deco.b::before,
+.sk-volley .wg__deco.b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.sk-volley .wg__deco.a::before {
+  background: var(--ballWhite);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/svg%3E");
+}
+.sk-volley .wg__deco.a::after {
+  background: var(--ballYellow);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 50Q30 22 52 4A46 46 0 0 1 94 62Q84 40 50 50Z'/%3E%3C/svg%3E");
+}
+.sk-volley .wg__deco.b::before {
+  background: var(--ballBlue);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 50Q84 40 94 62A46 46 0 0 1 14 78Q36 84 50 50Z'/%3E%3C/svg%3E");
+}
+.sk-volley .wg__deco.b::after {
+  background: var(--ballLine);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M50 50Q30 22 52 4M50 50Q84 40 94 62M50 50Q36 84 14 78M60 43Q62 22 76 12M57 58Q72 62 80 84M40 54Q22 46 6 42'/%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sk-volley .wg__meta {
+  margin-right: 44px;
+}
+.sk-volley .wg__body {
+  text-shadow: 0 1px 2px var(--textShadow);
+}
+/* On the beach the amount line sits on the sand, in a brown that needs no shadow. */
+.sk-volley[data-variant="beach"] .wg__bottom,
+.sk-volley[data-variant="beach"] .wg__bottom .wg__sub {
+  color: var(--sandInk);
+  text-shadow: none;
+}
+.sk-volley .wg__pct,
+.sk-volley .wg__amount {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.sk-volley .wg__chip {
+  background: var(--chipFill);
+  color: var(--chipInk);
+  text-shadow: none;
+}

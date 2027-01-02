@@ -1,0 +1,103 @@
+/* Swimming: backstroke flags, lane ropes down both sides, a lane line on the pool floor and rippling water. */
+/* The water, with the light falling on it from the top left (the showroom painted that light under the ripples). */
+.sk-swim {
+  --bg: radial-gradient(ellipse at 30% 0%, var(--shine), transparent 60%), linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Manrope, "DM Sans", sans-serif;
+  --pad: 14px 23px;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/*
+ * The ripples: two offset rows of waves, as a mask over the ripple colour. Each wave is drawn at 30%, as the
+ * showroom drew it, so where two cross they add up and brighten the way the original tiles did.
+ */
+.sk-swim::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: var(--ripple);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 9Q12 1 24 9T48 9' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 6px / 48px 18px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 9Q12 1 24 9T48 9' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    24px 15px / 48px 18px;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 9Q12 1 24 9T48 9' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 6px / 48px 18px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 9Q12 1 24 9T48 9' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    24px 15px / 48px 18px;
+}
+/*
+ * The backstroke flags: the line and both pennants as one mask, over stripes that put each colour where its
+ * part of the drawing is. The line's top half runs over everything; its bottom half only shows between the
+ * pennants, because the showroom drew the pennants over it.
+ */
+.sk-swim::after {
+  content: "";
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 13px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--flagLine), var(--flagLine)) 0 1.3px / 100% 0.7px no-repeat,
+    linear-gradient(
+      90deg,
+      var(--flagLine) 0 1px,
+      var(--flag1) 1px 11px,
+      var(--flagLine) 11px 13px,
+      var(--flag2) 13px 23px,
+      var(--flagLine) 23px
+    )
+    0 0 / 24px 13px repeat-x;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 13'%3E%3Cpath d='M0 2H24' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M1 2h10l-5 10zM13 2h10l-5 10z'/%3E%3C/svg%3E")
+    0 0 / 24px 13px repeat-x;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 13'%3E%3Cpath d='M0 2H24' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M1 2h10l-5 10zM13 2h10l-5 10z'/%3E%3C/svg%3E")
+    0 0 / 24px 13px repeat-x;
+}
+/* The lane ropes, down both sides. */
+.sk-swim .wg__deco {
+  display: block;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: repeating-linear-gradient(180deg, var(--rope1) 0 9px, var(--rope2) 9px 18px);
+}
+.sk-swim .wg__deco.a {
+  left: 7px;
+}
+.sk-swim .wg__deco.b {
+  right: 7px;
+}
+/* The lane line on the pool floor, and the T where it meets the wall. */
+.sk-swim .wg__panel {
+  display: block;
+  left: 50%;
+  top: 32px;
+  bottom: 10px;
+  width: 9px;
+  margin-left: -4.5px;
+  background: var(--laneLine);
+  border-radius: 2px;
+}
+.sk-swim .wg__panel::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: 0;
+  height: 9px;
+  background: inherit;
+  border-radius: 2px;
+}
+.sk-swim .wg__body {
+  padding-top: 22px;
+  text-shadow: 0 1px 3px var(--textShadow);
+}
+.sk-swim .wg__chip {
+  box-sizing: border-box;
+  background: var(--chipFill);
+  border: 1px solid var(--chipBorder);
+}

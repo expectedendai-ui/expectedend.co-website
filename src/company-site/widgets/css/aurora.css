@@ -1,0 +1,51 @@
+/* Aurora: northern lights over dark peaks, under a sky of stars. */
+/* A grid of stars over the night sky. */
+.sk-aurora {
+  --bg:
+    radial-gradient(var(--star) 0 0.9px, transparent 1.4px) 12px 8px / 40px 44px, linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Manrope, "DM Sans", sans-serif;
+  --ring-w: 9;
+  --ring-size: 82px;
+}
+/* The northern lights: a soft band, wider than the widget, running from one colour to the other and rising to the right. */
+.sk-aurora::before {
+  content: "";
+  z-index: -1;
+  left: -20%;
+  right: -20%;
+  top: 14px;
+  height: 84px;
+  background: linear-gradient(
+    100deg,
+    transparent 8%,
+    color-mix(in srgb, var(--aurora1) 75%, transparent) 30%,
+    color-mix(in srgb, var(--aurora2) 70%, transparent) 58%,
+    transparent 80%
+  );
+  filter: blur(11px);
+  transform: skewY(-12deg);
+}
+/* The dark peaks along the bottom: a 56px strip stretched to the full width, as a mask over its colour. */
+.sk-aurora::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: var(--ridge);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V52L36 30 62 50 98 26 136 54 170 38V70Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V52L36 30 62 50 98 26 136 54 170 38V70Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-aurora .wg__body {
+  text-shadow: 0 1px 3px var(--shade);
+}
+.sk-aurora .wg__chip {
+  box-sizing: border-box;
+  background: var(--chipFill);
+  border: 1px solid var(--chipBorder);
+}

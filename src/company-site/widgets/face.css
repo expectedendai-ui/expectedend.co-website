@@ -1,0 +1,563 @@
+/*
+ * The widget face, as the preview draws it.
+ *
+ * One markup for every style (WidgetFace.tsx), the same parts the iPhone widget draws in
+ * WaterWidgetViews.swift. A style restyles these parts in its own file under ./skins and never adds
+ * information the others cannot show.
+ *
+ * Colours are never written here or in a style's file. They arrive as custom properties from
+ * widgetSkins.ts (`--bg1`, `--ink`, `--seam`, …) on the face's style attribute, so the preview and the
+ * widget cannot disagree about what colour anything is.
+ */
+.wg {
+  --pad: 14px;
+  --ring-size: 88px;
+  --ring-w: 10;
+  --ring-cap: round;
+  --bar-h: 9px;
+  --bar-r: 999px;
+  --wave-o: 0.5;
+  --font: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 26px;
+  overflow: hidden;
+  flex: none;
+  isolation: isolate;
+  background: var(--bg, linear-gradient(135deg, var(--bg1), var(--bg2)));
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.15;
+  text-align: left;
+}
+.wg--medium {
+  width: 364px;
+}
+.wg--large {
+  width: 364px;
+  height: 382px;
+}
+.wg--large .wg__body {
+  flex-direction: column;
+  gap: 12px;
+}
+.wg__rowtop {
+  display: flex;
+  gap: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.wg__more {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--track-soft, var(--track));
+  padding-top: 10px;
+}
+.wg__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--inkMuted);
+}
+.wg__foot b {
+  font-family: var(--num-font, var(--font));
+  color: var(--ink);
+  margin-left: 4px;
+}
+.wg [data-n] {
+  font-variant-numeric: tabular-nums;
+}
+.wg::before,
+.wg::after {
+  position: absolute;
+  pointer-events: none;
+}
+.wg__deco {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+/* The corner picture, taken off (hideCorner, widgetCorner.ts): its parts hidden, and the room the title row
+   kept for it given back. */
+.wg[data-corner-off~="before"]::before,
+.wg[data-corner-off~="after"]::after,
+.wg[data-corner-off~="a"] .wg__deco.a,
+.wg[data-corner-off~="b"] .wg__deco.b {
+  display: none;
+}
+.wg[data-corner-off] .wg__meta {
+  margin-right: 0;
+}
+/* The small Foods face of a style with a wide corner picture (WIDE_CORNERS, widgetCorner.ts): the picture is
+   drawn smaller, toward its corner, and the longer title and its amount get the room. */
+.wg[data-corner-small~="before"]::before,
+.wg[data-corner-small~="after"]::after,
+.wg[data-corner-small~="a"] .wg__deco.a,
+.wg[data-corner-small~="b"] .wg__deco.b {
+  zoom: var(--corner-zoom);
+}
+.wg[data-corner-small] .wg__meta {
+  margin-right: 28px;
+}
+.wg[data-corner-small] .wg__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1em;
+}
+.wg__panel {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+.wg__body {
+  position: relative;
+  height: 100%;
+  padding: var(--pad);
+  display: flex;
+  gap: 16px;
+  box-sizing: border-box;
+}
+.wg__core {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.wg__side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wg--medium.lay-progress .wg__bottom,
+.wg--medium.lay-buddy .wg__bottom,
+.wg--large.lay-progress .wg__bottom,
+.wg--large.lay-buddy .wg__bottom {
+  display: none;
+}
+.wg__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.wg__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inkMuted);
+  white-space: nowrap;
+}
+.wg__meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--inkMuted);
+  white-space: nowrap;
+}
+.wg__graphic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.wg__graphic--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+.wg__graphic--row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.wg__pct {
+  position: relative;
+  font-family: var(--num-font, var(--font));
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  color: var(--pct-ink, var(--ink));
+}
+.wg__pct--xl {
+  font-size: 36px;
+  line-height: 1;
+}
+.wg__amount {
+  font-family: var(--num-font, var(--font));
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wg__amount small {
+  font-size: 0.55em;
+  font-weight: 700;
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+.wg__amount--xl {
+  font-size: 44px;
+}
+.wg__amount--lg {
+  font-size: 30px;
+}
+.wg__sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--inkMuted);
+}
+.wg__bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.wg__big {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.wg__chips {
+  display: flex;
+  gap: 6px;
+}
+.wg__chip {
+  flex: 1 1 0;
+  height: 30px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--track);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.wg__ring {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.wg__ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.wg__ring .t {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: var(--track-w, var(--ring-w));
+}
+.wg__ring .f {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--ring-w);
+  stroke-linecap: var(--ring-cap);
+}
+.wg__ring .s {
+  display: none;
+  fill: none;
+}
+.wg__bar {
+  position: relative;
+  height: var(--bar-h);
+  border-radius: var(--bar-r);
+  background: var(--track-soft, var(--track));
+  overflow: hidden;
+  flex: none;
+}
+.wg__bar i {
+  display: block;
+  height: 100%;
+  width: var(--p);
+  background: var(--accent);
+  border-radius: inherit;
+}
+.wg__bar--2 i {
+  opacity: 0.65;
+}
+.wg__bar--tick {
+  overflow: visible;
+}
+.wg__bar b {
+  position: absolute;
+  left: var(--tick);
+  top: -4px;
+  bottom: -4px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.wg__tank {
+  position: relative;
+  justify-self: stretch;
+  align-self: stretch;
+  min-height: 60px;
+  border-radius: 14px;
+  background: var(--track-soft, var(--track));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.wg__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent);
+  opacity: var(--wave-o);
+}
+.wg__wave svg {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 100%;
+  height: 9px;
+  fill: var(--accent);
+  display: block;
+}
+.wg__glass {
+  width: 52px;
+  height: 62px;
+  flex: none;
+}
+.wg__buddy {
+  width: 62px;
+  height: 74px;
+}
+/* The Body and Battery shapes: a figure that fills from the bottom, a little taller than the glass. */
+.wg__figure {
+  width: 58px;
+  height: 70px;
+  flex: none;
+  overflow: visible;
+}
+.wg__figure .l {
+  fill: var(--accent);
+}
+.wg__figure .o {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.wg__figure--body {
+  width: 70px;
+  height: 84px;
+}
+.wg__figure--body .o {
+  stroke-width: 2.2;
+}
+.wg__figure .b {
+  fill: var(--bolt, var(--ink));
+}
+.wg__glass .l,
+.wg__buddy .l {
+  fill: var(--accent);
+}
+.wg__buddy .l {
+  opacity: 0.6;
+}
+.wg__glass .o,
+.wg__buddy .o {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.wg__buddy .e {
+  fill: var(--ink);
+}
+.wg__buddy .m {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.wg__hours {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.wg__hours i {
+  flex: 1 1 0;
+  background: var(--accent);
+  border-radius: var(--bar-r);
+  min-height: 5px;
+}
+.wg__hours i.e,
+.wg__hours i.z {
+  background: var(--track-soft, var(--track));
+}
+.wg__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--inkMuted);
+}
+.wg__rows,
+.wg__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 0;
+}
+.wg__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.wg__row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--inkMuted);
+}
+.wg__row b {
+  font-family: var(--num-font, var(--font));
+  font-weight: 800;
+  font-size: 14px;
+}
+.wg__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* Count-up and fill, the preview's version of the widget's own animation. */
+.wg.is-zero .wg__ring .f {
+  stroke-dashoffset: 251.33;
+}
+.wg.is-zero .wg__bar i {
+  width: 0;
+}
+.wg.is-zero .wg__wave {
+  height: 0;
+}
+.wg.is-zero .wg__hours i {
+  height: 5%;
+}
+.wg.is-anim .wg__ring .f {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wg.is-anim .wg__bar i {
+  transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wg.is-anim .wg__wave {
+  transition: height 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wg.is-anim .wg__hours i {
+  transition: height 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg.is-anim .wg__ring .f,
+  .wg.is-anim .wg__bar i,
+  .wg.is-anim .wg__wave,
+  .wg.is-anim .wg__hours i {
+    transition: none;
+  }
+}
+
+/* Classic: the widget the app always had, on the system's own faces like the iPhone widget. */
+.sk-classic {
+  --font: system-ui, -apple-system, "DM Sans", sans-serif;
+  --num-font: ui-rounded, "SF Pro Rounded", "Manrope", system-ui, sans-serif;
+  --ring-w: 11;
+}
+.sk-classic .wg__chip {
+  background: var(--chipFill, var(--accent));
+  color: var(--chipInk, var(--bg1));
+}
+
+/* The Electrolytes shape: four rows (symbol, bar, percent), each in its electrolyte's colour, the same
+   colours as the Progress bars. */
+.wg__ebars {
+  display: grid;
+  place-items: stretch;
+  align-content: center;
+  gap: 7px;
+  width: 100%;
+}
+.wg__ebar {
+  width: 100%;
+}
+.wg__ebar {
+  display: grid;
+  grid-template-columns: 1.7em 1fr 2.6em;
+  align-items: center;
+  gap: 6px;
+}
+.wg__ebar b {
+  font:
+    800 0.8em / 1 Manrope,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.wg__ebar small {
+  font:
+    800 0.66em / 1 Manrope,
+    system-ui,
+    sans-serif;
+  color: var(--inkMuted);
+  text-align: right;
+}
+.wg__ebar-track {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+}
+.wg__ebar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.wg__ebar--sodium .wg__ebar-track i {
+  background: #ffb35c;
+}
+.wg__ebar--potassium .wg__ebar-track i {
+  background: #7ce0b4;
+}
+.wg__ebar--magnesium .wg__ebar-track i {
+  background: #c39bff;
+}
+.wg__ebar--calcium .wg__ebar-track i {
+  background: #ff9ab8;
+}

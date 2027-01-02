@@ -1,0 +1,65 @@
+/* Golf: a mown fairway up to a striped putting green, with the hole and its flag in the corner. */
+.sk-golf {
+  --bg: repeating-linear-gradient(45deg, var(--bg1) 0 18px, var(--bg2) 18px 36px);
+  --font: Fraunces, Georgia, serif;
+  --ring-w: 9;
+  --ring-size: 82px;
+}
+/* The ball: dimples in two offset grids. */
+.sk-golf[data-variant="ball"] {
+  --bg:
+    radial-gradient(var(--dimple) 2px, transparent 2.6px) 0 0 / 11px 11px, radial-gradient(var(--dimple) 2px, transparent 2.6px)
+    5.5px 5.5px / 11px 11px, var(--bg1);
+}
+/* The putting green: mown stripes, the hole, and the fringe around it. */
+.sk-golf::after {
+  content: "";
+  z-index: -1;
+  right: 4px;
+  top: 20px;
+  width: 50px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 7px 3px at 72% 50%, var(--hole) 0 98%, transparent),
+    repeating-linear-gradient(90deg, var(--green1) 0 8px, var(--green2) 8px 16px);
+  box-shadow: 0 0 0 4px var(--fringe);
+}
+/* The flagstick, standing in the hole. */
+.sk-golf .wg__deco.a {
+  display: block;
+  right: 16px;
+  top: 4px;
+  width: 2.5px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--pole);
+}
+/* The flag. */
+.sk-golf .wg__deco.b {
+  display: block;
+  right: 0;
+  top: 4px;
+  width: 16px;
+  height: 12px;
+  background: var(--flag);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.sk-golf .wg__body {
+  text-shadow: 0 1px 2px var(--textShadow);
+}
+.sk-golf .wg__meta {
+  margin-right: 56px;
+}
+.sk-golf .wg__pct {
+  font-weight: 600;
+  font-size: 22px;
+}
+.sk-golf .wg__amount {
+  font-weight: 600;
+}
+.sk-golf .wg__chip {
+  background: var(--chip);
+  color: var(--chipInk);
+  text-shadow: none;
+}

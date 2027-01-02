@@ -1,0 +1,134 @@
+/* Sea Turtle: a sea turtle over sand and surf, with a starfish. */
+.sk-turtle {
+  --bg:
+    radial-gradient(circle 1.5px, var(--dot) 0 90%, transparent 100%) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* The big sticker with its white die-cut edge, and what is drawn on it. */
+.sk-turtle::before {
+  content: "";
+  z-index: -1;
+  display: block;
+  right: 4px;
+  top: 6px;
+  width: 50px;
+  height: 50px;
+  transform: rotate(18deg);
+  background: var(--outline);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.6 12.5A6.6 7.6 0 1 1 5.4 12.5A6.6 7.6 0 1 1 18.6 12.5ZM14.6 3.6A2.6 2.6 0 1 1 9.4 3.6A2.6 2.6 0 1 1 14.6 3.6ZM8.15 5.54A3.6 1.8 -35 1 1 2.25 9.66A3.6 1.8 -35 1 1 8.15 5.54ZM21.75 9.66A3.6 1.8 35 1 1 15.85 5.54A3.6 1.8 35 1 1 21.75 9.66ZM8.34 20.6A2.8 1.5 40 1 1 4.06 17A2.8 1.5 40 1 1 8.34 20.6ZM19.94 17A2.8 1.5 -40 1 1 15.66 20.6A2.8 1.5 -40 1 1 19.94 17ZM11 19.6L13 19.6L12 22.6Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.6 12.5A6.6 7.6 0 1 1 5.4 12.5A6.6 7.6 0 1 1 18.6 12.5ZM14.6 3.6A2.6 2.6 0 1 1 9.4 3.6A2.6 2.6 0 1 1 14.6 3.6ZM8.15 5.54A3.6 1.8 -35 1 1 2.25 9.66A3.6 1.8 -35 1 1 8.15 5.54ZM21.75 9.66A3.6 1.8 35 1 1 15.85 5.54A3.6 1.8 35 1 1 21.75 9.66ZM8.34 20.6A2.8 1.5 40 1 1 4.06 17A2.8 1.5 40 1 1 8.34 20.6ZM19.94 17A2.8 1.5 -40 1 1 15.66 20.6A2.8 1.5 -40 1 1 19.94 17ZM11 19.6L13 19.6L12 22.6Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-turtle .wg__deco.a {
+  display: block;
+  right: 4px;
+  top: 6px;
+  width: 50px;
+  height: 50px;
+  transform: rotate(18deg);
+  background: var(--fill);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.6 12.5A6.6 7.6 0 1 1 5.4 12.5A6.6 7.6 0 1 1 18.6 12.5ZM14.6 3.6A2.6 2.6 0 1 1 9.4 3.6A2.6 2.6 0 1 1 14.6 3.6ZM8.15 5.54A3.6 1.8 -35 1 1 2.25 9.66A3.6 1.8 -35 1 1 8.15 5.54ZM21.75 9.66A3.6 1.8 35 1 1 15.85 5.54A3.6 1.8 35 1 1 21.75 9.66ZM8.34 20.6A2.8 1.5 40 1 1 4.06 17A2.8 1.5 40 1 1 8.34 20.6ZM19.94 17A2.8 1.5 -40 1 1 15.66 20.6A2.8 1.5 -40 1 1 19.94 17ZM11 19.6L13 19.6L12 22.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M18.6 12.5A6.6 7.6 0 1 1 5.4 12.5A6.6 7.6 0 1 1 18.6 12.5ZM14.6 3.6A2.6 2.6 0 1 1 9.4 3.6A2.6 2.6 0 1 1 14.6 3.6ZM8.15 5.54A3.6 1.8 -35 1 1 2.25 9.66A3.6 1.8 -35 1 1 8.15 5.54ZM21.75 9.66A3.6 1.8 35 1 1 15.85 5.54A3.6 1.8 35 1 1 21.75 9.66ZM8.34 20.6A2.8 1.5 40 1 1 4.06 17A2.8 1.5 40 1 1 8.34 20.6ZM19.94 17A2.8 1.5 -40 1 1 15.66 20.6A2.8 1.5 -40 1 1 19.94 17ZM11 19.6L13 19.6L12 22.6Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-turtle .wg__deco.a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--detail);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 7.4L15.2 9.4L15.2 13.4L12 15.4L8.8 13.4L8.8 9.4ZM7.2 15L9.6 16.4L9.2 18.6L6.8 17.2ZM17.2 17.2L14.8 18.6L14.4 16.4L16.8 15Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 7.4L15.2 9.4L15.2 13.4L12 15.4L8.8 13.4L8.8 9.4ZM7.2 15L9.6 16.4L9.2 18.6L6.8 17.2ZM17.2 17.2L14.8 18.6L14.4 16.4L16.8 15Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-turtle .wg__deco.a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--eye);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M11.45 3.1A0.55 0.55 0 1 1 10.35 3.1A0.55 0.55 0 1 1 11.45 3.1ZM13.65 3.1A0.55 0.55 0 1 1 12.55 3.1A0.55 0.55 0 1 1 13.65 3.1Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M11.45 3.1A0.55 0.55 0 1 1 10.35 3.1A0.55 0.55 0 1 1 11.45 3.1ZM13.65 3.1A0.55 0.55 0 1 1 12.55 3.1A0.55 0.55 0 1 1 13.65 3.1Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+/* The small sticker on the left, halfway down. */
+.sk-turtle::after {
+  content: "";
+  z-index: -1;
+  display: block;
+  left: 9px;
+  top: 50%;
+  margin-top: -10px;
+  width: 20px;
+  height: 20px;
+  transform: rotate(-14deg);
+  background: var(--outline);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1.5C12.73 1.5 12.53 7.35 14.2 8.6C15.87 9.85 21.73 8.13 22 9C22.27 9.87 16.43 11.7 15.8 13.8C15.17 15.9 18.83 21.03 18.2 21.6C17.57 22.17 14.07 17.2 12 17.2C9.93 17.2 6.43 22.17 5.8 21.6C5.17 21.03 8.83 15.9 8.2 13.8C7.57 11.7 1.73 9.87 2 9C2.27 8.13 8.13 9.85 9.8 8.6C11.47 7.35 11.27 1.5 12 1.5Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1.5C12.73 1.5 12.53 7.35 14.2 8.6C15.87 9.85 21.73 8.13 22 9C22.27 9.87 16.43 11.7 15.8 13.8C15.17 15.9 18.83 21.03 18.2 21.6C17.57 22.17 14.07 17.2 12 17.2C9.93 17.2 6.43 22.17 5.8 21.6C5.17 21.03 8.83 15.9 8.2 13.8C7.57 11.7 1.73 9.87 2 9C2.27 8.13 8.13 9.85 9.8 8.6C11.47 7.35 11.27 1.5 12 1.5Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-turtle .wg__deco.b {
+  display: block;
+  left: 9px;
+  top: 50%;
+  margin-top: -10px;
+  width: 20px;
+  height: 20px;
+  transform: rotate(-14deg);
+  background: var(--small);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1.5C12.73 1.5 12.53 7.35 14.2 8.6C15.87 9.85 21.73 8.13 22 9C22.27 9.87 16.43 11.7 15.8 13.8C15.17 15.9 18.83 21.03 18.2 21.6C17.57 22.17 14.07 17.2 12 17.2C9.93 17.2 6.43 22.17 5.8 21.6C5.17 21.03 8.83 15.9 8.2 13.8C7.57 11.7 1.73 9.87 2 9C2.27 8.13 8.13 9.85 9.8 8.6C11.47 7.35 11.27 1.5 12 1.5Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 1.5C12.73 1.5 12.53 7.35 14.2 8.6C15.87 9.85 21.73 8.13 22 9C22.27 9.87 16.43 11.7 15.8 13.8C15.17 15.9 18.83 21.03 18.2 21.6C17.57 22.17 14.07 17.2 12 17.2C9.93 17.2 6.43 22.17 5.8 21.6C5.17 21.03 8.83 15.9 8.2 13.8C7.57 11.7 1.73 9.87 2 9C2.27 8.13 8.13 9.85 9.8 8.6C11.47 7.35 11.27 1.5 12 1.5Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+/* The ground along the bottom edge. */
+.sk-turtle .wg__panel {
+  display: block;
+  inset: auto 0 0 0;
+  height: 34px;
+  z-index: -1;
+  background: var(--ground);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16C14 12 28 18 44 15C60 12 76 16 100 13V30Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16C14 12 28 18 44 15C60 12 76 16 100 13V30Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.sk-turtle.wg--large::after,
+.sk-turtle.wg--large .wg__deco.b {
+  top: 90px;
+  margin-top: 0;
+}
+/* It only sits beside a ring or the buddy, where there is room: on the faces full of figures it steps aside. */
+.sk-turtle:not(.lay-buddy):not(.lay-progress.shp-ring)::after,
+.sk-turtle:not(.lay-buddy):not(.lay-progress.shp-ring) .wg__deco.b {
+  display: none;
+}
+.sk-turtle .wg__meta {
+  margin-right: 54px;
+}
+.sk-turtle .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}

@@ -1,0 +1,44 @@
+.sk-pride {
+  --bg:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg1) 72%, transparent), color-mix(in srgb, var(--bg2) 78%, transparent)),
+    linear-gradient(
+      90deg,
+      var(--red) 0 16.66%,
+      var(--orange) 16.66% 33.33%,
+      var(--yellow) 33.33% 50%,
+      var(--green) 50% 66.66%,
+      var(--blue) 66.66% 83.33%,
+      var(--violet) 83.33%
+    );
+  --font: Manrope, sans-serif;
+  --ring-w: 9;
+  --ring-size: 82px;
+}
+.sk-pride::before,
+.sk-pride::after {
+  content: "";
+  z-index: -1;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0 16.66%,
+    var(--orange) 16.66% 33.33%,
+    var(--yellow) 33.33% 50%,
+    var(--green) 50% 66.66%,
+    var(--blue) 66.66% 83.33%,
+    var(--violet) 83.33%
+  );
+}
+.sk-pride::before {
+  top: 0;
+  height: 13px;
+}
+.sk-pride::after {
+  bottom: 0;
+  height: 5px;
+}
+.sk-pride .wg__chip {
+  background: var(--chipFill);
+  border: 1px solid var(--chipBorder);
+}

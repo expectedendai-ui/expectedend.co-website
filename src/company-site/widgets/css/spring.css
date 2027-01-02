@@ -1,0 +1,43 @@
+/* Spring: fresh greens fading to blush, with two little blossoms in the corner. */
+.sk-spring {
+  --bg: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --font: Nunito, "DM Sans", sans-serif;
+  --ring-w: 11;
+  --ring-size: 84px;
+  --bar-h: 11px;
+}
+/* The blossoms: a yellow centre over five round petals, with a faint shadow under them. */
+.sk-spring .wg__deco {
+  display: block;
+  background:
+    radial-gradient(circle at 50% 50%, var(--core) 0 17%, transparent 18%),
+    radial-gradient(circle at 50% 20%, var(--petal) 0 21%, transparent 22%),
+    radial-gradient(circle at 79% 41%, var(--petal) 0 21%, transparent 22%),
+    radial-gradient(circle at 68% 76%, var(--petal) 0 21%, transparent 22%),
+    radial-gradient(circle at 32% 76%, var(--petal) 0 21%, transparent 22%),
+    radial-gradient(circle at 21% 41%, var(--petal) 0 21%, transparent 22%);
+  filter: drop-shadow(0 1px 1px var(--petalShadow));
+}
+.sk-spring .wg__deco.a {
+  right: 9px;
+  top: 7px;
+  width: 30px;
+  height: 30px;
+}
+.sk-spring .wg__deco.b {
+  right: 34px;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+}
+.sk-spring .wg__meta {
+  margin-right: 30px;
+}
+.sk-spring .wg__pct,
+.sk-spring .wg__amount {
+  font-weight: 900;
+}
+.sk-spring .wg__chip {
+  background: var(--accent);
+  color: var(--chipInk);
+}

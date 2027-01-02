@@ -1,0 +1,116 @@
+/* Basketball: hardwood, the key and free-throw circle, the ball, a scoreboard label. */
+.sk-hoops {
+  --bg: var(--bg1);
+  --font: "DM Sans", sans-serif;
+  --num-font: "Bebas Neue", "Arial Narrow", sans-serif;
+  --ring-w: 11;
+  --ring-size: 84px;
+  --ring-cap: butt;
+  --bar-h: 10px;
+  --bar-r: 2px;
+}
+.sk-hoops[data-variant="ball"] {
+  --bg: radial-gradient(circle at 35% 30%, var(--bg1), var(--bg2));
+}
+/* Boards: a lit and a shaded half, the seams between boards, and the joints where they end. */
+.sk-hoops::before {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, var(--grain) 0 1px, transparent 1px 19px),
+    repeating-linear-gradient(0deg, transparent 0 52px, var(--joint) 52px 53px),
+    linear-gradient(90deg, var(--sheen) 0 50%, transparent 50%) 0 0 / 38px 100%;
+}
+.sk-hoops[data-variant="blacktop"]::before {
+  background: radial-gradient(var(--grain) 1px, transparent 1.4px) 0 0 / 6px 6px;
+}
+.sk-hoops[data-variant="ball"]::before {
+  background: radial-gradient(var(--grain) 0.9px, transparent 1.3px) 0 0 / 5px 5px;
+}
+/* The key. */
+.sk-hoops::after {
+  content: "";
+  z-index: -1;
+  left: 50%;
+  bottom: -3px;
+  width: 72px;
+  height: 50px;
+  margin-left: -36px;
+  border: 2.5px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* The free-throw circle. */
+.sk-hoops .wg__deco.b {
+  display: block;
+  left: 50%;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  border: 2.5px dashed var(--line);
+  border-radius: 50%;
+}
+/* The ball: its colour, then its seams and a highlight as masked layers, so every colour stays a variable. */
+.sk-hoops .wg__deco.a {
+  display: block;
+  right: 11px;
+  top: 9px;
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 2px var(--shadow));
+}
+.sk-hoops .wg__deco.a::before,
+.sk-hoops .wg__deco.a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.sk-hoops .wg__deco.a::before {
+  background: radial-gradient(12px 7px at 34% 28%, var(--ballShine) 98%, transparent), var(--ball);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45'/%3E%3C/svg%3E");
+}
+.sk-hoops .wg__deco.a::after {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='4'%3E%3Ccircle cx='50' cy='50' r='45'/%3E%3Cpath d='M50 5v90M5 50h90M20 18q24 32 0 64M80 18q-24 32 0 64'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--ballLine);
+}
+.sk-hoops .wg__meta {
+  margin-right: 36px;
+}
+.sk-hoops .wg__label {
+  background: var(--labelBg);
+  color: var(--labelInk);
+  padding: 3px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+}
+.sk-hoops .wg__pct {
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: 0.02em;
+}
+.sk-hoops .wg__pct--xl {
+  font-size: 46px;
+}
+.sk-hoops .wg__amount {
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: 0.02em;
+}
+.sk-hoops .wg__amount--xl {
+  font-size: 56px;
+}
+.sk-hoops .wg__amount--lg {
+  font-size: 38px;
+}
+.sk-hoops .wg__row b {
+  font-size: 18px;
+  font-weight: 400;
+}
+.sk-hoops .wg__chip {
+  background: var(--accent);
+  color: var(--chipInk);
+  border-radius: 6px;
+}

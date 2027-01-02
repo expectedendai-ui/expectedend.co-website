@@ -1,0 +1,39 @@
+/* Banana: sunny yellow with a few ripe spots, a cut slice in the corner. */
+.sk-banana {
+  --bg: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  --font: Nunito, sans-serif;
+  --num-font: Nunito, sans-serif;
+  --ring-w: 10;
+  --ring-size: 82px;
+}
+/* Ripe spots, five of them, kept to the edges. */
+.sk-banana::before {
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle 3px at 8% 44%, var(--spot) 0 85%, transparent 100%),
+    radial-gradient(circle 2.5px at 92% 60%, var(--spot) 0 85%, transparent 100%),
+    radial-gradient(circle 2px at 16% 80%, var(--spot) 0 85%, transparent 100%),
+    radial-gradient(circle 3px at 60% 92%, var(--spot) 0 85%, transparent 100%),
+    radial-gradient(circle 2px at 86% 86%, var(--spot) 0 85%, transparent 100%);
+}
+/* The slice: peel, cream flesh and a soft middle, with a halo. */
+.sk-banana .wg__deco.a {
+  display: block;
+  right: -18px;
+  top: -18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--core) 0 6px, var(--flesh) 6.5px 26px, var(--peel) 26.5px);
+  box-shadow: 0 0 0 8px var(--halo);
+}
+.sk-banana .wg__meta {
+  margin-right: 36px;
+}
+.sk-banana .wg__chip {
+  box-sizing: border-box;
+  background: var(--chip);
+  border: 1px solid var(--chipEdge);
+}
