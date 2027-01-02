@@ -77,7 +77,7 @@ export function useWaterMotion(page: React.RefObject<HTMLDivElement | null>) {
     let push = 0;
     const tick = (now: number) => {
       frame = inView.size ? requestAnimationFrame(tick) : 0;
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+      const dt = Math.max(0.001, Math.min(0.05, last ? (now - last) / 1000 : 0.016)); // two frames can share one instant
       last = now;
       const moved = (window.scrollY - scroll) / dt / 2600;
       scroll = window.scrollY;

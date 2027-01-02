@@ -93,7 +93,7 @@ function Dive() {
     measure();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+      const dt = Math.max(0.001, Math.min(0.05, last ? (now - last) / 1000 : 0.016)); // two frames can share one instant
       last = now;
       const box = section.getBoundingClientRect();
       const want = clamp(-box.top / Math.max(1, box.height - tall), 0, 1);
