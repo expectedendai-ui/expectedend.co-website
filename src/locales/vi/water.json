@@ -151,6 +151,14 @@
       "widgets": "Ồ, widget!",
       "crew": "Rủ cả nhóm đi!",
       "days": "Ngày nào cũng quan trọng."
+    },
+    "dive": {
+      "surf": "Lướt sóng",
+      "roundup": "Lùa lợn biển",
+      "raceCar": "Xe đua",
+      "djSet": "Chơi nhạc DJ",
+      "prideRave": "Quẩy Pride",
+      "zombies": "Đấu zombie"
     }
   },
   "app": {

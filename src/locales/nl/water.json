@@ -151,6 +151,14 @@
       "widgets": "Ooh, widgets!",
       "crew": "Neem je crew mee!",
       "days": "Elke dag telt."
+    },
+    "dive": {
+      "surf": "Surfen",
+      "roundup": "Zeekoeien vangen",
+      "raceCar": "Raceauto",
+      "djSet": "DJ-set",
+      "prideRave": "Pride-rave",
+      "zombies": "Zombiegevecht"
     }
   },
   "app": {

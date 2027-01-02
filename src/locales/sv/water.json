@@ -151,6 +151,14 @@
       "widgets": "Åh, widgetar!",
       "crew": "Ta med ditt gäng!",
       "days": "Varje dag räknas."
+    },
+    "dive": {
+      "surf": "Surfa",
+      "roundup": "Sjökorodeo",
+      "raceCar": "Racerbil",
+      "djSet": "DJ-set",
+      "prideRave": "Pride-rejv",
+      "zombies": "Zombiestrid"
     }
   },
   "app": {

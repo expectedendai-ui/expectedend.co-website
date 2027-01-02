@@ -151,6 +151,14 @@
       "widgets": "Uau, widgets!",
       "crew": "Traga sua equipe!",
       "days": "Cada dia conta."
+    },
+    "dive": {
+      "surf": "Surfe",
+      "roundup": "Laçar peixes-boi",
+      "raceCar": "Carro de corrida",
+      "djSet": "Set de DJ",
+      "prideRave": "Rave do Orgulho",
+      "zombies": "Luta com zumbis"
     }
   },
   "app": {

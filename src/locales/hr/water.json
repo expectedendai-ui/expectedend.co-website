@@ -151,6 +151,14 @@
       "widgets": "Ooo, widgeti!",
       "crew": "Dovedi svoju ekipu!",
       "days": "Svaki dan se računa."
+    },
+    "dive": {
+      "surf": "Surfanje",
+      "roundup": "Morske krave na laso",
+      "raceCar": "Trkaći auto",
+      "djSet": "DJ set",
+      "prideRave": "Pride party",
+      "zombies": "Borba sa zombijima"
     }
   },
   "app": {

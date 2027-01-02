@@ -151,6 +151,14 @@
       "widgets": "Vay, widget’lar!",
       "crew": "Ekibini getir!",
       "days": "Her gün önemli."
+    },
+    "dive": {
+      "surf": "Sörf",
+      "roundup": "Denizayısı kovalama",
+      "raceCar": "Yarış arabası",
+      "djSet": "DJ seti",
+      "prideRave": "Onur partisi",
+      "zombies": "Zombi savaşı"
     }
   },
   "app": {

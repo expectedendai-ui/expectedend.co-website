@@ -151,6 +151,14 @@
       "widgets": "Uu, widget-yo!",
       "crew": "Keen kooxdaada!",
       "days": "Maalin kastaa waa muhiim."
+    },
+    "dive": {
+      "surf": "Hir-fuul",
+      "roundup": "Ururinta manatee",
+      "raceCar": "Gaari tartan",
+      "djSet": "Bandhig DJ",
+      "prideRave": "Xafladda Pride",
+      "zombies": "Dagaal zombie"
     }
   },
   "app": {

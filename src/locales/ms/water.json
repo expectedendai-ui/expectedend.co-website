@@ -151,6 +151,14 @@
       "widgets": "Wah, widget!",
       "crew": "Bawa kru anda!",
       "days": "Setiap hari bermakna."
+    },
+    "dive": {
+      "surf": "Meluncur ombak",
+      "roundup": "Kejar manati",
+      "raceCar": "Kereta lumba",
+      "djSet": "Set DJ",
+      "prideRave": "Pesta Pride",
+      "zombies": "Lawan zombi"
     }
   },
   "app": {

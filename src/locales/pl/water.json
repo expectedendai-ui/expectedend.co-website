@@ -151,6 +151,14 @@
       "widgets": "Ooo, widżety!",
       "crew": "Przyprowadź swoją ekipę!",
       "days": "Każdy dzień się liczy."
+    },
+    "dive": {
+      "surf": "Surfing",
+      "roundup": "Łapanie manatów",
+      "raceCar": "Wyścigówka",
+      "djSet": "Set DJ-a",
+      "prideRave": "Impreza Pride",
+      "zombies": "Walka z zombie"
     }
   },
   "app": {

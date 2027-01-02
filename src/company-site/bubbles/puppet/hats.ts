@@ -13,12 +13,89 @@ const dot = (color: string, x: number, y: number, r: number) => `<circle fill="$
 const mark = (d: string, color: string, x: number, y: number, k: number) =>
   `<path fill="${color}" d="${d}" transform="translate(${x} ${y}) scale(${k})"/>`;
 
+const petals = (color: string, x: number, y: number, k: number) =>
+  [0, 72, 144, 216, 288]
+    .map((a) =>
+      dot(color, f(x + Math.sin((a * Math.PI) / 180) * 9 * k), f(y - Math.cos((a * Math.PI) / 180) * 9 * k), f(7.4 * k))
+    )
+    .join("") + dot("#ffe15a", x, y, f(4.6 * k));
 const DOME = "M-64,2C-66,-46 -34,-64 0,-64C34,-64 66,-46 64,2Q0,20 -64,2Z";
 /** The far side of a dome, in shadow. */
 const DOME_SHADE = "M30,-57C56,-46 66,-24 64,2Q55,6 45,8C49,-18 44,-42 30,-57Z";
 
 type HatArt = { back?: string; art: string; front?: string; slide?: number; top?: string };
 const HATS: Partial<Record<BubblesHat, HatArt>> = {
+  chefHat: {
+    art:
+      fill("#fff", "M-46,0L-50,-34C-86,-40 -80,-86 -44,-82C-34,-108 34,-108 44,-82C80,-86 86,-40 50,-34L46,0Q0,16 -46,0Z") +
+      fill("#d9e1ec", "M44,-82C80,-86 86,-40 50,-34L46,0L24,7L28,-38C46,-46 50,-64 44,-82Z") +
+      stroke("#c8d2e0", 4, "M-20,-36L-18,-58M6,-34V-60") +
+      fill("#eef2f8", "M-50,-16Q0,2 50,-16L50,4Q0,22 -50,4Z"),
+  },
+  gradCap: {
+    art:
+      fill("#232a44", "M-50,4L-52,-26H52L50,4Q0,22 -50,4Z") +
+      fill("#343e63", "M0,-64L92,-34L0,-6L-92,-34Z") +
+      fill("#232a44", "M-92,-34L0,-6L92,-34V-28L0,1L-92,-28Z") +
+      dot("#ffd23f", 0, -36, 5.5),
+    top:
+      stroke("#ffd23f", 5, "M0,-36L62,-24V6") +
+      fill("#ffd23f", "M54,2H70L73,26H51Z") +
+      stroke("#d99a00", 2.5, "M58,10V24M66,10V24"),
+  },
+  propeller: {
+    art: `${fill("#2f7bf0", DOME) + fill("#ffd23f", "M-22,-58C-34,-40 -38,-18 -36,10Q-18,15 0,15V-64Q-12,-64 -22,-58Z") + fill("#e5344b", "M0,-64V15Q20,15 38,9C38,-18 34,-42 22,-58Q12,-64 0,-64Z") + stroke("#1f2a44", 5, "M0,-64V-78")}<g class="bubbles__propeller">${fill("#54e08a", "M0,-80C-14,-96 -50,-94 -52,-84C-50,-74 -14,-72 0,-80Z")}${fill("#ff7fb6", "M0,-80C14,-96 50,-94 52,-84C50,-74 14,-72 0,-80Z")}</g>${dot("#ffd23f", 0, -80, 7)}`,
+    front: fill("#1b55b8", "M-58,1Q0,-16 50,2Q62,16 46,18Q0,4 -66,24Q-84,24 -80,14Q-74,5 -58,1Z"),
+    slide: 30,
+  },
+  flowerCrown: {
+    art:
+      stroke("#3fa75f", 9, "M-66,-8Q0,20 66,-8") +
+      fill(
+        "#6fd08a",
+        "M-62,-4Q-74,-24 -86,-18Q-82,2 -62,-4ZM62,-4Q74,-24 86,-18Q82,2 62,-4ZM-20,8Q-26,26 -38,24Q-38,8 -20,8ZM22,8Q28,26 40,23Q38,7 22,8Z"
+      ) +
+      petals("#ff7fb6", -56, -8, 1.15) +
+      petals("#fff", -30, 4, 1.2) +
+      petals("#c58bff", 30, 4, 1.2) +
+      petals("#ffb13d", 56, -8, 1.15) +
+      petals("#ff5f7c", 0, 6, 1.5),
+  },
+  bunnyEars: {
+    top:
+      fill("#fff", "M-40,-4C-66,-44 -62,-112 -38,-114C-16,-112 -16,-44 -16,-4Z") +
+      fill("#ffb3d4", "M-36,-14C-52,-48 -50,-98 -38,-100C-26,-96 -26,-44 -26,-14Z") +
+      fill(
+        "#fff",
+        "M16,-4C16,-44 24,-82 44,-98C52,-104 64,-92 78,-70C88,-54 76,-46 66,-54C58,-60 54,-62 50,-54C44,-38 42,-20 40,-4Z"
+      ) +
+      fill("#ffb3d4", "M26,-14C28,-44 34,-70 46,-82C42,-60 38,-36 34,-14Z"),
+    art: stroke("#ff8fc0", 11, "M-66,2Q0,18 66,2"),
+  },
+  santa: {
+    top:
+      fill("#e5293f", "M-62,0C-64,-44 -34,-68 2,-72Q54,-78 86,-38Q96,-22 94,-4Q76,-34 48,-32Q62,-16 62,0Z") +
+      fill("#b81a30", "M30,-68C56,-44 66,-22 62,0H44C46,-28 42,-50 30,-68Z") +
+      dot("#fff", 95, 6, 16),
+    art: fill("#fff", "M-70,-11Q0,8 70,-11Q78,-9 77,4L76,12Q74,20 66,20Q0,35 -66,20Q-74,20 -76,12L-77,4Q-78,-9 -70,-11Z"),
+  },
+  strawHat: {
+    art:
+      fill("#f2cf7c", "M-48,4C-52,-40 -34,-58 0,-58C34,-58 52,-40 48,4Z") +
+      fill("#d9ad50", "M28,-52C50,-40 52,-20 48,4H30C36,-18 36,-38 28,-52Z") +
+      fill("#e5344b", "M-49,-16Q0,0 49,-16L48,3Q0,18 -48,3Z") +
+      fill("#f7dc98", "M-48,0Q0,14 48,0Q92,0 102,12Q98,28 60,26Q0,10 -60,26Q-98,28 -102,12Q-92,0 -48,0Z") +
+      stroke("#d9ad50", 3, "M-88,13Q-60,8 -46,10M88,13Q60,8 46,10M-30,-40Q0,-30 24,-42"),
+  },
+  snorkel: {
+    top: stroke("#ff8a3d", 13, "M78,40Q92,20 88,-14V-66") + stroke("#fff", 13, "M88,-58V-68"),
+    art: stroke("#1f2a44", 13, "M-74,8Q0,26 74,8"),
+    front:
+      fill("#1f2a44", "M-54,-36Q0,-50 54,-36Q66,-8 50,14Q32,26 14,12Q0,2 -14,12Q-32,26 -50,14Q-66,-8 -54,-36Z") +
+      fill("#7fe3f5", "M-44,-28Q0,-39 44,-28Q52,-8 42,6Q30,14 16,3Q0,-7 -16,3Q-30,14 -42,6Q-52,-8 -44,-28Z") +
+      stroke("#fff", 6, "M-34,-18L-26,-4M-22,-22L-18,-15"),
+    slide: 20,
+  },
   cap: {
     art: fill("#2f7bf0", DOME) + fill("#1f5fc8", DOME_SHADE) + dot("#ffd54a", 0, -64, 6.5),
     front: fill("#1b55b8", "M-58,1Q0,-16 50,2Q62,16 46,18Q0,4 -66,24Q-84,24 -80,14Q-74,5 -58,1Z"),
@@ -156,6 +233,11 @@ export const KING_FACE: HatArt = {
 
 /** Hats that cover the top of his head: his crest and the hairstyles on top tuck in under them. */
 export const COVERING_HATS: readonly BubblesHat[] = [
+  "chefHat",
+  "gradCap",
+  "propeller",
+  "santa",
+  "strawHat",
   "cap",
   "snapback",
   "beanie",

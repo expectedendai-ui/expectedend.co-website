@@ -151,6 +151,14 @@
       "widgets": "우와, 위젯!",
       "crew": "크루를 데려와!",
       "days": "하루하루가 중요해."
+    },
+    "dive": {
+      "surf": "서핑",
+      "roundup": "매너티 몰이",
+      "raceCar": "레이싱카",
+      "djSet": "디제잉",
+      "prideRave": "프라이드 레이브",
+      "zombies": "좀비 대결"
     }
   },
   "app": {

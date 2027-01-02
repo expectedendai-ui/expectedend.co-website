@@ -151,6 +151,14 @@
       "widgets": "Ooh, widget!",
       "crew": "Mennen ekip ou!",
       "days": "Chak jou konte."
+    },
+    "dive": {
+      "surf": "Sèf",
+      "roundup": "Laso lamanten",
+      "raceCar": "Machin kous",
+      "djSet": "Sèt DJ",
+      "prideRave": "Fèt Pride",
+      "zombies": "Batay zonbi"
     }
   },
   "app": {

@@ -151,6 +151,14 @@
       "widgets": "Ó, widgety!",
       "crew": "Přiveď svou partu!",
       "days": "Každý den se počítá."
+    },
+    "dive": {
+      "surf": "Surfování",
+      "roundup": "Honba za kapustňáky",
+      "raceCar": "Závoďák",
+      "djSet": "DJ set",
+      "prideRave": "Pride party",
+      "zombies": "Boj se zombie"
     }
   },
   "app": {

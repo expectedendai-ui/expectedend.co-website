@@ -151,6 +151,14 @@
       "widgets": "Wow, mga widget!",
       "crew": "Isama ang barkada mo!",
       "days": "Mahalaga ang bawat araw."
+    },
+    "dive": {
+      "surf": "Surfing",
+      "roundup": "Habol sa manatee",
+      "raceCar": "Karerang kotse",
+      "djSet": "DJ set",
+      "prideRave": "Pride rave",
+      "zombies": "Laban sa zombie"
     }
   },
   "app": {

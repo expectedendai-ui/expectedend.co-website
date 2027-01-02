@@ -151,6 +151,14 @@
       "widgets": "Oh, des widgets !",
       "crew": "Amène ton équipe !",
       "days": "Chaque jour compte."
+    },
+    "dive": {
+      "surf": "Surf",
+      "roundup": "Rodéo de lamantins",
+      "raceCar": "Voiture de course",
+      "djSet": "Set de DJ",
+      "prideRave": "Rave des fiertés",
+      "zombies": "Combat de zombies"
     }
   },
   "app": {

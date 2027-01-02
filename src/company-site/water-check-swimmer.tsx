@@ -1,10 +1,20 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import { type BubblesLook, CLASSIC_LOOK } from "./bubbles/look";
 import { Bubbles, type BubblesTrick } from "./water-check-bubbles";
 
-const TAP_TRICKS: BubblesTrick[] = ["puff", "spin", "flip", "wave", "cheer"];
+const TAP_TRICKS: BubblesTrick[] = ["flex", "spin", "noseDance", "floss", "cheer", "karate"];
 /** Bands he has a line for: he says it once, the first time the band fills the screen. */
 const BAND_LINES = ["workout", "log", "scan", "widgets", "crew", "days"] as const;
+/** He dresses for the band he is in, with a puff each time he changes. */
+const BAND_LOOKS: Partial<Record<(typeof BAND_LINES)[number], BubblesLook>> = {
+  workout: { ...CLASSIC_LOOK, outfit: "jersey", hat: "sweatband", wear: ["sneakers"] },
+  log: { ...CLASSIC_LOOK, outfit: "overalls", hat: "strawHat" },
+  scan: { ...CLASSIC_LOOK, outfit: "chef", hat: "chefHat", extras: { ...CLASSIC_LOOK.extras, glasses: true } },
+  widgets: { ...CLASSIC_LOOK, outfit: "astronaut", wear: ["jetpack"] },
+  crew: { ...CLASSIC_LOOK, outfit: "varsity", wear: ["starGlasses"] },
+  days: { ...CLASSIC_LOOK, outfit: "tuxedo", hat: "tophat" },
+};
 type Line = (typeof BAND_LINES)[number] | "wait" | "dizzy" | "idle" | "tickle";
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
@@ -20,6 +30,7 @@ export function WaterSwimmer() {
   const [line, setLine] = React.useState<{ id: Line; key: number } | null>(null);
   const sayRef = React.useRef<(id: Line, force?: boolean) => void>(() => {});
   const [trick, setTrick] = React.useState<{ trick: BubblesTrick; key: number }>({ trick: "swim", key: 0 });
+  const [look, setLook] = React.useState<BubblesLook | null>(null);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const fishRef = React.useRef<HTMLButtonElement>(null);
   const trailRef = React.useRef<HTMLDivElement>(null);
@@ -38,7 +49,9 @@ export function WaterSwimmer() {
     const trail = trailRef.current;
     if (!root || !fish || !trail) return;
 
-    const homes = Array.from(document.querySelectorAll<HTMLElement>(".waterLanding .wcs-hero-fish, .waterLanding .wcs-bigfish"));
+    const homes = Array.from(
+      document.querySelectorAll<HTMLElement>(".waterLanding .wcs-hero-fish, .waterLanding .wcs-bigfish, .waterLanding .wcs-dive")
+    );
     const onScreen = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -76,6 +89,7 @@ export function WaterSwimmer() {
     let lastBubble = 0;
     let lastMove = last;
     let idleWaved = false;
+    let dressedFor: string | null = null;
 
     const size = () => fish.offsetWidth || 72;
 
@@ -158,7 +172,15 @@ export function WaterSwimmer() {
         lastBandCheck = now;
         for (const band of bands) {
           const box = band.element?.getBoundingClientRect();
-          if (box && box.top < vh * 0.45 && box.bottom > vh * 0.55) say(band.id);
+          if (box && box.top < vh * 0.45 && box.bottom > vh * 0.55) {
+            say(band.id);
+            if (dressedFor !== band.id) {
+              dressedFor = band.id;
+              lastTrick = now;
+              setLook(BAND_LOOKS[band.id] ?? null);
+              setTrick((current) => ({ trick: "puff", key: current.key + 1 }));
+            }
+          }
         }
       }
     };
@@ -189,7 +211,7 @@ export function WaterSwimmer() {
             sayRef.current("tickle", true);
           }}
         >
-          <Bubbles trick={trick.trick} trickKey={trick.key} size={84} />
+          <Bubbles trick={trick.trick} trickKey={trick.key} size={84} look={look} />
         </button>
         {line && (
           <span key={line.key} className="wcs-swim-say">

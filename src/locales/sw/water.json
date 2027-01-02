@@ -151,6 +151,14 @@
       "widgets": "Lo, wijeti!",
       "crew": "Lete kikosi chako!",
       "days": "Kila siku ina maana."
+    },
+    "dive": {
+      "surf": "Kuteleza mawimbini",
+      "roundup": "Kukusanya nguva",
+      "raceCar": "Gari la mbio",
+      "djSet": "Seti ya DJ",
+      "prideRave": "Shangwe za Pride",
+      "zombies": "Pigana na mazombi"
     }
   },
   "app": {

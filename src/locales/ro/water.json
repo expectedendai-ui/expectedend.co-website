@@ -151,6 +151,14 @@
       "widgets": "Ooo, widgeturi!",
       "crew": "Adu-ți echipa!",
       "days": "Fiecare zi contează."
+    },
+    "dive": {
+      "surf": "Surf",
+      "roundup": "Lasou la lamantini",
+      "raceCar": "Mașină de curse",
+      "djSet": "Set de DJ",
+      "prideRave": "Petrecere Pride",
+      "zombies": "Luptă cu zombi"
     }
   },
   "app": {
